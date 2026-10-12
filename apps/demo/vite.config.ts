@@ -7,17 +7,27 @@ import { adaptVuoriCatalogue } from "../../packages/catalog-vuori/src/index.ts";
 const catalog = JSON.stringify(adaptVuoriCatalogue(JSON.parse(readFileSync(
   new URL("../../data/vuori-catalogue/products.json", import.meta.url), "utf8",
 ))));
+const validationData = JSON.stringify({
+  parity: JSON.parse(readFileSync(new URL("../../models/tiny-filter-v1/parity.json", import.meta.url), "utf8")),
+  queries: JSON.parse(readFileSync(new URL("../../tests/fixtures/queries.json", import.meta.url), "utf8")),
+  colors: JSON.parse(readFileSync(new URL("../../data/vuori-catalogue/facets.json", import.meta.url), "utf8")).colors,
+});
 export default defineConfig({
   root: fileURLToPath(new URL(".", import.meta.url)),
   resolve: { alias: { "gpu-filter": fileURLToPath(new URL("../../packages/gpu-filter/src/index.ts", import.meta.url)) } },
   server: { host: "127.0.0.1", port: 5173, strictPort: true },
+  build: { rolldownOptions: { input: { playground: fileURLToPath(new URL("index.html", import.meta.url)), validation: fileURLToPath(new URL("gpu-validation.html", import.meta.url)) } } },
   plugins: [{
     name: "catalogue-snapshot",
     configureServer(server) {
       server.middlewares.use("/catalogue.json", (_req, res) => {
         res.setHeader("Content-Type", "application/json"); res.end(catalog);
       });
+      server.middlewares.use("/validation-data.json", (_req, res) => { res.setHeader("Content-Type", "application/json"); res.end(validationData); });
     },
-    generateBundle() { this.emitFile({ type: "asset", fileName: "catalogue.json", source: catalog }); },
+    generateBundle() {
+      this.emitFile({ type: "asset", fileName: "catalogue.json", source: catalog });
+      this.emitFile({ type: "asset", fileName: "validation-data.json", source: validationData });
+    },
   }],
 });

@@ -43,5 +43,7 @@ The handwritten suite remains untouched and is not part of this training run.
 The public API now executes these weights through the TypeScript CPU forward
 pass and strict span decoder. `cpu-evaluation.json` records end-to-end coverage
 on the handwritten development suite, separately from synthetic training metrics.
-WebGPU remains pending. See `docs/cpu-parser.md` for runtime validation and known
-gaps; the next runtime stage ports these operations to WGSL.
+The native WGSL/WebGPU runtime also executes these weights and shares the CPU
+decoder. See `docs/cpu-parser.md` and `docs/webgpu-parser.md` for validation and
+known gaps. The original training report preserves the limitations recorded at
+training time; runtime evaluation reports describe the current implementations.

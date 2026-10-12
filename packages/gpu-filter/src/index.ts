@@ -2,7 +2,8 @@ import { createRulesParser } from "../../parser-rules/src/index.ts";
 import type { TokenRole } from "../../parser-rules/src/index.ts";
 import type { QueryAnalysis } from "../../parser-rules/src/index.ts";
 import type { EcommerceFilter } from "../../core/src/types.ts";
-import { loadCpuModel } from "./model-loader.ts";
+import { loadCpuModel, loadWebGpuModel } from "./model-loader.ts";
+import { WebGpuError } from "../../model-webgpu/src/index.ts";
 import { decodePredictions } from "../../parser-model/src/index.ts";
 import { tokenize } from "../../tokenizer/src/index.ts";
 
@@ -63,26 +64,27 @@ export async function parse(query: string, options: ParseOptions = {}): Promise<
   if (!["auto", "rules", "cpu", "webgpu"].includes(requestedBackend)) throw new TypeError("Unknown backend");
   if (options.currency && !["USD", "EUR", "GBP"].includes(options.currency)) throw new TypeError("Unsupported default currency");
   const start = performance.now();
-  if (requestedBackend === "webgpu") {
-    return { status: "unavailable", filters: {}, spans: [], backend: null, requestedBackend, model: null,
-      diagnostics: [{ code: "backend-unavailable", severity: "error", message: `The ${requestedBackend} model runtime has not been implemented. No inference was performed.` }],
-      timing: { parseMs: performance.now() - start } };
-  }
   let analysis: QueryAnalysis;
   let model: ModelInfo | null = null;
   const timing: ParseOutput["timing"] = { parseMs: 0 };
-  if (requestedBackend === "cpu") {
-    if (query.length > 8192 || tokenize(query).length > 128) return {
+  if (requestedBackend === "cpu" || requestedBackend === "webgpu") {
+    const length = query.length <= 8192 ? tokenize(query).length : 129;
+    if (!length) return { status: "needs-clarification", filters: {}, spans: [], backend: null, requestedBackend, model: null,
+      diagnostics: [{ code: "unknown-term", severity: "error", message: "Enter a query; no inference was performed.", start: 0, end: query.length }], timing: { parseMs: performance.now() - start } };
+    if (query.length > 8192 || length > 128) return {
       status: "needs-clarification", filters: {}, spans: [], backend: null, requestedBackend, model: null,
       diagnostics: [{ code: "query-too-long", severity: "error", message: "The model supports at most 128 tokens and 8,192 UTF-16 code units. Shorten the query; no inference was performed." }], timing: { parseMs: performance.now() - start },
     };
-    let loaded: Awaited<ReturnType<typeof loadCpuModel>>;
-    try { loaded = await loadCpuModel(); }
+    let loaded: Awaited<ReturnType<typeof loadCpuModel>> | Awaited<ReturnType<typeof loadWebGpuModel>>;
+    try { loaded = requestedBackend === "cpu" ? await loadCpuModel() : await loadWebGpuModel(); }
     catch (error) { return { status: "unavailable", filters: {}, spans: [], backend: null, requestedBackend, model: null,
-      diagnostics: [{ code: "model-load-failed", severity: "error", message: `Model loading failed: ${error instanceof Error ? error.message : "unknown error"}. No inference was performed.` }], timing: { parseMs: performance.now() - start } }; }
+      diagnostics: [{ code: error instanceof WebGpuError ? error.code : "model-load-failed", severity: "error", message: `Model initialization failed: ${error instanceof Error ? error.message : "unknown error"}. No query inference was performed.` }], timing: { parseMs: performance.now() - start } }; }
     timing.modelLoadMs = performance.now() - start;
     const inferenceStart = performance.now();
-    const predictions = loaded.model.predict(query);
+    let predictions;
+    try { predictions = await loaded.model.predict(query); }
+    catch (error) { return { status: "unavailable", filters: {}, spans: [], backend: null, requestedBackend, model: null,
+      diagnostics: [{ code: error instanceof WebGpuError ? error.code : "model-inference-failed", severity: "error", message: `Model inference failed: ${error instanceof Error ? error.message : "unknown error"}. No result or fallback was returned.` }], timing: { parseMs: performance.now() - start } }; }
     timing.inferenceMs = performance.now() - inferenceStart;
     analysis = decodePredictions(query, predictions, { defaultCurrency: options.currency ?? "USD", namedColors: options.namedColors });
     const m = loaded.model.manifest;
@@ -98,10 +100,10 @@ export async function parse(query: string, options: ParseOptions = {}): Promise<
   const diagnostics: Diagnostic[] = analysis.issues.map((i, index) => ({ code: i.code, severity: "error",
     message: `${messages[i.code]}${i.phrase ? ` (${i.phrase})` : " Enter a query."}`, ...analysis.issueSpans[index] }));
   if (requestedBackend === "auto") diagnostics.unshift({ code: "rules-baseline", severity: "info",
-    message: "Auto currently uses the rules baseline. Select cpu to run the trained model; WebGPU inference is pending." });
+    message: "Auto currently uses the rules baseline. Select cpu or webgpu to run the trained model explicitly." });
   timing.parseMs = performance.now() - start;
   return { status: analysis.issues.length ? "needs-clarification" : "ok", filters: analysis.filters, diagnostics, spans,
-    backend: requestedBackend === "cpu" ? "cpu" : "rules", requestedBackend, model, timing };
+    backend: requestedBackend === "cpu" || requestedBackend === "webgpu" ? requestedBackend : "rules", requestedBackend, model, timing };
 }
 
 export type { EcommerceFilter } from "../../core/src/types.ts";

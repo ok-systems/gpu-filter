@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>gpu-filter GPU validation</title>
+<style>body{font:16px system-ui,sans-serif;margin:40px auto;padding:0 24px;max-width:1000px;background:#f5f6ef;color:#30372b}button{font:inherit;background:#37412e;color:white;padding:12px 20px;border:0;border-radius:6px}pre{padding:20px;background:white;overflow:auto;border-radius:8px;font-size:13px}a{color:#37412e}</style></head>
+<body><p><a href="./">Back to the playground</a></p><h1>WebGPU runtime validation</h1><p>Runs the trained weights on this browser’s WebGPU adapter. Compares logits, parser outputs, concurrent requests and runtime recovery with CPU/reference fixtures.</p>
+<button id="run">Run GPU validation</button><p id="status" role="status">Ready. No validation inference has run yet.</p><pre id="report">Results will appear here.</pre>
+<script type="module" src="/src/gpu-validation.ts"></script></body></html>

@@ -71,10 +71,10 @@ function renderFilters(output: ParseOutput) {
   element("filter-json").textContent = JSON.stringify(output.filters, null, 2);
   element("output-json").textContent = JSON.stringify(output, null, 2);
   element("actual-backend").textContent = output.backend?.toUpperCase() ?? "NOT RUN";
-  element("stage-label").textContent = output.backend === "cpu" ? "CPU model" : output.backend === "rules" ? "Rules baseline" : "No inference";
+  element("stage-label").textContent = output.backend === "webgpu" ? "WebGPU model" : output.backend === "cpu" ? "CPU model" : output.backend === "rules" ? "Rules baseline" : "No inference";
   element("model-details").textContent = output.model
-    ? `${output.model.id} v${output.model.version} · ${output.model.parameters.toLocaleString()} learned parameters · ${(output.model.downloadBytes / 1000).toFixed(1)} KB model assets. Runs locally on CPU; WebGPU is pending.`
-    : output.backend === "rules" ? "The deterministic rules baseline is selected. Choose CPU model to run the trained weights locally." : "No model inference ran. WebGPU is pending; CPU model is available.";
+    ? `${output.model.id} v${output.model.version} · ${output.model.parameters.toLocaleString()} learned parameters · ${(output.model.downloadBytes / 1000).toFixed(1)} KB model assets. Runs locally on ${output.backend === "webgpu" ? "WebGPU" : "CPU"}.`
+    : output.backend === "rules" ? "The deterministic rules baseline is selected. Choose WebGPU or CPU model to run the trained weights locally." : "No successful model inference was returned. Choose CPU or rules if WebGPU is unavailable.";
   document.querySelector<HTMLPreElement>(".api-code")!.textContent = `import { parse } from "gpu-filter";\n\nconst result = await parse(query, {\n  backend: "${output.requestedBackend}",\n  currency: "USD",\n});\n\nresult.filters;\nresult.diagnostics;\nresult.spans;\nresult.backend;`;
   const spans = element("spans"); spans.replaceChildren();
   for (const span of output.spans) {
@@ -102,7 +102,7 @@ async function search() {
       : `${output.timing.parseMs.toFixed(1)} ms parse · matching withheld`;
     element("result-title").textContent = output.status === "ok" ? `${matches.length} matching styles` : output.status === "unavailable" ? "Model runtime unavailable" : "Let's clarify that query";
     renderProducts();
-    if (!matches.length) results.append(node("div", output.status !== "ok" ? "Adjust the query or choose the rules baseline to continue." : "No variants match all these filters. Try another size, color, or price limit.", "empty-state"));
+    if (!matches.length) results.append(node("div", output.status === "unavailable" ? "Choose CPU model or rules to continue." : output.status !== "ok" ? "Adjust the query or choose the rules baseline to continue." : "No variants match all these filters. Try another size, color, or price limit.", "empty-state"));
   } catch (error) {
     results.replaceChildren(node("div", error instanceof Error ? error.message : "Search failed.", "empty-state"));
   } finally {

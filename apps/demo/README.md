@@ -23,14 +23,22 @@ The catalog loads once; queries are parsed and matched in the browser. Images
 and Google Fonts load remotely. There is no query service, database, telemetry,
 or inference server.
 
-The demo defaults to the trained CPU model. Manifest and weights load locally
-on first use; all model inference and decoding run in the browser. The selector
-also offers rules, auto (rules), and the pending WebGPU backend with an explicit
-unavailable diagnostic. Actual-backend/model reporting remains visible. Rules
+The demo defaults to the trained WebGPU model. Manifest and weights load locally
+on first use; every learned layer runs in WGSL and decoding stays in the browser.
+The selector also offers CPU, rules and auto (rules). WebGPU failures return an
+explicit unavailable diagnostic and require a manual backend choice.
+Actual-backend/model reporting remains visible. Rules
 timings include API setup and are separate from matching; they are not GPU
 benchmarks. Source spans expose original offsets and associated filter fields.
-CPU timings include total parsing and model inference separately. Its current
+Learned timings include total parsing and model inference separately. GPU model
+time includes submission/readback; it is not pure device execution time. Current
 coverage and rejection behavior are documented in `docs/cpu-parser.md`.
+
+Open `/gpu-validation.html` and run the explicit validation button to verify
+GPU/CPU/PyTorch parity, all 50 handwritten API outputs, concurrency, bad input,
+and runtime disposal/recreation. The page and its separate validation data are
+included in the static build; playground searches do not load validation data.
+See `docs/webgpu-parser.md`.
 
 Cards use the representative matching colorway's image, variant price, and
 matching sizes. Other matching colors/lengths stay in the result rather than

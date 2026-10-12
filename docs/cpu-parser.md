@@ -27,8 +27,9 @@ and codes can differ from the rules baseline.
 
 Call `parse(query, { backend: "cpu" })` to execute the model. The default/`auto`
 backend remains rules while model coverage expands; it never silently invokes
-CPU or GPU. Explicit WebGPU remains unavailable. CPU requests over 128 tokens or
-8,192 UTF-16 code units are rejected before loading/inference, with backend null.
+CPU or GPU. [Explicit WebGPU is now implemented](webgpu-parser.md). Empty queries
+and requests over 128 tokens or 8,192 UTF-16 code units are rejected before
+loading/inference, with backend null.
 
 The model loader caches a shared load promise and retries after a load failure.
 Node source execution reads local files; Vite resolves known model URLs to local
@@ -72,6 +73,6 @@ and diagnostic codes match in 37/50 cases. The 7 supported rejections are:
 
 This narrower coverage is why auto remains rules. Training currently lacks some
 price/availability forms and bare-size/short contexts. Expand training coverage
-and use additional independent evaluation before changing the default. The next
-runtime milestone ports the same forward pass to WGSL, checks CPU/PyTorch parity,
-and reports the actual GPU backend. Quantization and benchmarks follow.
+and use additional independent evaluation before changing the default. The
+WGSL runtime now shares this decoder and matches CPU/PyTorch parity, with the
+actual GPU backend reported. Quantization and benchmarks follow.

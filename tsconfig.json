@@ -4,7 +4,7 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "strict": true,
-    "types": ["node"],
+    "types": ["node", "@webgpu/types"],
     "paths": { "gpu-filter": ["./packages/gpu-filter/src/index.ts"] },
     "noEmit": true,
     "allowImportingTsExtensions": true,

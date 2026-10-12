@@ -1,6 +1,6 @@
 import { validateFilter } from "../../core/src/schema.ts";
 import type { Category, ColorFilter, EcommerceFilter, Feature, Gender, PriceFilter, QueryIssue } from "../../core/src/types.ts";
-import type { Prediction } from "../../model-cpu/src/index.ts";
+import type { Prediction } from "../../model-shared/src/index.ts";
 import type { QueryAnalysis, RulesOptions, TokenRole } from "../../parser-rules/src/index.ts";
 import { categoryAliases, colorGroupAliases, featureAliases, filler, genderAliases, sizeAliases } from "../../parser-rules/src/lexicon.ts";
 import { tokenize } from "../../tokenizer/src/index.ts";
