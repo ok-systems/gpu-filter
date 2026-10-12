@@ -30,7 +30,8 @@ export interface EcommerceFilter {
 /** Parsers must report unsupported/ambiguous phrases rather than invent filters. */
 export interface QueryIssue {
   code: "unsupported-negation" | "unsupported-or" | "subjective-price" |
-    "unsupported-currency-conversion" | "ambiguous-size" | "unknown-term";
+    "unsupported-currency-conversion" | "ambiguous-size" | "unknown-term" |
+    "invalid-price" | "conflicting-filters";
   phrase: string;
 }
 export interface ParseResult {

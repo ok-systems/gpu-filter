@@ -8,7 +8,9 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.ts",
     "check": "npm run typecheck && npm test",
-    "search:catalogue": "node scripts/search-catalogue.ts"
+    "search:catalogue": "node scripts/search-catalogue.ts",
+    "search:query": "node scripts/search-query.ts",
+    "evaluate:rules": "node scripts/evaluate-rules.ts"
   },
   "devDependencies": {
     "@types/node": "^26.0.0",
