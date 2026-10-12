@@ -15,7 +15,7 @@ test("async public API exposes filters, field spans, and the actual rules backen
   assert.ok(result.timing.parseMs >= 0);
 });
 test("explicit model backends never fall back to rules or pretend inference occurred", async () => {
-  for (const backend of ["webgpu", "cpu"] as const) {
+  for (const backend of ["webgpu"] as const) {
     const result = await parse("black joggers", { backend });
     assert.equal(result.status, "unavailable");
     assert.equal(result.backend, null);

@@ -71,6 +71,10 @@ function renderFilters(output: ParseOutput) {
   element("filter-json").textContent = JSON.stringify(output.filters, null, 2);
   element("output-json").textContent = JSON.stringify(output, null, 2);
   element("actual-backend").textContent = output.backend?.toUpperCase() ?? "NOT RUN";
+  element("stage-label").textContent = output.backend === "cpu" ? "CPU model" : output.backend === "rules" ? "Rules baseline" : "No inference";
+  element("model-details").textContent = output.model
+    ? `${output.model.id} v${output.model.version} · ${output.model.parameters.toLocaleString()} learned parameters · ${(output.model.downloadBytes / 1000).toFixed(1)} KB model assets. Runs locally on CPU; WebGPU is pending.`
+    : output.backend === "rules" ? "The deterministic rules baseline is selected. Choose CPU model to run the trained weights locally." : "No model inference ran. WebGPU is pending; CPU model is available.";
   document.querySelector<HTMLPreElement>(".api-code")!.textContent = `import { parse } from "gpu-filter";\n\nconst result = await parse(query, {\n  backend: "${output.requestedBackend}",\n  currency: "USD",\n});\n\nresult.filters;\nresult.diagnostics;\nresult.spans;\nresult.backend;`;
   const spans = element("spans"); spans.replaceChildren();
   for (const span of output.spans) {
@@ -94,7 +98,7 @@ async function search() {
     const started = performance.now();
     matches = output.status === "ok" ? matchCatalog(catalog, output.filters) : [];
     element("timing").textContent = output.status === "unavailable" ? "No inference performed" : output.status === "ok"
-      ? `${output.timing.parseMs.toFixed(1)} ms parse · ${(performance.now() - started).toFixed(1)} ms match`
+      ? `${output.timing.parseMs.toFixed(1)} ms parse${output.timing.inferenceMs !== undefined ? ` (${output.timing.inferenceMs.toFixed(1)} ms model)` : ""} · ${(performance.now() - started).toFixed(1)} ms match`
       : `${output.timing.parseMs.toFixed(1)} ms parse · matching withheld`;
     element("result-title").textContent = output.status === "ok" ? `${matches.length} matching styles` : output.status === "unavailable" ? "Model runtime unavailable" : "Let's clarify that query";
     renderProducts();

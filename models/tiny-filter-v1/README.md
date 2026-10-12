@@ -1,7 +1,7 @@
 # Tiny filter model v0.1.0
 
-These are actual learned parameters from local PyTorch training. They are not
-yet executed by the browser API.
+These are actual learned parameters from local PyTorch training. The browser
+and public API execute them when the CPU backend is selected; WebGPU is pending.
 
 - `weights.bin`: portable float32 tensor values, no pickle or executable model.
 - `manifest.json`: architecture, tensor offsets/shapes, hash, token vocabulary,
@@ -9,6 +9,8 @@ yet executed by the browser API.
 - `parity.json`: query token IDs and reference logits for runtime verification.
 - `training-report.json`: dataset lineage, validation history, checkpoint
   selection, test metrics, environment, and limitations.
+- `cpu-evaluation.json`: complete-filter coverage and rejection behavior of the
+  TypeScript CPU parser on the separate handwritten development suite.
 
 Only weights and manifest are runtime inputs. Reports and parity fixtures stay
 outside production downloads. Source tokenization uses the shared TypeScript
@@ -16,5 +18,6 @@ tokenizer; numeric normalized tokens map to `<number>`, absent vocabulary tokens
 map to `<unk>`. Implementations must preserve original tokens for decoding.
 
 Synthetic metrics do not establish real-world parser accuracy. The model predicts
-semantic spans; structured filters and diagnostic codes still need a decoder.
-See `training/README.md` for reproduction and the next runtime stage.
+semantic spans; `packages/parser-model` decodes and validates them.
+See `training/README.md` for reproduction and `docs/cpu-parser.md` for runtime
+behavior, numerical parity, and coverage limitations.

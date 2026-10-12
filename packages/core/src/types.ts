@@ -31,7 +31,7 @@ export interface EcommerceFilter {
 export interface QueryIssue {
   code: "unsupported-negation" | "unsupported-or" | "subjective-price" |
     "unsupported-currency-conversion" | "ambiguous-size" | "unknown-term" |
-    "invalid-price" | "conflicting-filters";
+    "invalid-price" | "conflicting-filters" | "uncertain-model";
   phrase: string;
 }
 export interface ParseResult {

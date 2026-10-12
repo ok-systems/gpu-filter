@@ -23,10 +23,14 @@ The catalog loads once; queries are parsed and matched in the browser. Images
 and Google Fonts load remotely. There is no query service, database, telemetry,
 or inference server.
 
-The backend selector lets visitors select unavailable model backends and inspect
-their explicit diagnostic. Actual-backend reporting remains visible. Rules
+The demo defaults to the trained CPU model. Manifest and weights load locally
+on first use; all model inference and decoding run in the browser. The selector
+also offers rules, auto (rules), and the pending WebGPU backend with an explicit
+unavailable diagnostic. Actual-backend/model reporting remains visible. Rules
 timings include API setup and are separate from matching; they are not GPU
 benchmarks. Source spans expose original offsets and associated filter fields.
+CPU timings include total parsing and model inference separately. Its current
+coverage and rejection behavior are documented in `docs/cpu-parser.md`.
 
 Cards use the representative matching colorway's image, variant price, and
 matching sizes. Other matching colors/lengths stay in the result rather than

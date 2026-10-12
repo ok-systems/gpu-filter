@@ -83,7 +83,9 @@ order; relevance ranking and price sorting are future concerns.
 
 A parser returns `{ filters, issues }`. Issue codes distinguish negation,
 OR, subjective prices, currency conversion requests, ambiguous sizes, and unknown
-terms, invalid prices, and conflicting filters. Safe recognized facets may be retained in a partial result. Consumers
+terms, invalid prices, conflicting filters, and uncertain model predictions.
+The learned parser uses `uncertain-model` when an embedding is unknown or a
+prediction cannot be accepted confidently. Safe recognized facets may be retained in a partial result. Consumers
 should require `issues.length === 0` before automatically applying a query; the
 matcher itself accepts only already-approved structured filters. `searchQuery`
 enforces this guard for both synchronous and asynchronous parsers.

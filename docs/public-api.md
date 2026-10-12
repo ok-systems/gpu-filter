@@ -8,7 +8,7 @@ The workspace links it as `gpu-filter`; it is not published to npm yet.
 import { parse } from "gpu-filter";
 
 const result = await parse("Charcoal Heather joggers under $120", {
-  backend: "rules",
+  backend: "cpu",
   currency: "USD",
   namedColors: ["Charcoal Heather"],
 });
@@ -36,8 +36,10 @@ fetches catalog data; matching is a separate core operation.
 | `spans` | Original text spans with roles, offsets, and associated filter fields |
 | `backend` | Actual backend used, or `null` if none ran |
 | `requestedBackend` | Caller selection, including `auto` |
-| `model` | `null` now; reserved identity/version/parameter count/download size metadata |
-| `timing.parseMs` | Parse call wall time, including baseline setup; not GPU execution time |
+| `model` | CPU model identity/version/parameter count/raw asset bytes; otherwise `null` |
+| `timing.parseMs` | Entire parse call wall time; not GPU execution time |
+| `timing.modelLoadMs` | CPU model load/validation or cached promise wait |
+| `timing.inferenceMs` | CPU tokenization, forward pass and prediction; excludes decoding/matching |
 
 Error diagnostics prevent automatic product matching. Information about the
 auto backend does not. Offsets are half-open UTF-16 ranges: `query.slice(start,
@@ -47,21 +49,31 @@ and problematic phrases may appear without a filter field.
 
 ## Backend behavior
 
-There is **no trained model in this version**.
+The exported trained model now runs locally through the TypeScript CPU runtime.
 
 - `rules`: deterministic parser, actual backend `rules`, model `null`.
 - `auto`: currently uses rules with explicit `rules-baseline` information.
-- `cpu` or `webgpu`: status `unavailable`, backend `null`, empty filters/spans,
-  and an error explaining that the model runtime is not implemented. No device
-  is requested, weights loaded, or inference performed.
+- `cpu`: runs the trained model, decodes predicted spans, and reports actual
+  backend/model metadata. Uncertain or unsupported expressions require
+  clarification; no rules fallback occurs. Weights load once and are checked
+  for integrity. Loading failures return `unavailable` with backend/model null.
+- `webgpu`: status `unavailable`, backend `null`, empty filters/spans,
+  and an error explaining that the GPU runtime is not implemented.
 
-Future CPU and GPU implementations must use the exported trained model, preserve
+Future GPU implementations must use the exported trained model, preserve
 the output fields, and report actual backend and model metadata. Explicit GPU
 selection must fail transparently when it cannot run. Any automatic fallback
 must remain visible through backend reporting and diagnostics.
 
 The rules library's JS download size is not model size. Its timings are not
 learned CPU or GPU inference benchmarks.
+
+CPU queries are limited to 128 tokens and 8,192 UTF-16 code units. Oversized
+requests require clarification before inference. The learned vocabulary is
+fixed: injecting named colors does not add new embeddings. The standalone ESM
+build embeds model assets; the demo loads local asset URLs on first CPU use.
+See [CPU behavior and measured coverage](cpu-parser.md) for confidence checks,
+asset sizes, evaluation results, and known gaps.
 
 ## Demo composition
 

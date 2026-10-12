@@ -4,8 +4,8 @@ Turn natural-language clothing searches into structured filters with a small
 model running in the browser. The current baseline includes the shared filter
 contract, an importable async API, a rules parser with source spans, handwritten
 evaluation queries, deterministic catalog matching, and a local browser demo.
-A tiny token classifier has now been trained locally and exported. CPU/WebGPU
-model inference is not connected to the public API yet.
+A tiny trained token classifier now runs locally through the CPU backend of the
+public API and demo. WebGPU inference is the next runtime milestone.
 
 ## Layout
 
@@ -18,6 +18,8 @@ packages/core/src/          Shared filter types, validation, and pure matcher
 packages/catalog-vuori/src/ Source-specific catalog adapter and field mappings
 packages/tokenizer/src/     Text tokens, normalization, and original offsets
 packages/parser-rules/src/  Rules baseline and explicit vocabulary/aliases
+packages/model-cpu/src/     Typed-array forward pass for exported learned weights
+packages/parser-model/src/  Model span decoding and strict validation
 packages/search/src/        Parser-independent query-to-catalog composition
 packages/gpu-filter/src/    Public async parse API and truthful backend reporting
 apps/demo/                 Vite browser playground and build-time data projection
@@ -26,6 +28,7 @@ tests/                     Core behavior and real-snapshot integration checks
 scripts/search-catalogue.ts Structured-filter CLI example
 scripts/search-query.ts     Natural-language CLI with token-role inspection
 scripts/evaluate-rules.ts   Exact-filter-and-issue baseline evaluation
+scripts/evaluate-cpu.ts     Learned end-to-end coverage and rejection evaluation
 docs/filter-contract.md    Semantics and supported vocabulary
 docs/rules-parser.md       Rules grammar, configuration, and limitations
 ```
@@ -75,7 +78,7 @@ its final package name:
 import { parse } from "gpu-filter";
 
 const result = await parse("men's black joggers under $120", {
-  backend: "rules",
+  backend: "cpu",
   currency: "USD",
 });
 
@@ -85,14 +88,14 @@ console.log(result.spans);
 console.log(result.backend);
 ```
 
-This local/private package has not been published to npm. Explicit `cpu` or
-`webgpu` selection returns an unavailable result with no parsing and no hidden
-fallback. Default `auto` currently selects rules with an informational diagnostic.
-Model metadata is `null` until a learned runtime exists.
+This local/private package has not been published to npm. Explicit `cpu` runs
+the trained model with model metadata and inference timing. Explicit `webgpu`
+returns unavailable with no hidden fallback. Default `auto` currently selects
+rules with an informational diagnostic while model coverage expands.
 See [the public contract](docs/public-api.md).
 
 `npm run build` builds the ESM library with declarations and the static demo.
-The demo includes a generic catalog projection; raw snapshots and the Python
+The demo defaults to CPU inference and includes a generic catalog projection; raw snapshots and the Python
 importer stay outside browser assets.
 
 ## Validation
@@ -109,11 +112,13 @@ generalization measurement or trained-model accuracy claim.
 
 ## Next stages
 
-1. TypeScript CPU inference and span-to-filter decoding with numerical parity.
-2. End-to-end learned-parser evaluation on structured filters and diagnostics.
-3. WGSL/WebGPU inference, quantization, and measured CPU/GPU benchmarks.
+1. WGSL/WebGPU inference with CPU/PyTorch numerical parity.
+2. Expand model coverage beyond the current 32/39 supported handwritten queries.
+3. Quantization and measured CPU/GPU benchmarks.
 
 The offline training milestone is documented in [training/README.md](training/README.md).
+CPU behavior and evaluation are documented in [docs/cpu-parser.md](docs/cpu-parser.md).
+Run `npm run evaluate:cpu` to inspect exact filters, coverage gaps, and blocked requests.
 
 Keep synthetic training data separate from `tests/fixtures/queries.json`; the
 handwritten suite is an evaluation set, not training input.

@@ -16,6 +16,7 @@
     "search:catalogue": "node scripts/search-catalogue.ts",
     "search:query": "node scripts/search-query.ts",
     "evaluate:rules": "node scripts/evaluate-rules.ts",
+    "evaluate:cpu": "node scripts/evaluate-cpu.ts",
     "generate:training": "node scripts/generate-training.ts",
     "train:model": ".venv/bin/python training/train.py",
     "test:model": ".venv/bin/python training/test_model.py",

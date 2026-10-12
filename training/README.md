@@ -40,7 +40,8 @@ language, arbitrary unsupported phrases, negation scope, disjunctions, multiple
 same-role filters, and adversarial requests need broader data and evaluation.
 The handwritten suite remains untouched and is not part of this training run.
 
-The public API continues to report CPU/WebGPU as unavailable. The next stage is
-a TypeScript float32 forward pass, parity against exported fixtures, a strict
-span-to-filter decoder, and evaluation of complete filters/diagnostics. Then the
-same operations can be ported to WGSL, followed by quantization and benchmarks.
+The public API now executes these weights through the TypeScript CPU forward
+pass and strict span decoder. `cpu-evaluation.json` records end-to-end coverage
+on the handwritten development suite, separately from synthetic training metrics.
+WebGPU remains pending. See `docs/cpu-parser.md` for runtime validation and known
+gaps; the next runtime stage ports these operations to WGSL.
