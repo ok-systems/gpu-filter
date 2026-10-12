@@ -1,0 +1,513 @@
+{
+  "train": [
+    {
+      "query": "men's Cove Stripe Hickory t-shirt size 3xl please",
+      "template": "compact",
+      "tokens": [
+        {
+          "text": "men's",
+          "normalized": "men's",
+          "start": 0,
+          "end": 5,
+          "label": "B-gender"
+        },
+        {
+          "text": "Cove",
+          "normalized": "cove",
+          "start": 6,
+          "end": 10,
+          "label": "B-color"
+        },
+        {
+          "text": "Stripe",
+          "normalized": "stripe",
+          "start": 11,
+          "end": 17,
+          "label": "I-color"
+        },
+        {
+          "text": "Hickory",
+          "normalized": "hickory",
+          "start": 18,
+          "end": 25,
+          "label": "I-color"
+        },
+        {
+          "text": "t-shirt",
+          "normalized": "t-shirt",
+          "start": 26,
+          "end": 33,
+          "label": "B-category"
+        },
+        {
+          "text": "size",
+          "normalized": "size",
+          "start": 34,
+          "end": 38,
+          "label": "O"
+        },
+        {
+          "text": "3",
+          "normalized": "3",
+          "start": 39,
+          "end": 40,
+          "label": "B-size"
+        },
+        {
+          "text": "xl",
+          "normalized": "xl",
+          "start": 40,
+          "end": 42,
+          "label": "I-size"
+        },
+        {
+          "text": "please",
+          "normalized": "please",
+          "start": 43,
+          "end": 49,
+          "label": "O"
+        }
+      ]
+    },
+    {
+      "query": "men leggings size xxl at most £115 available",
+      "template": "compact",
+      "tokens": [
+        {
+          "text": "men",
+          "normalized": "men",
+          "start": 0,
+          "end": 3,
+          "label": "B-gender"
+        },
+        {
+          "text": "leggings",
+          "normalized": "leggings",
+          "start": 4,
+          "end": 12,
+          "label": "B-category"
+        },
+        {
+          "text": "size",
+          "normalized": "size",
+          "start": 13,
+          "end": 17,
+          "label": "O"
+        },
+        {
+          "text": "xxl",
+          "normalized": "xxl",
+          "start": 18,
+          "end": 21,
+          "label": "B-size"
+        },
+        {
+          "text": "at",
+          "normalized": "at",
+          "start": 22,
+          "end": 24,
+          "label": "B-price"
+        },
+        {
+          "text": "most",
+          "normalized": "most",
+          "start": 25,
+          "end": 29,
+          "label": "I-price"
+        },
+        {
+          "text": "£",
+          "normalized": "£",
+          "start": 30,
+          "end": 31,
+          "label": "I-price"
+        },
+        {
+          "text": "115",
+          "normalized": "115",
+          "start": 31,
+          "end": 34,
+          "label": "I-price"
+        },
+        {
+          "text": "available",
+          "normalized": "available",
+          "start": 35,
+          "end": 44,
+          "label": "B-availability"
+        }
+      ]
+    }
+  ],
+  "validation": [
+    {
+      "query": "please show me men's tee size extra small in Velvet Violet Heather available",
+      "template": "please",
+      "tokens": [
+        {
+          "text": "please",
+          "normalized": "please",
+          "start": 0,
+          "end": 6,
+          "label": "O"
+        },
+        {
+          "text": "show",
+          "normalized": "show",
+          "start": 7,
+          "end": 11,
+          "label": "O"
+        },
+        {
+          "text": "me",
+          "normalized": "me",
+          "start": 12,
+          "end": 14,
+          "label": "O"
+        },
+        {
+          "text": "men's",
+          "normalized": "men's",
+          "start": 15,
+          "end": 20,
+          "label": "B-gender"
+        },
+        {
+          "text": "tee",
+          "normalized": "tee",
+          "start": 21,
+          "end": 24,
+          "label": "B-category"
+        },
+        {
+          "text": "size",
+          "normalized": "size",
+          "start": 25,
+          "end": 29,
+          "label": "O"
+        },
+        {
+          "text": "extra",
+          "normalized": "extra",
+          "start": 30,
+          "end": 35,
+          "label": "B-size"
+        },
+        {
+          "text": "small",
+          "normalized": "small",
+          "start": 36,
+          "end": 41,
+          "label": "I-size"
+        },
+        {
+          "text": "in",
+          "normalized": "in",
+          "start": 42,
+          "end": 44,
+          "label": "O"
+        },
+        {
+          "text": "Velvet",
+          "normalized": "velvet",
+          "start": 45,
+          "end": 51,
+          "label": "B-color"
+        },
+        {
+          "text": "Violet",
+          "normalized": "violet",
+          "start": 52,
+          "end": 58,
+          "label": "I-color"
+        },
+        {
+          "text": "Heather",
+          "normalized": "heather",
+          "start": 59,
+          "end": 66,
+          "label": "I-color"
+        },
+        {
+          "text": "available",
+          "normalized": "available",
+          "start": 67,
+          "end": 76,
+          "label": "B-availability"
+        }
+      ]
+    },
+    {
+      "query": "please show me shoe waterproof size extra large over €168 include sold out too",
+      "template": "please",
+      "tokens": [
+        {
+          "text": "please",
+          "normalized": "please",
+          "start": 0,
+          "end": 6,
+          "label": "O"
+        },
+        {
+          "text": "show",
+          "normalized": "show",
+          "start": 7,
+          "end": 11,
+          "label": "O"
+        },
+        {
+          "text": "me",
+          "normalized": "me",
+          "start": 12,
+          "end": 14,
+          "label": "O"
+        },
+        {
+          "text": "shoe",
+          "normalized": "shoe",
+          "start": 15,
+          "end": 19,
+          "label": "B-category"
+        },
+        {
+          "text": "waterproof",
+          "normalized": "waterproof",
+          "start": 20,
+          "end": 30,
+          "label": "B-feature"
+        },
+        {
+          "text": "size",
+          "normalized": "size",
+          "start": 31,
+          "end": 35,
+          "label": "O"
+        },
+        {
+          "text": "extra",
+          "normalized": "extra",
+          "start": 36,
+          "end": 41,
+          "label": "B-size"
+        },
+        {
+          "text": "large",
+          "normalized": "large",
+          "start": 42,
+          "end": 47,
+          "label": "I-size"
+        },
+        {
+          "text": "over",
+          "normalized": "over",
+          "start": 48,
+          "end": 52,
+          "label": "B-price"
+        },
+        {
+          "text": "€",
+          "normalized": "€",
+          "start": 53,
+          "end": 54,
+          "label": "I-price"
+        },
+        {
+          "text": "168",
+          "normalized": "168",
+          "start": 54,
+          "end": 57,
+          "label": "I-price"
+        },
+        {
+          "text": "include",
+          "normalized": "include",
+          "start": 58,
+          "end": 65,
+          "label": "B-availability"
+        },
+        {
+          "text": "sold",
+          "normalized": "sold",
+          "start": 66,
+          "end": 70,
+          "label": "I-availability"
+        },
+        {
+          "text": "out",
+          "normalized": "out",
+          "start": 71,
+          "end": 74,
+          "label": "I-availability"
+        },
+        {
+          "text": "too",
+          "normalized": "too",
+          "start": 75,
+          "end": 78,
+          "label": "I-availability"
+        }
+      ]
+    }
+  ],
+  "test": [
+    {
+      "query": "please i would like Bourbon quick-drying short size 28 for female at most €88",
+      "template": "would-like",
+      "tokens": [
+        {
+          "text": "please",
+          "normalized": "please",
+          "start": 0,
+          "end": 6,
+          "label": "O"
+        },
+        {
+          "text": "i",
+          "normalized": "i",
+          "start": 7,
+          "end": 8,
+          "label": "O"
+        },
+        {
+          "text": "would",
+          "normalized": "would",
+          "start": 9,
+          "end": 14,
+          "label": "O"
+        },
+        {
+          "text": "like",
+          "normalized": "like",
+          "start": 15,
+          "end": 19,
+          "label": "O"
+        },
+        {
+          "text": "Bourbon",
+          "normalized": "bourbon",
+          "start": 20,
+          "end": 27,
+          "label": "B-color"
+        },
+        {
+          "text": "quick-drying",
+          "normalized": "quick-drying",
+          "start": 28,
+          "end": 40,
+          "label": "B-feature"
+        },
+        {
+          "text": "short",
+          "normalized": "short",
+          "start": 41,
+          "end": 46,
+          "label": "B-category"
+        },
+        {
+          "text": "size",
+          "normalized": "size",
+          "start": 47,
+          "end": 51,
+          "label": "O"
+        },
+        {
+          "text": "28",
+          "normalized": "28",
+          "start": 52,
+          "end": 54,
+          "label": "B-size"
+        },
+        {
+          "text": "for",
+          "normalized": "for",
+          "start": 55,
+          "end": 58,
+          "label": "O"
+        },
+        {
+          "text": "female",
+          "normalized": "female",
+          "start": 59,
+          "end": 65,
+          "label": "B-gender"
+        },
+        {
+          "text": "at",
+          "normalized": "at",
+          "start": 66,
+          "end": 68,
+          "label": "B-price"
+        },
+        {
+          "text": "most",
+          "normalized": "most",
+          "start": 69,
+          "end": 73,
+          "label": "I-price"
+        },
+        {
+          "text": "€",
+          "normalized": "€",
+          "start": 74,
+          "end": 75,
+          "label": "I-price"
+        },
+        {
+          "text": "88",
+          "normalized": "88",
+          "start": 75,
+          "end": 77,
+          "label": "I-price"
+        }
+      ]
+    },
+    {
+      "query": "i would like Ink Heather caps",
+      "template": "would-like",
+      "tokens": [
+        {
+          "text": "i",
+          "normalized": "i",
+          "start": 0,
+          "end": 1,
+          "label": "O"
+        },
+        {
+          "text": "would",
+          "normalized": "would",
+          "start": 2,
+          "end": 7,
+          "label": "O"
+        },
+        {
+          "text": "like",
+          "normalized": "like",
+          "start": 8,
+          "end": 12,
+          "label": "O"
+        },
+        {
+          "text": "Ink",
+          "normalized": "ink",
+          "start": 13,
+          "end": 16,
+          "label": "B-color"
+        },
+        {
+          "text": "Heather",
+          "normalized": "heather",
+          "start": 17,
+          "end": 24,
+          "label": "I-color"
+        },
+        {
+          "text": "caps",
+          "normalized": "caps",
+          "start": 25,
+          "end": 29,
+          "label": "B-category"
+        }
+      ]
+    }
+  ]
+}

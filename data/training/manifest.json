@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "seed": 20261012,
+  "perTemplate": 800,
+  "source": "annotated synthetic phrases; shared aliases and snapshot color names",
+  "handwrittenEvaluationUsed": false,
+  "splits": {
+    "train": {
+      "examples": 6400,
+      "tokens": 67077,
+      "templates": [
+        "compact",
+        "show",
+        "find",
+        "want",
+        "size-first",
+        "price-first",
+        "feature-first",
+        "color-last"
+      ],
+      "sha256": "69ff0e125288a2ea71dc5ab2657f2eb62a1f642ca061e968e89516b75003f6e7"
+    },
+    "validation": {
+      "examples": 1600,
+      "tokens": 18956,
+      "templates": [
+        "please",
+        "gender-last"
+      ],
+      "sha256": "d37739601351f0170fc11d0ca36662cc0b72cde33100f575d0bba39955c09eff"
+    },
+    "test": {
+      "examples": 1600,
+      "tokens": 19220,
+      "templates": [
+        "would-like",
+        "price-middle"
+      ],
+      "sha256": "293650b093847489016244ed45df947d37ecabb457b7cde862c6377a17bc6ffe"
+    }
+  },
+  "vocabularySize": 301,
+  "labels": [
+    "O",
+    "B-category",
+    "I-category",
+    "B-gender",
+    "I-gender",
+    "B-color",
+    "I-color",
+    "B-size",
+    "I-size",
+    "B-feature",
+    "I-feature",
+    "B-price",
+    "I-price",
+    "B-availability",
+    "I-availability",
+    "B-unsupported",
+    "I-unsupported"
+  ]
+}

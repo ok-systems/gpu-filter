@@ -2,3 +2,6 @@ node_modules/
 dist/
 __pycache__/
 *.pyc
+.venv/
+data/training/generated/
+training/checkpoints/

@@ -4,12 +4,16 @@ Turn natural-language clothing searches into structured filters with a small
 model running in the browser. The current baseline includes the shared filter
 contract, an importable async API, a rules parser with source spans, handwritten
 evaluation queries, deterministic catalog matching, and a local browser demo.
-Model training and CPU/WebGPU model inference are not implemented yet.
+A tiny token classifier has now been trained locally and exported. CPU/WebGPU
+model inference is not connected to the public API yet.
 
 ## Layout
 
 ```text
 data/vuori-catalogue/        Captured product data and its Python importer
+data/training/              Synthetic dataset manifest and labeled samples
+training/                   Dataset generator and offline PyTorch trainer
+models/tiny-filter-v1/      Learned weights, tensor contract, parity, and report
 packages/core/src/          Shared filter types, validation, and pure matcher
 packages/catalog-vuori/src/ Source-specific catalog adapter and field mappings
 packages/tokenizer/src/     Text tokens, normalization, and original offsets
@@ -105,9 +109,11 @@ generalization measurement or trained-model accuracy claim.
 
 ## Next stages
 
-1. Synthetic training generator and tiny PyTorch token classifier.
-2. Exported model and TypeScript CPU inference with numerical parity checks.
+1. TypeScript CPU inference and span-to-filter decoding with numerical parity.
+2. End-to-end learned-parser evaluation on structured filters and diagnostics.
 3. WGSL/WebGPU inference, quantization, and measured CPU/GPU benchmarks.
+
+The offline training milestone is documented in [training/README.md](training/README.md).
 
 Keep synthetic training data separate from `tests/fixtures/queries.json`; the
 handwritten suite is an evaluation set, not training input.
