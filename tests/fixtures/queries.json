@@ -1,0 +1,953 @@
+[
+  {
+    "id": "query-01",
+    "query": "men’s black joggers under $120",
+    "expected": {
+      "filters": {
+        "categories": [
+          "joggers"
+        ],
+        "genders": [
+          "mens"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "black"
+          }
+        ],
+        "price": {
+          "currency": "USD",
+          "max": {
+            "amountMinor": 12000,
+            "inclusive": false
+          }
+        }
+      },
+      "issues": []
+    },
+    "mustInclude": [
+      "sunday-performance-jogger"
+    ]
+  },
+  {
+    "id": "query-02",
+    "query": "women’s leggings size M",
+    "expected": {
+      "filters": {
+        "categories": [
+          "leggings"
+        ],
+        "genders": [
+          "womens"
+        ],
+        "sizes": [
+          "M"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": [
+      "daily-legging"
+    ]
+  },
+  {
+    "id": "query-03",
+    "query": "water-resistant jackets",
+    "expected": {
+      "filters": {
+        "categories": [
+          "jacket"
+        ],
+        "features": [
+          "water-resistant"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": [
+      "outdoor-trainer-shell"
+    ]
+  },
+  {
+    "id": "query-04",
+    "query": "black jackets",
+    "expected": {
+      "filters": {
+        "categories": [
+          "jacket"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "black"
+          }
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-05",
+    "query": "men's shorts",
+    "expected": {
+      "filters": {
+        "categories": [
+          "shorts"
+        ],
+        "genders": [
+          "mens"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-06",
+    "query": "women's tank tops",
+    "expected": {
+      "filters": {
+        "categories": [
+          "tank"
+        ],
+        "genders": [
+          "womens"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-07",
+    "query": "blue hoodies size L",
+    "expected": {
+      "filters": {
+        "categories": [
+          "hoodie"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "blue"
+          }
+        ],
+        "sizes": [
+          "L"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-08",
+    "query": "grey pants under $100",
+    "expected": {
+      "filters": {
+        "categories": [
+          "pants"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "grey"
+          }
+        ],
+        "price": {
+          "currency": "USD",
+          "max": {
+            "amountMinor": 10000,
+            "inclusive": false
+          }
+        }
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-09",
+    "query": "black leggings size XS",
+    "expected": {
+      "filters": {
+        "categories": [
+          "leggings"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "black"
+          }
+        ],
+        "sizes": [
+          "XS"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-10",
+    "query": "white t-shirts",
+    "expected": {
+      "filters": {
+        "categories": [
+          "t-shirt"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "white"
+          }
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-11",
+    "query": "men's polo shirts",
+    "expected": {
+      "filters": {
+        "categories": [
+          "polo"
+        ],
+        "genders": [
+          "mens"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-12",
+    "query": "red sports bras",
+    "expected": {
+      "filters": {
+        "categories": [
+          "bra"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "red"
+          }
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-13",
+    "query": "green boardshorts",
+    "expected": {
+      "filters": {
+        "categories": [
+          "boardshorts"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "green"
+          }
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-14",
+    "query": "women's dresses under $150",
+    "expected": {
+      "filters": {
+        "categories": [
+          "dress"
+        ],
+        "genders": [
+          "womens"
+        ],
+        "price": {
+          "currency": "USD",
+          "max": {
+            "amountMinor": 15000,
+            "inclusive": false
+          }
+        }
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-15",
+    "query": "skirts size S",
+    "expected": {
+      "filters": {
+        "categories": [
+          "skirt"
+        ],
+        "sizes": [
+          "S"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-16",
+    "query": "black hats",
+    "expected": {
+      "filters": {
+        "categories": [
+          "hat"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "black"
+          }
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-17",
+    "query": "bags under $80",
+    "expected": {
+      "filters": {
+        "categories": [
+          "bag"
+        ],
+        "price": {
+          "currency": "USD",
+          "max": {
+            "amountMinor": 8000,
+            "inclusive": false
+          }
+        }
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-18",
+    "query": "waterproof jackets",
+    "expected": {
+      "filters": {
+        "categories": [
+          "jacket"
+        ],
+        "features": [
+          "waterproof"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-19",
+    "query": "quick-drying shorts",
+    "expected": {
+      "filters": {
+        "categories": [
+          "shorts"
+        ],
+        "features": [
+          "quick-drying"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-20",
+    "query": "moisture-wicking tops size XL",
+    "expected": {
+      "filters": {
+        "sizes": [
+          "XL"
+        ],
+        "features": [
+          "moisture-wicking"
+        ],
+        "categories": [
+          "top"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-21",
+    "query": "anti-odor t-shirts",
+    "expected": {
+      "filters": {
+        "categories": [
+          "t-shirt"
+        ],
+        "features": [
+          "anti-odor"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-22",
+    "query": "four-way stretch leggings",
+    "expected": {
+      "filters": {
+        "categories": [
+          "leggings"
+        ],
+        "features": [
+          "4-way-stretch"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-23",
+    "query": "two-way stretch pants",
+    "expected": {
+      "filters": {
+        "categories": [
+          "pants"
+        ],
+        "features": [
+          "2-way-stretch"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-24",
+    "query": "hoodies made with recycled content",
+    "expected": {
+      "filters": {
+        "categories": [
+          "hoodie"
+        ],
+        "features": [
+          "recycled-content"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-25",
+    "query": "pants over $100",
+    "expected": {
+      "filters": {
+        "categories": [
+          "pants"
+        ],
+        "price": {
+          "currency": "USD",
+          "min": {
+            "amountMinor": 10000,
+            "inclusive": false
+          }
+        }
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-26",
+    "query": "jackets at least $100",
+    "expected": {
+      "filters": {
+        "categories": [
+          "jacket"
+        ],
+        "price": {
+          "currency": "USD",
+          "min": {
+            "amountMinor": 10000,
+            "inclusive": true
+          }
+        }
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-27",
+    "query": "shorts up to $80",
+    "expected": {
+      "filters": {
+        "categories": [
+          "shorts"
+        ],
+        "price": {
+          "currency": "USD",
+          "max": {
+            "amountMinor": 8000,
+            "inclusive": true
+          }
+        }
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-28",
+    "query": "leggings between $80 and $120",
+    "expected": {
+      "filters": {
+        "categories": [
+          "leggings"
+        ],
+        "price": {
+          "currency": "USD",
+          "min": {
+            "amountMinor": 8000,
+            "inclusive": true
+          },
+          "max": {
+            "amountMinor": 12000,
+            "inclusive": true
+          }
+        }
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-29",
+    "query": "t-shirts below $50.50",
+    "expected": {
+      "filters": {
+        "categories": [
+          "t-shirt"
+        ],
+        "price": {
+          "currency": "USD",
+          "max": {
+            "amountMinor": 5050,
+            "inclusive": false
+          }
+        }
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-30",
+    "query": "pants for exactly $128",
+    "expected": {
+      "filters": {
+        "categories": [
+          "pants"
+        ],
+        "price": {
+          "currency": "USD",
+          "min": {
+            "amountMinor": 12800,
+            "inclusive": true
+          },
+          "max": {
+            "amountMinor": 12800,
+            "inclusive": true
+          }
+        }
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-31",
+    "query": "jackets under €100",
+    "expected": {
+      "filters": {
+        "categories": [
+          "jacket"
+        ],
+        "price": {
+          "currency": "EUR",
+          "max": {
+            "amountMinor": 10000,
+            "inclusive": false
+          }
+        }
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-32",
+    "query": "shorts under £60",
+    "expected": {
+      "filters": {
+        "categories": [
+          "shorts"
+        ],
+        "price": {
+          "currency": "GBP",
+          "max": {
+            "amountMinor": 6000,
+            "inclusive": false
+          }
+        }
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-33",
+    "query": "Charcoal Heather joggers",
+    "expected": {
+      "filters": {
+        "categories": [
+          "joggers"
+        ],
+        "colors": [
+          {
+            "kind": "name",
+            "value": "Charcoal Heather"
+          }
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-34",
+    "query": "Navy Heather t-shirts",
+    "expected": {
+      "filters": {
+        "categories": [
+          "t-shirt"
+        ],
+        "colors": [
+          {
+            "kind": "name",
+            "value": "Navy Heather"
+          }
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-35",
+    "query": "men's underwear size XXL",
+    "expected": {
+      "filters": {
+        "categories": [
+          "underwear"
+        ],
+        "genders": [
+          "mens"
+        ],
+        "sizes": [
+          "XXL"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-36",
+    "query": "women's insulated vests",
+    "expected": {
+      "filters": {
+        "categories": [
+          "vest"
+        ],
+        "genders": [
+          "womens"
+        ]
+      },
+      "issues": [
+        {
+          "code": "unknown-term",
+          "phrase": "insulated"
+        }
+      ]
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-37",
+    "query": "water-resistant moisture-wicking jackets",
+    "expected": {
+      "filters": {
+        "categories": [
+          "jacket"
+        ],
+        "features": [
+          "water-resistant",
+          "moisture-wicking"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-38",
+    "query": "show sold-out black shorts too",
+    "expected": {
+      "filters": {
+        "categories": [
+          "shorts"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "black"
+          }
+        ],
+        "availableOnly": false
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-39",
+    "query": "size 32 pants",
+    "expected": {
+      "filters": {
+        "categories": [
+          "pants"
+        ],
+        "sizes": [
+          "32"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-40",
+    "query": "XS women's hoodies",
+    "expected": {
+      "filters": {
+        "categories": [
+          "hoodie"
+        ],
+        "genders": [
+          "womens"
+        ],
+        "sizes": [
+          "XS"
+        ]
+      },
+      "issues": []
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-41",
+    "query": "cheap joggers",
+    "expected": {
+      "filters": {
+        "categories": [
+          "joggers"
+        ]
+      },
+      "issues": [
+        {
+          "code": "subjective-price",
+          "phrase": "cheap"
+        }
+      ]
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-42",
+    "query": "affordable jackets",
+    "expected": {
+      "filters": {
+        "categories": [
+          "jacket"
+        ]
+      },
+      "issues": [
+        {
+          "code": "subjective-price",
+          "phrase": "affordable"
+        }
+      ]
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-43",
+    "query": "jackets that aren't black",
+    "expected": {
+      "filters": {
+        "categories": [
+          "jacket"
+        ]
+      },
+      "issues": [
+        {
+          "code": "unsupported-negation",
+          "phrase": "aren't black"
+        }
+      ]
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-44",
+    "query": "leggings without pockets",
+    "expected": {
+      "filters": {
+        "categories": [
+          "leggings"
+        ]
+      },
+      "issues": [
+        {
+          "code": "unsupported-negation",
+          "phrase": "without pockets"
+        }
+      ]
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-45",
+    "query": "shorts or joggers",
+    "expected": {
+      "filters": {},
+      "issues": [
+        {
+          "code": "unsupported-or",
+          "phrase": "shorts or joggers"
+        }
+      ]
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-46",
+    "query": "black or blue jackets",
+    "expected": {
+      "filters": {
+        "categories": [
+          "jacket"
+        ]
+      },
+      "issues": [
+        {
+          "code": "unsupported-or",
+          "phrase": "black or blue"
+        }
+      ]
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-47",
+    "query": "convert jacket prices to euros",
+    "expected": {
+      "filters": {
+        "categories": [
+          "jacket"
+        ]
+      },
+      "issues": [
+        {
+          "code": "unsupported-currency-conversion",
+          "phrase": "convert jacket prices to euros"
+        }
+      ]
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-48",
+    "query": "medium-priced pants",
+    "expected": {
+      "filters": {
+        "categories": [
+          "pants"
+        ]
+      },
+      "issues": [
+        {
+          "code": "subjective-price",
+          "phrase": "medium-priced"
+        }
+      ]
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-49",
+    "query": "Nike jackets",
+    "expected": {
+      "filters": {
+        "categories": [
+          "jacket"
+        ]
+      },
+      "issues": [
+        {
+          "code": "unknown-term",
+          "phrase": "Nike"
+        }
+      ]
+    },
+    "mustInclude": []
+  },
+  {
+    "id": "query-50",
+    "query": "size 7 shoes",
+    "expected": {
+      "filters": {
+        "categories": [
+          "shoes"
+        ]
+      },
+      "issues": [
+        {
+          "code": "ambiguous-size",
+          "phrase": "size 7"
+        }
+      ]
+    },
+    "mustInclude": []
+  }
+]
