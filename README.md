@@ -2,9 +2,9 @@
 
 Turn natural-language clothing searches into structured filters with a small
 model running in the browser. The current baseline includes the shared filter
-contract, a rules parser with token offsets, handwritten evaluation queries, and
-deterministic catalog matching. Model training, WebGPU inference, and the demo
-UI are the next stages; they are not implemented yet.
+contract, an importable async API, a rules parser with source spans, handwritten
+evaluation queries, deterministic catalog matching, and a local browser demo.
+Model training and CPU/WebGPU model inference are not implemented yet.
 
 ## Layout
 
@@ -15,6 +15,8 @@ packages/catalog-vuori/src/ Source-specific catalog adapter and field mappings
 packages/tokenizer/src/     Text tokens, normalization, and original offsets
 packages/parser-rules/src/  Rules baseline and explicit vocabulary/aliases
 packages/search/src/        Parser-independent query-to-catalog composition
+packages/gpu-filter/src/    Public async parse API and truthful backend reporting
+apps/demo/                 Vite browser playground and build-time data projection
 tests/fixtures/queries.json 50 handwritten parser targets with expected issues
 tests/                     Core behavior and real-snapshot integration checks
 scripts/search-catalogue.ts Structured-filter CLI example
@@ -40,6 +42,7 @@ npm run check
 npm run search:catalogue
 npm run search:query -- 'black joggers under $120'
 npm run evaluate:rules
+npm run dev
 ```
 
 The default search finds available men's black joggers under $120. Supply an
@@ -56,6 +59,38 @@ filters, token roles/offsets, and issues. Queries with issues return
 `needs-clarification`, no results, and CLI exit code 2. The matcher requires no
 network calls; images are remote references inherited from the snapshot.
 
+`npm run dev` serves the browser demo at `http://127.0.0.1:5173/` with product
+cards, examples, filter chips, source spans, diagnostics, and JSON inspection.
+
+## Library API
+
+Build the local workspace package with `npm run build:api`, then import it by
+its final package name:
+
+```ts
+import { parse } from "gpu-filter";
+
+const result = await parse("men's black joggers under $120", {
+  backend: "rules",
+  currency: "USD",
+});
+
+console.log(result.filters);
+console.log(result.diagnostics);
+console.log(result.spans);
+console.log(result.backend);
+```
+
+This local/private package has not been published to npm. Explicit `cpu` or
+`webgpu` selection returns an unavailable result with no parsing and no hidden
+fallback. Default `auto` currently selects rules with an informational diagnostic.
+Model metadata is `null` until a learned runtime exists.
+See [the public contract](docs/public-api.md).
+
+`npm run build` builds the ESM library with declarations and the static demo.
+The demo includes a generic catalog projection; raw snapshots and the Python
+importer stay outside browser assets.
+
 ## Validation
 
 `npm run check` runs strict TypeScript checking and Node's test runner. Checks
@@ -70,10 +105,9 @@ generalization measurement or trained-model accuracy claim.
 
 ## Next stages
 
-1. Minimal browser demo showing filters, token roles, issues, and matching products.
-2. Synthetic training generator and tiny PyTorch token classifier.
-3. Exported model and TypeScript CPU inference with numerical parity checks.
-4. WGSL/WebGPU inference, quantization, and measured CPU/GPU benchmarks.
+1. Synthetic training generator and tiny PyTorch token classifier.
+2. Exported model and TypeScript CPU inference with numerical parity checks.
+3. WGSL/WebGPU inference, quantization, and measured CPU/GPU benchmarks.
 
 Keep synthetic training data separate from `tests/fixtures/queries.json`; the
 handwritten suite is an evaluation set, not training input.

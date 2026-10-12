@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A local natural-language product filter playground. Inspect extracted filters, diagnostics, and source spans." />
+    <title>gpu-filter — query playground</title>
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="wordmark" href="/" aria-label="gpu-filter home"><span class="mark">g/</span> gpu-filter</a>
+      <span class="masthead-note">A SMALL MODEL. A PRECISE SEARCH.</span>
+      <span class="stage"><span class="dot"></span> Rules baseline</span>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">THE QUERY PLAYGROUND <span> / 001</span></p>
+        <h1>Your words.<br /><span>Exact filters.</span></h1>
+        <p class="intro-copy">Describe what you're looking for. See how a query becomes filters, then explore the products that actually match.</p>
+        <div class="catalog-stats" id="catalog-stats">Loading the catalog snapshot…</div>
+      </section>
+      <section class="workspace" aria-label="Search playground">
+        <div class="search-area">
+          <form id="search-form" class="query-box">
+            <label for="query">WHAT ARE YOU LOOKING FOR?</label>
+            <div class="input-row"><input id="query" name="query" type="text" value="men’s black joggers under $120" autocomplete="off" maxlength="500" disabled /><button id="search-button" type="submit" disabled>Search <span aria-hidden="true">↗</span></button></div>
+            <div class="query-options"><label for="backend">Backend <select id="backend"><option value="rules">Rules baseline</option><option value="auto">Auto</option><option value="webgpu">WebGPU model</option><option value="cpu">CPU model</option></select></label><span>Query processing stays in your browser.</span></div>
+          </form>
+          <div class="examples" aria-label="Example queries"><span>TRY</span><button type="button" data-query="women’s leggings size M">Leggings, size M</button><button type="button" data-query="water-resistant jackets">Rain-ready jackets</button><button type="button" data-query="Charcoal Heather joggers">A specific color</button><button type="button" data-query="cheap joggers">An ambiguous query</button></div>
+          <section id="diagnostics" class="diagnostics" aria-live="polite" hidden></section>
+          <div class="result-heading"><div><p class="eyebrow">CATALOG MATCHES</p><h2 id="result-title">Preparing your search</h2></div><span id="timing" class="timing"></span></div>
+          <div id="filter-chips" class="filter-chips" aria-label="Extracted filters"></div>
+          <div id="results" class="product-grid" aria-live="polite" aria-busy="true"></div>
+          <button id="load-more" class="load-more" type="button" hidden>Show more matches</button>
+          <p class="snapshot-note">Vuori catalog snapshot · 12 October 2026 · Prices in USD. Stock and prices may have changed. Product images load from Vuori’s CDN.</p>
+        </div>
+        <aside class="inspector" aria-label="Parser inspection">
+          <div class="inspector-header"><p class="eyebrow">UNDER THE HOOD</p><span id="actual-backend" class="backend-label">RULES</span></div>
+          <p class="inspector-note">This version uses deterministic rules. The trained CPU and WebGPU model runtimes are not implemented yet.</p>
+          <section><h3>01 <span>Source spans</span></h3><div id="spans" class="spans"></div><p class="inspector-hint">Each highlight preserves its position in your original query.</p></section>
+          <section><h3>02 <span>Structured filters</span></h3><pre id="filter-json" tabindex="0">{}</pre></section>
+          <section><h3>03 <span>The library API</span></h3><pre class="api-code" tabindex="0">import { parse } from "gpu-filter";
+
+const result = await parse(query, {
+  backend: "rules",
+  currency: "USD",
+});
+
+result.filters;
+result.diagnostics;
+result.spans;
+result.backend;</pre></section>
+          <details><summary>Full parse result</summary><pre id="output-json" tabindex="0">{}</pre></details>
+        </aside>
+      </section>
+    </main>
+    <footer><span>gpu-filter / an experiment in local inference</span><span>Rules → training → CPU → WebGPU</span></footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

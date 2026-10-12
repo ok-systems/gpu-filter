@@ -4,9 +4,9 @@ import { tokenize } from "../../tokenizer/src/index.ts";
 import type { Token } from "../../tokenizer/src/index.ts";
 import { categoryAliases, colorGroupAliases, featureAliases, filler, genderAliases, sizeAliases } from "./lexicon.ts";
 
-export type TokenRole = "category" | "gender" | "color" | "feature" | "size" | "price" | "ignored" | "issue" | "unknown";
+export type TokenRole = "category" | "gender" | "color" | "feature" | "size" | "price" | "availability" | "ignored" | "issue" | "unknown";
 export interface AnalyzedToken extends Token { role: TokenRole }
-export interface QueryAnalysis extends ParseResult { tokens: AnalyzedToken[] }
+export interface QueryAnalysis extends ParseResult { tokens: AnalyzedToken[]; issueSpans: { start: number; end: number }[] }
 export interface RulesOptions {
   defaultCurrency?: "USD" | "EUR" | "GBP";
   /** Inject catalog vocabulary; no product data or source-specific imports here. */
@@ -37,15 +37,15 @@ export function createRulesParser(options: RulesOptions = {}) {
 
   function analyze(query: string): QueryAnalysis {
     const tokens: AnalyzedToken[] = tokenize(query).map(t => ({ ...t, role: "unknown" }));
-    if (!tokens.length) return { filters: {}, issues: [{ code: "unknown-term", phrase: query }], tokens };
+    if (!tokens.length) return { filters: {}, issues: [{ code: "unknown-term", phrase: query }], tokens, issueSpans: [{ start: 0, end: query.length }] };
     const f: EcommerceFilter = {};
-    const issues: (QueryIssue & { position: number })[] = [];
+    const issues: (QueryIssue & { position: number; end: number })[] = [];
     const word = (i: number) => tokens[i]?.normalized;
     const open = (i: number) => tokens[i]?.role === "unknown";
     const phrase = (start: number, end: number) => query.slice(tokens[start]!.start, tokens[end - 1]!.end);
     function mark(start: number, end: number, role: TokenRole) { for (let i = start; i < end; i++) tokens[i]!.role = role; }
     function issue(code: QueryIssue["code"], start: number, end: number) {
-      issues.push({ code, phrase: phrase(start, end), position: tokens[start]!.start });
+      issues.push({ code, phrase: phrase(start, end), position: tokens[start]!.start, end: tokens[end - 1]!.end });
       mark(start, end, "issue");
     }
     function entryAt(i: number): Entry | undefined {
@@ -87,7 +87,7 @@ export function createRulesParser(options: RulesOptions = {}) {
     }
     const conversion = tokens.findIndex(t => t.normalized === "convert");
     if (conversion >= 0) {
-      issues.push({ code: "unsupported-currency-conversion", phrase: phrase(conversion, tokens.length), position: tokens[conversion]!.start });
+      issues.push({ code: "unsupported-currency-conversion", phrase: phrase(conversion, tokens.length), position: tokens[conversion]!.start, end: tokens.at(-1)!.end });
       for (let i = conversion; i < tokens.length; i++) if (["convert", "price", "prices", "to"].includes(word(i)!) || currencies[word(i)!]) mark(i, i + 1, "issue");
     }
     // Prices consume their numeric tokens before sizes are considered.
@@ -126,7 +126,7 @@ export function createRulesParser(options: RulesOptions = {}) {
       if (word(i) === "sold-out" || (word(i) === "sold" && word(i + 1) === "out")) {
         const end = i + (word(i) === "sold-out" ? 1 : 2);
         if (tokens.some(t => ["too", "include", "including"].includes(t.normalized))) {
-          f.availableOnly = false; mark(i, end, "ignored");
+          f.availableOnly = false; mark(i, end, "availability");
         } else issue("unknown-term", i, end);
         continue;
       }
@@ -172,7 +172,9 @@ export function createRulesParser(options: RulesOptions = {}) {
       while (end < tokens.length && open(end)) end++;
       issue("unknown-term", i, end);
     }
-    return { filters: validateFilter(f), issues: issues.sort((a, b) => a.position - b.position).map(({ code, phrase }) => ({ code, phrase })), tokens };
+    issues.sort((a, b) => a.position - b.position);
+    return { filters: validateFilter(f), issues: issues.map(({ code, phrase }) => ({ code, phrase })), tokens,
+      issueSpans: issues.map(i => ({ start: i.position, end: i.end })) };
   }
   return {
     analyze,

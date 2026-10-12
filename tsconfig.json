@@ -5,6 +5,7 @@
     "moduleResolution": "NodeNext",
     "strict": true,
     "types": ["node"],
+    "paths": { "gpu-filter": ["./packages/gpu-filter/src/index.ts"] },
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
@@ -12,5 +13,5 @@
     "noUncheckedIndexedAccess": true,
     "skipLibCheck": true
   },
-  "include": ["packages/**/*.ts", "tests/**/*.ts", "scripts/**/*.ts"]
+  "include": ["packages/**/*.ts", "tests/**/*.ts", "scripts/**/*.ts", "apps/**/*.ts"]
 }
