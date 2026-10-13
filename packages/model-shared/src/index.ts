@@ -30,7 +30,12 @@ export interface ModelManifest {
     vocabulary: string[];
     labels: string[];
   };
-  tensors: { name: string; shape: number[]; byteOffset: number; byteLength: number }[];
+  tensors: {
+    name: string;
+    shape: number[];
+    byteOffset: number;
+    byteLength: number;
+  }[];
 }
 export interface Prediction extends Token {
   tokenId: number;
@@ -109,7 +114,10 @@ export function validateManifest(value: unknown): ModelManifest {
     "classifier.weight": [c.labels.length, 32],
     "classifier.bias": [c.labels.length],
   };
-  if (!Array.isArray(m.tensors) || m.tensors.length !== Object.keys(shapes).length) {
+  if (
+    !Array.isArray(m.tensors) ||
+    m.tensors.length !== Object.keys(shapes).length
+  ) {
     throw new Error("Invalid model tensors");
   }
   let offset = 0;
@@ -135,7 +143,10 @@ export function validateManifest(value: unknown): ModelManifest {
 }
 
 /** Decode the exported float32 weights and reject invalid values. */
-export function readWeights(manifest: ModelManifest, bytes: Uint8Array): Float32Array {
+export function readWeights(
+  manifest: ModelManifest,
+  bytes: Uint8Array,
+): Float32Array {
   validateManifest(manifest);
   if (bytes.byteLength !== manifest.weightsBytes) {
     throw new Error("Model weight size mismatch");
@@ -152,12 +163,20 @@ export function readWeights(manifest: ModelManifest, bytes: Uint8Array): Float32
 }
 
 /** Reject token IDs or sequence lengths that the model cannot process. */
-export function validateTokenIds(ids: readonly number[], manifest: ModelManifest): void {
+export function validateTokenIds(
+  ids: readonly number[],
+  manifest: ModelManifest,
+): void {
   if (ids.length > 128) {
     throw new RangeError("Model supports at most 128 tokens");
   }
   if (
-    ids.some((id) => !Number.isInteger(id) || id < 1 || id >= manifest.contract.vocabulary.length)
+    ids.some(
+      (id) =>
+        !Number.isInteger(id) ||
+        id < 1 ||
+        id >= manifest.contract.vocabulary.length,
+    )
   ) {
     throw new RangeError("Invalid real-token ID");
   }
@@ -165,11 +184,15 @@ export function validateTokenIds(ids: readonly number[], manifest: ModelManifest
 
 /** Create a query encoder using the exported model vocabulary. */
 export function createEncoder(manifest: ModelManifest) {
-  const vocabulary = new Map(manifest.contract.vocabulary.map((v, i) => [v, i]));
+  const vocabulary = new Map(
+    manifest.contract.vocabulary.map((v, i) => [v, i]),
+  );
   return (query: string) => {
     const tokens = tokenize(query);
     const ids = tokens.map(
-      (t) => vocabulary.get(vocabularyKey(t.normalized)) ?? manifest.contract.unknownId,
+      (t) =>
+        vocabulary.get(vocabularyKey(t.normalized)) ??
+        manifest.contract.unknownId,
     );
     validateTokenIds(ids, manifest);
     return { tokens, ids };
@@ -192,14 +215,25 @@ export function predictionsFromLogits(
     throw new Error("Invalid model logits");
   }
   return tokens.map((t, position) => {
-    const row = logits.subarray(position * labels.length, (position + 1) * labels.length);
+    const row = logits.subarray(
+      position * labels.length,
+      (position + 1) * labels.length,
+    );
     let best = 0;
     for (let i = 1; i < row.length; i++) {
       if (row[i]! > row[best]!) {
         best = i;
       }
     }
-    const denominator = row.reduce((sum, v) => sum + Math.exp(v - row[best]!), 0);
-    return { ...t, tokenId: ids[position]!, label: labels[best]!, confidence: 1 / denominator };
+    const denominator = row.reduce(
+      (sum, v) => sum + Math.exp(v - row[best]!),
+      0,
+    );
+    return {
+      ...t,
+      tokenId: ids[position]!,
+      label: labels[best]!,
+      confidence: 1 / denominator,
+    };
   });
 }
