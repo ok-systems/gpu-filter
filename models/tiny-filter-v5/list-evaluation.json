@@ -1,9 +1,0 @@
-{
-  "suite": "Handwritten facet-list development queries; exact texts excluded from training, not a blind generalization study",
-  "total": 25,
-  "supported": 16,
-  "exactAccepted": 16,
-  "unsupportedBlocked": 9,
-  "incorrectAccepted": 0,
-  "failures": []
-}

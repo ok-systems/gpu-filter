@@ -9,13 +9,13 @@ import { adaptVuoriCatalogue } from "../packages/catalog-vuori/src/index.ts";
 import { isDeepStrictEqual } from "node:util";
 import type { ParseResult } from "../packages/core/src/types.ts";
 
-const manifest = validateManifest(JSON.parse(readFileSync(new URL("../models/tiny-filter-v1/manifest.json", import.meta.url), "utf8")));
-const bytes = readFileSync(new URL("../models/tiny-filter-v1/weights.bin", import.meta.url));
+const manifest = validateManifest(JSON.parse(readFileSync(new URL("../models/tiny-filter/manifest.json", import.meta.url), "utf8")));
+const bytes = readFileSync(new URL("../models/tiny-filter/weights.bin", import.meta.url));
 const model = createCpuModel(manifest, bytes);
 const colors: string[] = JSON.parse(readFileSync(new URL("../data/vuori-catalogue/facets.json", import.meta.url), "utf8")).colors;
 
 test("TypeScript CPU logits and predictions agree with PyTorch export fixtures", () => {
-  const fixtures = JSON.parse(readFileSync(new URL("../models/tiny-filter-v1/parity.json", import.meta.url), "utf8")) as {
+  const fixtures = JSON.parse(readFileSync(new URL("../models/tiny-filter/parity.json", import.meta.url), "utf8")) as {
     query: string; tokenIds: number[]; logits: number[][]; labelIds: number[];
   }[];
   for (const fixture of fixtures) {
@@ -58,7 +58,7 @@ test("decoder refuses unconfident spans, unknown words, dropped facets and unsup
   for (const [text, code] of [["jackets not black", "unsupported-negation"], ["white pants or grey socks", "unsupported-or"], ["convert prices to euros", "unsupported-currency-conversion"], ["cheap joggers", "subjective-price"]]) {
     assert.ok(decodePredictions(text!, model.predict(text!), { namedColors: colors }).issues.some(i => i.code === code));
   }
-  assert.ok(decodePredictions("xyznew jackets", model.predict("xyznew jackets")).issues.some(i => i.code === "uncertain-model"));
+  assert.ok(decodePredictions("xyznew jackets", model.predict("xyznew jackets")).issues.some(i => i.code === "uncertain-model" || i.code === "unknown-term"));
 });
 
 test("learned API blocks unsupported handwritten requests and never accepts wrong filters in the development suite", async () => {

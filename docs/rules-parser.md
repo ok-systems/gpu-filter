@@ -52,7 +52,7 @@ require clarification. Multiple features and materials are supported as AND.
 
 Unconnected price clauses such as “over $50 under $100” produce a conflict.
 Complementary bounds joined with AND/BUT and explicit price paraphrases are
-supported; see `training/v6.md`. The parser does not interpret
+supported; see [price grammar](../training/grammar.md). The parser does not interpret
 product names, fuzzy spelling, arbitrary synonyms, ratings, activities, shoe
 size systems, or every possible natural-language operator. The lexicon can be
 extended independently of the matcher.
@@ -94,4 +94,4 @@ Model evaluation will also need held-out templates and fresh queries that did
 not inform model development.
 
 Conversational connectors, the `thar` typo and socks are supported; see
-[the current grammar](conversational-filters.md).
+[facet-list semantics](facet-lists.md).

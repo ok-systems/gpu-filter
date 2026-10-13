@@ -23,11 +23,11 @@ const result = await parse("Charcoal Heather joggers under $120", {
 - `namedColors`: optional source-specific vocabulary, supplied by callers.
   Broad color groups work without it; exact named colors require injection.
 
-The v0.2.0 model added `gift: true` and `materials` filters. Gift eligibility
+The model supports `gift: true` and `materials` filters. Gift eligibility
 means an explicitly classified accessory variant priced strictly below $100 USD;
 stock is checked separately. Materials are an AND list of evidenced presence on
 one colorway, including components. Percentages, mandatory blends and organic/
-recycled material qualifiers are not inferred. See [v2 semantics and training](gift-material-training.md).
+recycled material qualifiers are not inferred. See [training](../training/README.md).
 
 No product data is bundled into the library. Parsing never filters products or
 fetches catalog data; matching is a separate core operation.
@@ -92,16 +92,9 @@ The demo imports `parse` by package name. On `status === "ok"`, filters go to
 catalog projection in its Vite config, and parsing in library packages. Matching
 stays independent of the selected parser and its inference runtime.
 
-The v0.3.0 model added conversational phrasing, socks and adjacent color
-alternatives. See [conversational filters](conversational-filters.md).
-
-The v0.4.0 model added lists of colors/categories/materials and the
-`materialsAny` field for alternatives. See [facet lists](facet-lists.md).
-
-The v0.5.0 model broadened neutral words, punctuation and known currency
-wording. Filler-only rules/auto searches now require clarification. Explicit
-structured empty filters remain valid. See `training/v5.md`.
-
-The active v0.6.1 model supports explicit price paraphrases and complementary
-bounds joined by AND/BUT. Inclusive/exclusive semantics and currency/precision
-checks are documented in `training/v6.md`. Price OR across clauses remains unsupported.
+Conversational phrasing, neutral words, punctuation, socks, adjacent alternatives
+and lists of colors/categories/materials are supported. See [facet lists](facet-lists.md).
+Filler-only rules/auto searches require clarification; structured empty filters
+remain valid. Explicit price paraphrases and complementary bounds joined by
+AND/BUT use the [price grammar](../training/grammar.md). Price OR across clauses
+remains unsupported.

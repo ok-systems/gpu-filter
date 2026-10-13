@@ -1,4 +1,4 @@
-# Facet lists (current runtime, model v0.6.1)
+# Facet lists
 
 ```ts
 await parse("Red, white or grey pants under $200", {backend:"webgpu"});
@@ -50,24 +50,10 @@ confidence/aliases; it never invokes the rules parser. Rules use the same scope
 semantics over their own identified spans. All learned layers still run on WebGPU
 with the explicit GPU backend; no fallback is hidden.
 
-V4 mixes compact, conversational and variable-length synthetic list examples.
-Styles/templates remain split, queries deduplicated, and exact development query
-texts reserved by hash. Handwritten targets are never training labels. Existing
-fixtures for category/material OR now expect supported alternatives; archived
-model reports describe their historical contract. Original source snapshots and
-v1/v2/v3 weights remain separate from the new model.
-
-```sh
-npm run generate:training:v4
-npm run train:model:v4
-MODEL_DIR=models/tiny-filter-v4 npm run test:model
-npm run evaluate:lists -- --write
-npm run evaluate:conversation -- --write
-npm run evaluate:tags -- --write
-npm run evaluate:cpu -- --write
-npm run check
-npm run build
-```
+Training mixes compact, conversational and variable-length list examples with
+style/template separation and reserved evaluation hashes. See
+[training](../training/README.md). Run `npm run evaluate:lists` to inspect current
+coverage and `npm run check` for runtime and benchmark integrity checks.
 
 The browser validation page checks all development suites on real WebGPU against
 CPU outputs and PyTorch fixtures. These are development results, not a blind
@@ -78,6 +64,6 @@ rules fallback. The new frozen `mixed-facets-v1` suite has 8 supported and 6
 clarification targets, including the user-supplied motivating query. All pass
 with exact filters on CPU and rules. Other targets are assistant-authored;
 this is a targeted correctness measurement, not a real-user language study.
-Historical model reports and frozen benchmark labels remain unchanged. Two
+Frozen benchmark labels remain unchanged. Two
 development fixture expectations now reflect the expanded color-list contract.
 See benchmarks/query-understanding/mixed-facets-analysis.md.

@@ -6,7 +6,7 @@ import { enrichVuoriCatalogue } from "../packages/catalog-vuori/src/enrichment.t
 import { matchCatalog } from "../packages/core/src/matcher.ts";
 import { validateFilter } from "../packages/core/src/schema.ts";
 import { createRulesParser } from "../packages/parser-rules/src/index.ts";
-import { styleSplit, generateV2 } from "../training/dataset-v2.ts";
+import { styleSplit, generateCatalogueDataset } from "../training/catalogue-dataset.ts";
 import { parse } from "../packages/gpu-filter/src/index.ts";
 import { createCpuModel, validateManifest } from "../packages/model-cpu/src/index.ts";
 import { isDeepStrictEqual } from "node:util";
@@ -41,9 +41,9 @@ test("rules parse gift/material semantics without fabric percentage or stock inf
   assert.deepEqual(parser.parse("polyester and spandex leggings").filters, { materials: ["polyester", "elastane"], categories: ["leggings"] });
   assert.ok(parser.parse("gifts without cotton").issues.length);
 });
-test("v2 training uses disjoint style and template groups with reproducible annotation", () => {
+test("catalogue training uses disjoint style and template groups with reproducible annotation", () => {
   const rows = Array.from({ length: 100 }, (_, i) => ({ id: String(i), styleId: `style-${i}`, name: "Cotton Tee", category: "Tops", color: "Black", tags: ["material:cotton"] }));
-  const a = generateV2(rows, 8), b = generateV2(rows, 8);
+  const a = generateCatalogueDataset(rows, 8), b = generateCatalogueDataset(rows, 8);
   assert.deepEqual(a, b);
   const seen = new Set<string>();
   for (const [split, samples] of Object.entries(a)) for (const row of samples) {
@@ -52,10 +52,10 @@ test("v2 training uses disjoint style and template groups with reproducible anno
     for (const t of row.tokens) assert.equal(row.query.slice(t.start, t.end), t.text);
   }
 });
-test("v2 runtime matches 21-label PyTorch fixtures", () => {
-  const manifest = validateManifest(JSON.parse(readFileSync(new URL("../models/tiny-filter-v2/manifest.json", import.meta.url), "utf8")));
-  const model = createCpuModel(manifest, readFileSync(new URL("../models/tiny-filter-v2/weights.bin", import.meta.url)));
-  const fixtures = JSON.parse(readFileSync(new URL("../models/tiny-filter-v2/parity.json", import.meta.url), "utf8")) as { tokenIds: number[]; logits: number[][] }[];
+test("current runtime matches 21-label PyTorch fixtures", () => {
+  const manifest = validateManifest(JSON.parse(readFileSync(new URL("../models/tiny-filter/manifest.json", import.meta.url), "utf8")));
+  const model = createCpuModel(manifest, readFileSync(new URL("../models/tiny-filter/weights.bin", import.meta.url)));
+  const fixtures = JSON.parse(readFileSync(new URL("../models/tiny-filter/parity.json", import.meta.url), "utf8")) as { tokenIds: number[]; logits: number[][] }[];
   assert.equal(manifest.contract.labels.length, 21);
   for (const fixture of fixtures) {
     const actual = model.forward(fixture.tokenIds);

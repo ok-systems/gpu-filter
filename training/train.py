@@ -100,14 +100,14 @@ def export_model(model, contract, output, parity_rows, version="0.1.0"):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--epochs", type=int, default=24)
+    parser.add_argument("--epochs", type=int, default=32)
     parser.add_argument("--dataset-dir", type=Path, default=ROOT / "data/training")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "models/tiny-filter-v1")
-    parser.add_argument("--version", default="0.1.0")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "models/tiny-filter")
+    parser.add_argument("--version", default="0.6.1")
     args = parser.parse_args()
     if args.epochs < 1:
         parser.error("epochs must be positive")
-    seed = 20261013 if args.version == "0.2.0" else 20261012
+    seed = 20261012
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -157,7 +157,7 @@ def main():
     model.eval()
     checkpoints = ROOT / "training/checkpoints"
     checkpoints.mkdir(exist_ok=True)
-    torch.save(model.state_dict(), checkpoints / f"tiny-filter-{args.version}.pt")
+    torch.save(model.state_dict(), checkpoints / "tiny-filter.pt")
     output = args.output_dir
     exported = export_model(model, contract, output, raw["validation"][:3], args.version)
     report = {"seed": seed, "epochs": args.epochs, "selectedEpoch": best_epoch,

@@ -21,7 +21,7 @@ class ModelTests(unittest.TestCase):
         torch.testing.assert_close(short[0], batched[0, :3], rtol=1e-6, atol=1e-6)
 
     def test_export_offsets_hash_and_parity(self):
-        path = ROOT / os.environ.get("MODEL_DIR", "models/tiny-filter-v1")
+        path = ROOT / os.environ.get("MODEL_DIR", "models/tiny-filter")
         manifest = json.loads((path / "manifest.json").read_text())
         blob = (path / "weights.bin").read_bytes()
         self.assertEqual(hashlib.sha256(blob).hexdigest(), manifest["weightsSha256"])

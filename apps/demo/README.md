@@ -52,8 +52,8 @@ the next twelve.
 
 Conversational grammar and current evaluation: `docs/facet-lists.md`.
 
-V5 neutral-word/punctuation/currency training: `training/v5.md`. The validation
+Training: `training/README.md`. The validation
 page also checks the frozen 60-query phrasing suite.
 
-Explicit price grammar and bounds: `training/v6.md`. GPU validation includes both
+Explicit price grammar and bounds: `training/grammar.md`. GPU validation includes both
 price suites, with independent and regression provenance in the benchmark area.

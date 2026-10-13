@@ -14,8 +14,7 @@ data/vuori-catalogue/        Captured product data and its Python importer
 data/vuori-catalogue/expanded/ Expanded source capture and derived gift/material corpus
 data/training/              Synthetic dataset manifest and labeled samples
 training/                   Dataset generator and offline PyTorch trainer
-models/tiny-filter-v1/      Learned weights, tensor contract, parity, and report
-models/tiny-filter-v6.1/    Active price model; earlier versions retained for comparison
+models/tiny-filter/        Current learned weights, tensor contract, parity and reports
 packages/core/src/          Shared filter types, validation, and pure matcher
 packages/catalog-vuori/src/ Source-specific catalog adapter and field mappings
 packages/tokenizer/src/     Text tokens, normalization, and original offsets
@@ -129,28 +128,23 @@ The offline training milestone is documented in [training/README.md](training/RE
 CPU behavior and evaluation are documented in [docs/cpu-parser.md](docs/cpu-parser.md).
 WebGPU behavior and verification are documented in [docs/webgpu-parser.md](docs/webgpu-parser.md).
 Run `npm run evaluate:cpu` to inspect exact filters, coverage gaps, and blocked requests.
-Gift/material v2 training and matching use the 753-style expanded capture; see
-[docs/gift-material-training.md](docs/gift-material-training.md). The original
-100-style source and v1 weights remain reproducible comparison artifacts.
 
-Keep synthetic training data separate from `tests/fixtures/queries.json`; the
-handwritten suite is an evaluation set, not training input.
+Gift eligibility means an explicitly classified accessory variant priced strictly
+below $100 USD; stock is checked separately. Material evidence means presence on
+the same colorway, including blends/components, not pure composition. Captured
+source facts and derived evidence remain in `data/vuori-catalogue/`.
 
-Conversational phrasing and color alternatives: [guide](docs/conversational-filters.md).
+Conversational phrasing, neutral words, socks and adjacent alternatives are
+supported. See [facet lists](docs/facet-lists.md) and [price grammar](training/grammar.md).
 
-Variable-length colors, categories and material alternatives: [guide](docs/facet-lists.md).
+```sh
+npm run generate:training -- --verify
+npm run train:model
+npm run test:model
+npm run benchmark:queries -- --suite=shopping --candidate=0.6.1
+```
 
-Fresh query evaluation: `npm run benchmark:queries`. See
-[benchmark findings](benchmarks/query-understanding/analysis.md) and
-[directory boundaries](benchmarks/README.md). Training targets, app code and
-benchmark targets/results stay in separate areas.
-
-V5 phrasing improvements: [training notes](training/v5.md) and
-[regression/fresh evaluation](benchmarks/query-understanding/v5-analysis.md).
-For the active candidate use `npm run benchmark:queries -- --candidate=0.5.0`;
-for the untouched phrasing suite use `npm run benchmark:queries -- --suite=phrasing-v2`.
-
-Explicit price comparisons and ranges: [training/grammar](training/v6.md),
-[regression and untouched evaluation](benchmarks/query-understanding/v6-analysis.md).
-Active regression command: `npm run benchmark:queries -- --candidate=0.6.1`.
-Untouched price check: `npm run benchmark:queries -- --suite=prices-v2`.
+Accuracy commands are separate from `npm run check`. Frozen suite files have
+purpose-based names; their original IDs, hashes and provenance are unchanged.
+Retained measurements are recorded results, not new independent claims. See
+[query evaluation](benchmarks/query-understanding/README.md).
