@@ -1,19 +1,34 @@
 {
   "version": 2,
+  "generatedAt": "2026-10-13T12:17:24.815Z",
+  "provenance": "Assistant-authored synthetic catalogue-grounded queries; not independently human-labeled or real-user traffic.",
+  "generationMode": "fresh",
   "seed": 20261013,
-  "corpusSha256": "f6d47362ce4fec35c5d73a7c9d1c0c626acbf2e6eac78b456c9e4aa711c5e66d",
-  "handwrittenTargetsUsed": false,
-  "baseDatasetManifestSha256": "d1b8eb1ec03864043a0666c56c7850b8fe62829592de97f55d9f2478e37d4368",
-  "evaluationExclusionSha256": "2cb53333d0d841234d6a184ee9b9a1542d03dc4b3874b2e22ebe8eaae7a89270",
-  "excludedEvaluationQueries": {
-    "train": 0,
-    "validation": 0,
-    "test": 0
+  "augmentationSeeds": {
+    "phrasing": 20261013,
+    "prices": 20261014,
+    "context": 20261015
   },
-  "splitPolicy": "Disjoint source styles and template families; normalized queries deduplicated across splits and reserved evaluation text excluded by hash. Original v5 examples plus independently generated explicit price paraphrases/complementary two-sided bounds plus neutral for contexts; material-balanced sampling; vocabulary from training queries only.",
+  "corpusSha256": "3a42c6210f275b423b00422b99b3cb6ea87c374076229e3161ce07bd521ffbde",
+  "handwrittenTargetsUsed": false,
+  "evaluationExclusionSha256": "4dc98f26f3f6cce01374dfcb58271ee0945f5f705374db9179b1cbcc1ae5d149",
+  "sourceHashes": {
+    "training/generate.ts": "d07bdf6d948f4171e3c7bca0719cea82d00f771aa495eaef98accb68e9a5909c",
+    "training/catalogue-dataset.ts": "9b8a38c59bc1409d3419b9c84328b215f5fee8872bb1acbc9d8b68d063abefc4",
+    "training/dataset.ts": "5c741991a8d66564da0c74d925789a8dc7082e253197b2e3935c8059d5371e2d",
+    "training/augment-phrasing.ts": "3aadc378ecee34b2680dbfc17207d6b1783de49da223ff46e474e8030bf9def6",
+    "training/augment-prices.ts": "c2151ea482ee5320885b402aa5facccf97b1851bf22d3fb0ce387c8fd3d7f8b2",
+    "training/augment-context.ts": "9f691c2ff4ed3a34bb5b772a1cc643ea9b1af4ba309bc0ebcf318530a29443d1",
+    "packages/tokenizer/src/index.ts": "e38fb02780eff87f1a80be999978349ad88d46b1a8c106b5428aee63be51d5b1",
+    "packages/parser-rules/src/lexicon.ts": "a6afeeae9d4611f12f46f9a30c47341e07e3b999f3a56e8e8f43e52a88958f2b",
+    "packages/catalog-vuori/src/adapter.ts": "4c6552540cb1abf0ba19f323c7b4fd3c6a6e928dd9065d9538904bc29c2aed51",
+    "packages/parser-price/src/index.ts": "f4af194e8e58196d454f867332856036291fcd073e85996bf249eece762356bd",
+    "packages/parser-model/src/index.ts": "9ce8e1ade0a6b11ae3b6cf08d527e59577f078381ada33cf65c3d6d22974473a"
+  },
+  "splitPolicy": "Disjoint source styles and template families; normalized queries deduplicated across splits and all currently reserved evaluation hashes excluded at every stage. Catalogue examples plus neutral phrasing/currency, explicit price bounds and neutral for contexts; material-balanced sampling; vocabulary from training queries only.",
   "splits": {
     "train": {
-      "examples": 135232,
+      "examples": 135651,
       "templates": [
         "compact",
         "show",
@@ -198,6 +213,7 @@
         "halo-foldover-pant",
         "halo-half-zip",
         "halo-halter-ruched-top",
+        "halo-headband",
         "halo-low-rise-crop-pant",
         "halo-low-rise-slim-flare-pant",
         "halo-low-rise-slim-flare-retro-pant",
@@ -262,7 +278,6 @@
         "long-sleeve-halo-fitted-hoodie",
         "long-sleeve-halo-snap-cardigan",
         "long-sleeve-halo-v-neck-cardigan",
-        "long-sleeve-heavyweight-cotton-tee",
         "long-sleeve-kensington-relaxed-button-down",
         "long-sleeve-knit-oxford-button-down-classic-fit",
         "long-sleeve-manhattan-button-down",
@@ -534,6 +549,7 @@
         "villa-shoreline-halter-top",
         "villa-short",
         "villa-tank-romper",
+        "villa-trouser-shorts",
         "villa-wideleg",
         "villa-wideleg-trouser",
         "vuori-all-the-feels-wide-headband",
@@ -541,7 +557,6 @@
         "vuori-allthefeels-cami-bra",
         "vuori-allthefeels-corset-legging",
         "vuori-allthefeels-corset-short-4",
-        "vuori-allthefeels-crew-tank",
         "vuori-allthefeels-foldover-pant",
         "vuori-allthefeels-full-zip",
         "vuori-allthefeels-linework-bra",
@@ -629,10 +644,10 @@
         "émilie-cashmere-rib-double-zip-hoodie",
         "émilie-full-zip-cashmere-rib-hoodie"
       ],
-      "sha256": "88fb1728de874fb2082645dd0feb9452c4b72f929e4e19b3d8f55087a94b13e1"
+      "sha256": "8caa63cde779e99431832eb8b92708f23de52fa12dedc16f4501db82b44b7c20"
     },
     "validation": {
-      "examples": 33899,
+      "examples": 33827,
       "templates": [
         "please",
         "gender-last"
@@ -712,10 +727,10 @@
         "wayward-utility-tote",
         "women's-renew-trainer-shell"
       ],
-      "sha256": "e649a10bbde101836e2306348df9e8e01cf7a912e211ebecaaf7d9554ee12420"
+      "sha256": "1de9ed6313433f38b250a4920ac9f1068c61fb92479291514498f82eafbd4885"
     },
     "test": {
-      "examples": 33792,
+      "examples": 33907,
       "templates": [
         "would-like",
         "price-middle"
@@ -777,7 +792,6 @@
         "short-sleeve-bridge-button-down",
         "short-sleeve-gamepoint-tee-relaxed-fit",
         "short-sleeve-heavyweight-cotton-relaxed-tee",
-        "short-sleeve-maven-oversized-tee",
         "short-sleeve-merino-sweater-polo",
         "short-sleeve-viewpoint-performance-tee-2.0",
         "strato-muscle-tee",
@@ -799,10 +813,10 @@
         "yoga-mat-towel",
         "yosemite-bra"
       ],
-      "sha256": "394a1e67127b421422432a359afe1c818618885eedc75cdaba545857ef773ad6"
+      "sha256": "6b6fb1e291a3b4c39f5cb81ca32d99199402751325585d2007af39b05f53cc67"
     }
   },
-  "vocabularySize": 498,
+  "vocabularySize": 499,
   "labels": [
     "O",
     "B-category",

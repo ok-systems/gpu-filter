@@ -7,7 +7,7 @@ version suffixes; metadata retains versions and hashes for provenance.
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r training/requirements-lock.txt
-npm run generate:training -- --fresh
+npm run generate:training
 npm run train:model
 npm run test:model
 ```
@@ -16,15 +16,18 @@ Generation composes catalogue-grounded compact, conversational and list examples
 then adds neutral phrasing/currency, explicit prices and neutral `for` contexts.
 The helpers are named by purpose. `lineage.json` preserves intermediate manifests
 and reserved hashes needed to reproduce the current corpus without intermediate
-dataset directories. The default command reproduces that historical corpus: every stage is checked
-against its recorded split hashes, so changed inputs fail before replacing output.
+dataset directories. Direct execution without `--fresh` reproduces the historical
+corpus: every stage is checked against its recorded split hashes, so changed inputs
+fail before replacing output.
 
-After refreshing or retagging the catalogue, use `npm run generate:training -- --fresh`.
+After refreshing or retagging the catalogue, use `npm run generate:training`.
 This generates from current inputs, excludes all currently reserved evaluation hashes
 at every stage, and writes a new manifest with the actual source, split and generator
-hashes. The historical `lineage.json` is unchanged. Use `--fresh --dry-run` to validate
-without writing, or `--fresh --verify` to reproduce and compare a saved fresh dataset.
-`--verify` without `--fresh` remains strict historical reproduction.
+hashes. The npm command includes `--fresh` by default; historical `lineage.json` is unchanged.
+Use `npm run generate:training -- --dry-run` to validate without writing, or
+`npm run generate:training -- --verify` to reproduce and compare a saved fresh dataset.
+For strict historical reproduction, run
+`node --max-old-space-size=8192 training/generate.ts --verify` directly.
 Use `--output-dir=/path/to/dataset` to generate or verify in a separate directory. Generation never
 trains the model or changes frozen benchmark targets.
 
