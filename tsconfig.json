@@ -5,14 +5,25 @@
     "moduleResolution": "NodeNext",
     "strict": true,
     "types": ["node", "@webgpu/types"],
-    "paths": { "gpu-filter": ["./packages/gpu-filter/src/index.ts"] },
+    "paths": {
+      "gpu-filter": ["./packages/gpu-filter/src/index.ts"]
+    },
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
     "noUncheckedIndexedAccess": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "jsx": "react-jsx"
   },
-  "include": ["packages/**/*.ts", "tests/**/*.ts", "scripts/**/*.ts", "apps/**/*.ts", "benchmarks/**/*.ts", "training/**/*.ts"],
+  "include": [
+    "packages/**/*.ts",
+    "tests/**/*.ts",
+    "scripts/**/*.ts",
+    "apps/**/*.ts",
+    "benchmarks/**/*.ts",
+    "training/**/*.ts",
+    "apps/**/*.tsx"
+  ],
   "exclude": ["**/dist/**", "node_modules"]
 }

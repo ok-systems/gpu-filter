@@ -17,8 +17,15 @@ gift/material labels at build time. Default query: `Please find grey pants over 
 running v0.6.1 on WebGPU. Material presence includes blends/components; qualifiers
 such as exact percentages or mandatory blends require clarification.
 
-- `src/main.ts`: DOM rendering, local submission, cards, examples, pagination,
-  and inspection panels. Imports `parse` from `gpu-filter`.
+- `src/main.tsx`: React entry point.
+- `src/App.tsx`: page composition.
+- `src/hooks/useCatalogue.ts`: snapshot loading and catalogue metadata.
+- `src/hooks/useProductSearch.ts`: debounced local inference, matching, stale-request
+  protection and pagination. Imports `parse` from `gpu-filter`.
+- `src/components/`: query highlighting, search form, inspection, examples,
+  product cards and copyable code sample.
+- `src/examples.ts`: curated example content and display highlights.
+- `src/format.ts`: display formatting for prices, filters and timing.
 - `src/style.css`: visual styling and responsive layouts.
 - `vite.config.ts`: adapts the saved Vuori snapshot at build/startup and serves
   or emits `catalogue.json`. Full raw snapshots are not copied.
