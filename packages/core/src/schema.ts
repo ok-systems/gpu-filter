@@ -1,4 +1,4 @@
-import { categories, features } from "./types.ts";
+import { categories, features, materials } from "./types.ts";
 import type { EcommerceFilter } from "./types.ts";
 
 function fail(message: string): never { throw new TypeError(`Invalid filter: ${message}`); }
@@ -18,7 +18,10 @@ function list(value: unknown, path: string, allowed?: readonly string[]): void {
 
 /** Validate untrusted parser/JSON output at the boundary; never silently drop fields. */
 export function validateFilter(value: unknown): EcommerceFilter {
-  const f = object(value, ["categories", "genders", "colors", "sizes", "features", "price", "availableOnly"], "filter");
+  const f = object(value, ["gift", "materials", "materialsAny", "categories", "genders", "colors", "sizes", "features", "price", "availableOnly"], "filter");
+  if (f.gift !== undefined && f.gift !== true) fail("gift must be true");
+  if (f.materialsAny !== undefined) list(f.materialsAny, "materialsAny", materials);
+  if (f.materials !== undefined) list(f.materials, "materials", materials);
   if (f.categories !== undefined) list(f.categories, "categories", categories);
   if (f.genders !== undefined) list(f.genders, "genders", ["mens", "womens"]);
   if (f.sizes !== undefined) list(f.sizes, "sizes");

@@ -59,7 +59,7 @@ def evaluate(model, rows, label_count):
             "perLabelF1": f1.tolist(), "labelSupport": confusion.sum(1).tolist(), "examples": total}
 
 
-def export_model(model, contract, output, parity_rows):
+def export_model(model, contract, output, parity_rows, version="0.1.0"):
     output.mkdir(parents=True, exist_ok=True)
     blob = bytearray()
     tensors = []
@@ -85,7 +85,7 @@ def export_model(model, contract, output, parity_rows):
     if max_error != 0:
         raise RuntimeError(f"Export changed logits: {max_error}")
     (output / "weights.bin").write_bytes(blob)
-    manifest = {"formatVersion": 1, "id": "tiny-filter", "version": "0.1.0",
+    manifest = {"formatVersion": 1, "id": "tiny-filter", "version": version,
                 "architecture": {"type": "embedding-conv1d-relu-conv1d-relu-linear", "embeddingWidth": 24,
                                  "hiddenWidth": 32, "kernelSize": 3, "padding": 1,
                                  "paddingMaskAfterEachConv": True, "convConvention": "cross-correlation",
@@ -101,18 +101,21 @@ def export_model(model, contract, output, parity_rows):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--epochs", type=int, default=24)
+    parser.add_argument("--dataset-dir", type=Path, default=ROOT / "data/training")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "models/tiny-filter-v1")
+    parser.add_argument("--version", default="0.1.0")
     args = parser.parse_args()
     if args.epochs < 1:
         parser.error("epochs must be positive")
-    seed = 20261012
+    seed = 20261013 if args.version == "0.2.0" else 20261012
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
-    data_path = ROOT / "data/training/generated"
+    data_path = args.dataset_dir / "generated"
     contract = json.loads((data_path / "contract.json").read_text())
-    dataset_manifest = json.loads((ROOT / "data/training/manifest.json").read_text())
+    dataset_manifest = json.loads((args.dataset_dir / "manifest.json").read_text())
     raw = {}
     for split in ("train", "validation", "test"):
         content = (data_path / f"{split}.jsonl").read_bytes()
@@ -122,6 +125,10 @@ def main():
     keys = [set(row["query"].lower().replace("’", "'") for row in raw[split]) for split in raw]
     if any(keys[a] & keys[b] for a in range(3) for b in range(a + 1, 3)):
         raise RuntimeError("Queries overlap across splits")
+    if dataset_manifest.get("version") == 2:
+        styles = [set(row["styleId"] for row in raw[split]) for split in raw]
+        if any(styles[a] & styles[b] for a in range(3) for b in range(a + 1, 3)):
+            raise RuntimeError("Styles overlap across splits")
     datasets = {split: encode(rows, contract) for split, rows in raw.items()}
     model = TokenClassifier(len(contract["vocabulary"]), len(contract["labels"]))
     optimizer = torch.optim.Adam(model.parameters(), lr=.003)
@@ -150,9 +157,9 @@ def main():
     model.eval()
     checkpoints = ROOT / "training/checkpoints"
     checkpoints.mkdir(exist_ok=True)
-    torch.save(model.state_dict(), checkpoints / "tiny-filter.pt")
-    output = ROOT / "models/tiny-filter-v1"
-    exported = export_model(model, contract, output, raw["validation"][:3])
+    torch.save(model.state_dict(), checkpoints / f"tiny-filter-{args.version}.pt")
+    output = args.output_dir
+    exported = export_model(model, contract, output, raw["validation"][:3], args.version)
     report = {"seed": seed, "epochs": args.epochs, "selectedEpoch": best_epoch,
               "selectionMetric": "validation macroF1", "device": "cpu", "python": platform.python_version(),
               "torch": torch.__version__, "numpy": np.__version__, "platform": platform.platform(),
@@ -161,9 +168,9 @@ def main():
               "validation": evaluate(model, datasets["validation"], len(contract["labels"])),
               "test": evaluate(model, datasets["test"], len(contract["labels"])),
               "limitations": ["Synthetic token-role evaluation only; not end-to-end filter accuracy.",
-                              "Templates are held out; vocabulary and catalog color names are shared.",
+                              "Synthetic queries with held-out templates; v2 also separates source styles. Not a blind real-user study.",
                               "Unsupported examples cover a small explicit list; arbitrary unseen requests are not validated.",
-                              "Not yet connected to the public API; CPU/WebGPU browser runtimes remain unavailable."]}
+                              "Runtime validation and end-to-end evaluation are separate from these token-role metrics."]}
     (output / "training-report.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({key: report[key] for key in ("selectedEpoch", "parameters", "weightsBytes", "test")}, indent=2))
 

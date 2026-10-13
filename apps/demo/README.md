@@ -12,6 +12,11 @@ Open `http://127.0.0.1:5173/`. `npm run build:demo` produces the static site in
 
 ## Boundaries
 
+The active demo uses the 753-style expanded source capture and joins the derived
+gift/material labels at build time. Default query: `Please find grey pants over $50 but under $200, thanks.`,
+running v0.6.1 on WebGPU. Material presence includes blends/components; qualifiers
+such as exact percentages or mandatory blends require clarification.
+
 - `src/main.ts`: DOM rendering, local submission, cards, examples, pagination,
   and inspection panels. Imports `parse` from `gpu-filter`.
 - `src/style.css`: visual styling and responsive layouts.
@@ -35,7 +40,7 @@ time includes submission/readback; it is not pure device execution time. Current
 coverage and rejection behavior are documented in `docs/cpu-parser.md`.
 
 Open `/gpu-validation.html` and run the explicit validation button to verify
-GPU/CPU/PyTorch parity, all 50 handwritten API outputs, concurrency, bad input,
+GPU/CPU/PyTorch parity, the original, gift/material and conversational queries, concurrency, bad input,
 and runtime disposal/recreation. The page and its separate validation data are
 included in the static build; playground searches do not load validation data.
 See `docs/webgpu-parser.md`.
@@ -44,3 +49,11 @@ Cards use the representative matching colorway's image, variant price, and
 matching sizes. Other matching colors/lengths stay in the result rather than
 blending sizes across colors. Twelve cards render initially; "Show more" reveals
 the next twelve.
+
+Conversational grammar and current evaluation: `docs/facet-lists.md`.
+
+V5 neutral-word/punctuation/currency training: `training/v5.md`. The validation
+page also checks the frozen 60-query phrasing suite.
+
+Explicit price grammar and bounds: `training/v6.md`. GPU validation includes both
+price suites, with independent and regression provenance in the benchmark area.

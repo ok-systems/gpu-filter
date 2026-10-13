@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "environment": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36",
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false
+  },
+  "shaderSha256": "a9d647620226fafffea5e6cd083ba7a0cd5626195a497d80e6b062065584dfeb",
+  "model": {
+    "id": "tiny-filter",
+    "version": "0.6.1",
+    "weightsSha256": "abf9e74bf86b87e67d763263ed42e80341647e4b68cc40fa2284f0bdfa2f8297"
+  },
+  "checks": [
+    {
+      "name": "PyTorch fixture logits and label IDs",
+      "passed": true
+    },
+    {
+      "name": "CPU parity for short, Unicode, numeric, unknown and 128-token inputs",
+      "passed": true
+    },
+    {
+      "name": "Concurrent requests and queued-input isolation",
+      "passed": true
+    },
+    {
+      "name": "Invalid token inputs are rejected and subsequent inference succeeds",
+      "passed": true
+    },
+    {
+      "name": "All 50 handwritten queries: complete GPU/CPU API parity",
+      "passed": true
+    },
+    {
+      "name": "Gift/material development queries: CPU/GPU agreement and exact accepted filters",
+      "passed": true
+    },
+    {
+      "name": "Conversational queries: color OR, connectors, typos and Boolean scope",
+      "passed": true
+    },
+    {
+      "name": "Variable facet lists: colors, categories, material ANY/ALL and Boolean scope",
+      "passed": true
+    },
+    {
+      "name": "Lists beyond training lengths: all colors, categories and materials",
+      "passed": true
+    },
+    {
+      "name": "Frozen v5 phrasing queries: neutral words, punctuation, currency wording and rejection",
+      "passed": true
+    },
+    {
+      "name": "Price suites: two-sided bounds, paraphrases, packed ranges and guarded OR/negation",
+      "passed": true
+    },
+    {
+      "name": "Empty/oversized queries are rejected before GPU initialization/inference",
+      "passed": true
+    },
+    {
+      "name": "Disposed runtime rejects inference; public loader recreates the device",
+      "passed": true
+    }
+  ],
+  "maxGpuCpuAbsoluteLogitError": 0.00003814697265625,
+  "maxGpuPytorchAbsoluteLogitError": 0.000030517578125,
+  "handwritten": {
+    "total": 50,
+    "gpuCpuOutputMatches": 50,
+    "supportedAcceptedWithExactFilters": 40,
+    "supportedBlocked": 1,
+    "unsupportedBlocked": 9,
+    "incorrectAccepted": 0
+  },
+  "giftMaterialQueries": {
+    "total": 25,
+    "gpuCpuOutputMatches": 25,
+    "acceptedWithExactFilters": 17,
+    "blocked": 8,
+    "incorrectAccepted": 0
+  },
+  "conversationalQueries": {
+    "total": 23,
+    "gpuCpuOutputMatches": 23,
+    "exactAccepted": 18,
+    "unsupportedBlocked": 5,
+    "incorrectAccepted": 0
+  },
+  "facetListQueries": {
+    "total": 39,
+    "gpuCpuOutputMatches": 39,
+    "exactAccepted": 25,
+    "unsupportedBlocked": 14,
+    "incorrectAccepted": 0
+  },
+  "extendedLists": {
+    "total": 3,
+    "gpuCpuOutputMatches": 3,
+    "allExact": true
+  },
+  "phrasingQueries": {
+    "total": 59,
+    "gpuCpuOutputMatches": 59,
+    "exactAccepted": 40,
+    "unsupportedBlocked": 19,
+    "incorrectAccepted": 0
+  },
+  "priceQueries": {
+    "total": 90,
+    "gpuCpuOutputMatches": 90,
+    "exactAccepted": 60,
+    "unsupportedBlocked": 30,
+    "incorrectAccepted": 0
+  },
+  "limitations": [
+    "Single browser/adapter validation; not a portability or performance benchmark.",
+    "Synthetic training coverage gaps remain; GPU does not improve model accuracy.",
+    "Device recreation tested with explicit disposal, not a real driver failure."
+  ],
+  "build": "production-static-demo",
+  "contract": "Color/category AND and OR are alternatives; mixed material logic remains unsupported.",
+  "supersededHistoricalTarget": "phrasing-v2/phrasing-56 omitted from browser safety validation; frozen source preserved."
+}

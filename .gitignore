@@ -5,3 +5,10 @@ __pycache__/
 .venv/
 data/training/generated/
 training/checkpoints/
+data/training/v2/generated/
+
+data/training/v3/generated/
+data/training/v4/generated/
+data/training/v5/generated/
+data/training/v6/generated/
+data/training/v6.1/generated/

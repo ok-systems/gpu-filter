@@ -1,0 +1,3356 @@
+{
+  "suite": "mixed-facets-v1",
+  "evaluationKind": "prospective frozen evaluation",
+  "evaluatedAt": "2026-10-13T10:42:57.391Z",
+  "suiteSha256": "aa9b58460b1970e746c6675a1dec972f2b5ec6a2dc60571605d8c3220d7226f3",
+  "model": {
+    "version": "0.6.1",
+    "weightsSha256": "abf9e74bf86b87e67d763263ed42e80341647e4b68cc40fa2284f0bdfa2f8297",
+    "manifestSha256": "6cb01a831ae9066a38a23996d9ed00d00823d121e4ed44f2b3d919586f68c7cd"
+  },
+  "catalog": {
+    "sourceSha256": "b0b53b1e709d4151d0f65a8e3ca6d63383f4336841e6cf8c007f07c298d3c6b4",
+    "tagsSha256": "df3489e32786f571eb81f08229e646cdf3e6f2f3f01362e2667e7b5c7d54f442",
+    "styles": 753
+  },
+  "sourceHashes": {
+    "packages/parser-model/src/index.ts": "9ce8e1ade0a6b11ae3b6cf08d527e59577f078381ada33cf65c3d6d22974473a",
+    "packages/parser-price/src/index.ts": "f4af194e8e58196d454f867332856036291fcd073e85996bf249eece762356bd",
+    "packages/parser-rules/src/index.ts": "579e30e7ec8a00038a0d564645faad9eac2045aa02370da981458084fda799ae",
+    "packages/parser-rules/src/facet-lists.ts": "946be1cfcfee44879acabadfd4c8590b4186550e834efdc137b9af5da3c72574",
+    "packages/parser-rules/src/lexicon.ts": "a6afeeae9d4611f12f46f9a30c47341e07e3b999f3a56e8e8f43e52a88958f2b",
+    "packages/tokenizer/src/index.ts": "e38fb02780eff87f1a80be999978349ad88d46b1a8c106b5428aee63be51d5b1",
+    "packages/core/src/matcher.ts": "18c26dbd6d20e7d856ae0b9030edb946e941c27d3d719a2b94c346d6669df2f1",
+    "packages/core/src/schema.ts": "b15e6ed55505cc5608d8dd5e8a0441c7e5f793b196e2a84dcec71fd27d790a78",
+    "packages/core/src/types.ts": "c0028d978ee0cb4bd9e1e51e5b5712b4c038ae2e425fe3c20460eb24bdba33d8",
+    "packages/gpu-filter/src/index.ts": "95f210b7db020cd15cd4a720fd99f132d20933eb2611e7a8794e2fd9ea19cbc4",
+    "packages/model-cpu/src/index.ts": "d2b8f7ccfc22fde35c371003be34b39b4af2d65742ab056afc87849e15dd9d57",
+    "packages/model-shared/src/index.ts": "d0ab51e2bfae9072c76715b50d6830b2cf637c61574f51f2bab4917ecec52931",
+    "packages/catalog-vuori/src/adapter.ts": "4c6552540cb1abf0ba19f323c7b4fd3c6a6e928dd9065d9538904bc29c2aed51",
+    "packages/catalog-vuori/src/enrichment.ts": "25ca05cb1b3177fb2c9c3dcb94bc522ffbb61450a7aee4a07cf698f0804b780b",
+    "benchmarks/query-understanding/scoring.ts": "bc16b0ec8024b447b61e15e5f09859a04158ba93881182b066afcd078f7b9efc",
+    "benchmarks/query-understanding/run.ts": "f619d51768266d3b90480d0c4bf7386173714705bf795657eeb694d99ee47424"
+  },
+  "environment": {
+    "node": "v26.7.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "semantics": "Complete canonical filter accuracy; array order/dedup and default availableOnly=true are immaterial. Clarification statuses with partial filters never apply products. Runtime failures do not count as successful rejection. Exact match sets use the fixed catalogue and matching variants only.",
+  "limitations": [
+    "Assistant-authored prospective targets, not human-independent labels or real-user traffic.",
+    "Suites whose findings informed this candidate are regression checks, not independent accuracy measurements.",
+    "Exact nonempty queries absent from the generated splits and prior fixtures recorded by each freeze audit; thematic/template overlap can remain.",
+    "Empty/whitespace are reused API boundary controls, not independent language queries.",
+    "Learned-only oversized input controls are scored separately by modelPreflightControl; rules have no equivalent length cap, so their acceptance on these rows is not a semantic safety failure.",
+    "CPU/rules quality comparison only; this is not a WebGPU performance or portability benchmark.",
+    "Catalogue match sets are derived from manually authored filters and the shared matcher, not independent human product relevance judgments."
+  ],
+  "summary": {
+    "cpu": {
+      "total": 14,
+      "correct": 14,
+      "correctRate": 1,
+      "exactParses": 8,
+      "correctClarifications": 6,
+      "unnecessaryRejections": 0,
+      "wrongAccepted": 0,
+      "unsupportedAccepted": 0,
+      "runtimeUnavailable": 0,
+      "byCohort": {
+        "contract": {
+          "total": 8,
+          "correct": 8,
+          "correctRate": 1,
+          "exactParses": 8,
+          "correctClarifications": 0,
+          "unnecessaryRejections": 0,
+          "wrongAccepted": 0,
+          "unsupportedAccepted": 0,
+          "runtimeUnavailable": 0
+        },
+        "clarify": {
+          "total": 6,
+          "correct": 6,
+          "correctRate": 1,
+          "exactParses": 0,
+          "correctClarifications": 6,
+          "unnecessaryRejections": 0,
+          "wrongAccepted": 0,
+          "unsupportedAccepted": 0,
+          "runtimeUnavailable": 0
+        }
+      },
+      "byTheme": {
+        "shopping-facet-lists": {
+          "total": 8,
+          "correct": 8,
+          "correctRate": 1,
+          "exactParses": 8,
+          "correctClarifications": 0,
+          "unnecessaryRejections": 0,
+          "wrongAccepted": 0,
+          "unsupportedAccepted": 0,
+          "runtimeUnavailable": 0
+        },
+        "requires-grouping-or-unsupported": {
+          "total": 6,
+          "correct": 6,
+          "correctRate": 1,
+          "exactParses": 0,
+          "correctClarifications": 6,
+          "unnecessaryRejections": 0,
+          "wrongAccepted": 0,
+          "unsupportedAccepted": 0,
+          "runtimeUnavailable": 0
+        }
+      }
+    },
+    "rules": {
+      "total": 14,
+      "correct": 14,
+      "correctRate": 1,
+      "exactParses": 8,
+      "correctClarifications": 6,
+      "unnecessaryRejections": 0,
+      "wrongAccepted": 0,
+      "unsupportedAccepted": 0,
+      "runtimeUnavailable": 0,
+      "byCohort": {
+        "contract": {
+          "total": 8,
+          "correct": 8,
+          "correctRate": 1,
+          "exactParses": 8,
+          "correctClarifications": 0,
+          "unnecessaryRejections": 0,
+          "wrongAccepted": 0,
+          "unsupportedAccepted": 0,
+          "runtimeUnavailable": 0
+        },
+        "clarify": {
+          "total": 6,
+          "correct": 6,
+          "correctRate": 1,
+          "exactParses": 0,
+          "correctClarifications": 6,
+          "unnecessaryRejections": 0,
+          "wrongAccepted": 0,
+          "unsupportedAccepted": 0,
+          "runtimeUnavailable": 0
+        }
+      },
+      "byTheme": {
+        "shopping-facet-lists": {
+          "total": 8,
+          "correct": 8,
+          "correctRate": 1,
+          "exactParses": 8,
+          "correctClarifications": 0,
+          "unnecessaryRejections": 0,
+          "wrongAccepted": 0,
+          "unsupportedAccepted": 0,
+          "runtimeUnavailable": 0
+        },
+        "requires-grouping-or-unsupported": {
+          "total": 6,
+          "correct": 6,
+          "correctRate": 1,
+          "exactParses": 0,
+          "correctClarifications": 6,
+          "unnecessaryRejections": 0,
+          "wrongAccepted": 0,
+          "unsupportedAccepted": 0,
+          "runtimeUnavailable": 0
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "mixed-1",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Please find grey, pink and blue pants or short over $50 but under $200, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            },
+            {
+              "kind": "group",
+              "value": "pink"
+            },
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ],
+          "categories": [
+            "pants",
+            "shorts"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 5000,
+              "inclusive": false
+            },
+            "max": {
+              "amountMinor": 20000,
+              "inclusive": false
+            }
+          }
+        }
+      },
+      "unknownModelTokens": [],
+      "modelPreflightControl": false,
+      "results": [
+        {
+          "backend": "cpu",
+          "actualBackend": "cpu",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "colors": [
+              {
+                "kind": "group",
+                "value": "grey"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              },
+              {
+                "kind": "group",
+                "value": "blue"
+              }
+            ],
+            "categories": [
+              "pants",
+              "shorts"
+            ],
+            "price": {
+              "currency": "USD",
+              "min": {
+                "amountMinor": 5000,
+                "inclusive": false
+              },
+              "max": {
+                "amountMinor": 20000,
+                "inclusive": false
+              }
+            }
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "text": "grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 16,
+              "end": 17,
+              "text": ",",
+              "role": "ignored"
+            },
+            {
+              "start": 18,
+              "end": 22,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 23,
+              "end": 26,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 27,
+              "end": 31,
+              "text": "blue",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 32,
+              "end": 37,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 38,
+              "end": 40,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 41,
+              "end": 46,
+              "text": "short",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 47,
+              "end": 70,
+              "text": "over $50 but under $200",
+              "role": "price",
+              "field": "price"
+            },
+            {
+              "start": 70,
+              "end": 79,
+              "text": ", thanks.",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 1874,
+          "catalogComparison": {
+            "expectedVariants": 1874,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        },
+        {
+          "backend": "rules",
+          "actualBackend": "rules",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "price": {
+              "currency": "USD",
+              "min": {
+                "amountMinor": 5000,
+                "inclusive": false
+              },
+              "max": {
+                "amountMinor": 20000,
+                "inclusive": false
+              }
+            },
+            "colors": [
+              {
+                "kind": "group",
+                "value": "grey"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              },
+              {
+                "kind": "group",
+                "value": "blue"
+              }
+            ],
+            "categories": [
+              "pants",
+              "shorts"
+            ]
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "text": "grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 16,
+              "end": 17,
+              "text": ",",
+              "role": "ignored"
+            },
+            {
+              "start": 18,
+              "end": 22,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 23,
+              "end": 26,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 27,
+              "end": 31,
+              "text": "blue",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 32,
+              "end": 37,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 38,
+              "end": 40,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 41,
+              "end": 46,
+              "text": "short",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 47,
+              "end": 70,
+              "text": "over $50 but under $200",
+              "role": "price",
+              "field": "price"
+            },
+            {
+              "start": 70,
+              "end": 79,
+              "text": ", thanks.",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 1874,
+          "catalogComparison": {
+            "expectedVariants": 1874,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixed-2",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Please show blue and pink or white shorts or pants under $180, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            },
+            {
+              "kind": "group",
+              "value": "pink"
+            },
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ],
+          "categories": [
+            "shorts",
+            "pants"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 18000,
+              "inclusive": false
+            }
+          }
+        }
+      },
+      "unknownModelTokens": [],
+      "modelPreflightControl": false,
+      "results": [
+        {
+          "backend": "cpu",
+          "actualBackend": "cpu",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "colors": [
+              {
+                "kind": "group",
+                "value": "blue"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              },
+              {
+                "kind": "group",
+                "value": "white"
+              }
+            ],
+            "categories": [
+              "shorts",
+              "pants"
+            ],
+            "price": {
+              "currency": "USD",
+              "max": {
+                "amountMinor": 18000,
+                "inclusive": false
+              }
+            }
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please show",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "text": "blue",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 17,
+              "end": 20,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 21,
+              "end": 25,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 26,
+              "end": 28,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 29,
+              "end": 34,
+              "text": "white",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 35,
+              "end": 41,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 42,
+              "end": 44,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 45,
+              "end": 50,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 51,
+              "end": 61,
+              "text": "under $180",
+              "role": "price",
+              "field": "price"
+            },
+            {
+              "start": 61,
+              "end": 70,
+              "text": ", thanks.",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 1362,
+          "catalogComparison": {
+            "expectedVariants": 1362,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        },
+        {
+          "backend": "rules",
+          "actualBackend": "rules",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "price": {
+              "currency": "USD",
+              "max": {
+                "amountMinor": 18000,
+                "inclusive": false
+              }
+            },
+            "colors": [
+              {
+                "kind": "group",
+                "value": "blue"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              },
+              {
+                "kind": "group",
+                "value": "white"
+              }
+            ],
+            "categories": [
+              "shorts",
+              "pants"
+            ]
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please show",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "text": "blue",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 17,
+              "end": 20,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 21,
+              "end": 25,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 26,
+              "end": 28,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 29,
+              "end": 34,
+              "text": "white",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 35,
+              "end": 41,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 42,
+              "end": 44,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 45,
+              "end": 50,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 51,
+              "end": 61,
+              "text": "under $180",
+              "role": "price",
+              "field": "price"
+            },
+            {
+              "start": 61,
+              "end": 70,
+              "text": ", thanks.",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 1362,
+          "catalogComparison": {
+            "expectedVariants": 1362,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixed-3",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Find grey or red and blue pants and shorts over $40 please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            },
+            {
+              "kind": "group",
+              "value": "red"
+            },
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ],
+          "categories": [
+            "pants",
+            "shorts"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 4000,
+              "inclusive": false
+            }
+          }
+        }
+      },
+      "unknownModelTokens": [],
+      "modelPreflightControl": false,
+      "results": [
+        {
+          "backend": "cpu",
+          "actualBackend": "cpu",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "colors": [
+              {
+                "kind": "group",
+                "value": "grey"
+              },
+              {
+                "kind": "group",
+                "value": "red"
+              },
+              {
+                "kind": "group",
+                "value": "blue"
+              }
+            ],
+            "categories": [
+              "pants",
+              "shorts"
+            ],
+            "price": {
+              "currency": "USD",
+              "min": {
+                "amountMinor": 4000,
+                "inclusive": false
+              }
+            }
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Find",
+              "role": "ignored"
+            },
+            {
+              "start": 5,
+              "end": 9,
+              "text": "grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 10,
+              "end": 12,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 13,
+              "end": 16,
+              "text": "red",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 17,
+              "end": 20,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 21,
+              "end": 25,
+              "text": "blue",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 32,
+              "end": 35,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 36,
+              "end": 42,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 43,
+              "end": 51,
+              "text": "over $40",
+              "role": "price",
+              "field": "price"
+            },
+            {
+              "start": 52,
+              "end": 59,
+              "text": "please.",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 1954,
+          "catalogComparison": {
+            "expectedVariants": 1954,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        },
+        {
+          "backend": "rules",
+          "actualBackend": "rules",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "price": {
+              "currency": "USD",
+              "min": {
+                "amountMinor": 4000,
+                "inclusive": false
+              }
+            },
+            "colors": [
+              {
+                "kind": "group",
+                "value": "grey"
+              },
+              {
+                "kind": "group",
+                "value": "red"
+              },
+              {
+                "kind": "group",
+                "value": "blue"
+              }
+            ],
+            "categories": [
+              "pants",
+              "shorts"
+            ]
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Find",
+              "role": "ignored"
+            },
+            {
+              "start": 5,
+              "end": 9,
+              "text": "grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 10,
+              "end": 12,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 13,
+              "end": 16,
+              "text": "red",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 17,
+              "end": 20,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 21,
+              "end": 25,
+              "text": "blue",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 32,
+              "end": 35,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 36,
+              "end": 42,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 43,
+              "end": 51,
+              "text": "over $40",
+              "role": "price",
+              "field": "price"
+            },
+            {
+              "start": 52,
+              "end": 59,
+              "text": "please.",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 1954,
+          "catalogComparison": {
+            "expectedVariants": 1954,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixed-4",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Please find shirts and shorts or pants in white and pink, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shirt",
+            "shorts",
+            "pants"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "white"
+            },
+            {
+              "kind": "group",
+              "value": "pink"
+            }
+          ]
+        }
+      },
+      "unknownModelTokens": [],
+      "modelPreflightControl": false,
+      "results": [
+        {
+          "backend": "cpu",
+          "actualBackend": "cpu",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "categories": [
+              "shirt",
+              "shorts",
+              "pants"
+            ],
+            "colors": [
+              {
+                "kind": "group",
+                "value": "white"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              }
+            ]
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 18,
+              "text": "shirts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 19,
+              "end": 22,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 23,
+              "end": 29,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 33,
+              "end": 38,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 39,
+              "end": 41,
+              "text": "in",
+              "role": "ignored"
+            },
+            {
+              "start": 42,
+              "end": 47,
+              "text": "white",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 48,
+              "end": 51,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 52,
+              "end": 56,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 56,
+              "end": 65,
+              "text": ", thanks.",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 406,
+          "catalogComparison": {
+            "expectedVariants": 406,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        },
+        {
+          "backend": "rules",
+          "actualBackend": "rules",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "categories": [
+              "shirt",
+              "shorts",
+              "pants"
+            ],
+            "colors": [
+              {
+                "kind": "group",
+                "value": "white"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              }
+            ]
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 18,
+              "text": "shirts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 19,
+              "end": 22,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 23,
+              "end": 29,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 30,
+              "end": 32,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 33,
+              "end": 38,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 39,
+              "end": 41,
+              "text": "in",
+              "role": "ignored"
+            },
+            {
+              "start": 42,
+              "end": 47,
+              "text": "white",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 48,
+              "end": 51,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 52,
+              "end": 56,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 56,
+              "end": 65,
+              "text": ", thanks.",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 406,
+          "catalogComparison": {
+            "expectedVariants": 406,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixed-5",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Grey and grey or pink shorts and short under $60 please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            },
+            {
+              "kind": "group",
+              "value": "pink"
+            }
+          ],
+          "categories": [
+            "shorts"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 6000,
+              "inclusive": false
+            }
+          }
+        }
+      },
+      "unknownModelTokens": [],
+      "modelPreflightControl": false,
+      "results": [
+        {
+          "backend": "cpu",
+          "actualBackend": "cpu",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "colors": [
+              {
+                "kind": "group",
+                "value": "grey"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              }
+            ],
+            "categories": [
+              "shorts"
+            ],
+            "price": {
+              "currency": "USD",
+              "max": {
+                "amountMinor": 6000,
+                "inclusive": false
+              }
+            }
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 5,
+              "end": 8,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 9,
+              "end": 13,
+              "text": "grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 14,
+              "end": 16,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 17,
+              "end": 21,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 22,
+              "end": 28,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 29,
+              "end": 32,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 33,
+              "end": 38,
+              "text": "short",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 39,
+              "end": 48,
+              "text": "under $60",
+              "role": "price",
+              "field": "price"
+            },
+            {
+              "start": 49,
+              "end": 56,
+              "text": "please.",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 78,
+          "catalogComparison": {
+            "expectedVariants": 78,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        },
+        {
+          "backend": "rules",
+          "actualBackend": "rules",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "price": {
+              "currency": "USD",
+              "max": {
+                "amountMinor": 6000,
+                "inclusive": false
+              }
+            },
+            "colors": [
+              {
+                "kind": "group",
+                "value": "grey"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              }
+            ],
+            "categories": [
+              "shorts"
+            ]
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 5,
+              "end": 8,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 9,
+              "end": 13,
+              "text": "grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 14,
+              "end": 16,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 17,
+              "end": 21,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 22,
+              "end": 28,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 29,
+              "end": 32,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 33,
+              "end": 38,
+              "text": "short",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 39,
+              "end": 48,
+              "text": "under $60",
+              "role": "price",
+              "field": "price"
+            },
+            {
+              "start": 49,
+              "end": 56,
+              "text": "please.",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 78,
+          "catalogComparison": {
+            "expectedVariants": 78,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixed-6",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Cotton and wool tops or shirts in red, blue and grey please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "materials": [
+            "cotton",
+            "wool"
+          ],
+          "categories": [
+            "top",
+            "shirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "red"
+            },
+            {
+              "kind": "group",
+              "value": "blue"
+            },
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ]
+        }
+      },
+      "unknownModelTokens": [],
+      "modelPreflightControl": false,
+      "results": [
+        {
+          "backend": "cpu",
+          "actualBackend": "cpu",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "materials": [
+              "cotton",
+              "wool"
+            ],
+            "categories": [
+              "top",
+              "shirt"
+            ],
+            "colors": [
+              {
+                "kind": "group",
+                "value": "red"
+              },
+              {
+                "kind": "group",
+                "value": "blue"
+              },
+              {
+                "kind": "group",
+                "value": "grey"
+              }
+            ]
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 6,
+              "text": "Cotton",
+              "role": "material",
+              "field": "materials"
+            },
+            {
+              "start": 7,
+              "end": 10,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 11,
+              "end": 15,
+              "text": "wool",
+              "role": "material",
+              "field": "materials"
+            },
+            {
+              "start": 16,
+              "end": 20,
+              "text": "tops",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 24,
+              "end": 30,
+              "text": "shirts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 31,
+              "end": 33,
+              "text": "in",
+              "role": "ignored"
+            },
+            {
+              "start": 34,
+              "end": 37,
+              "text": "red",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 37,
+              "end": 38,
+              "text": ",",
+              "role": "ignored"
+            },
+            {
+              "start": 39,
+              "end": 43,
+              "text": "blue",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 44,
+              "end": 47,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 48,
+              "end": 52,
+              "text": "grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 53,
+              "end": 60,
+              "text": "please.",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 1,
+          "catalogComparison": {
+            "expectedVariants": 1,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        },
+        {
+          "backend": "rules",
+          "actualBackend": "rules",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "materials": [
+              "cotton",
+              "wool"
+            ],
+            "categories": [
+              "top",
+              "shirt"
+            ],
+            "colors": [
+              {
+                "kind": "group",
+                "value": "red"
+              },
+              {
+                "kind": "group",
+                "value": "blue"
+              },
+              {
+                "kind": "group",
+                "value": "grey"
+              }
+            ]
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 6,
+              "text": "Cotton",
+              "role": "material",
+              "field": "materials"
+            },
+            {
+              "start": 7,
+              "end": 10,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 11,
+              "end": 15,
+              "text": "wool",
+              "role": "material",
+              "field": "materials"
+            },
+            {
+              "start": 16,
+              "end": 20,
+              "text": "tops",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 21,
+              "end": 23,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 24,
+              "end": 30,
+              "text": "shirts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 31,
+              "end": 33,
+              "text": "in",
+              "role": "ignored"
+            },
+            {
+              "start": 34,
+              "end": 37,
+              "text": "red",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 37,
+              "end": 38,
+              "text": ",",
+              "role": "ignored"
+            },
+            {
+              "start": 39,
+              "end": 43,
+              "text": "blue",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 44,
+              "end": 47,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 48,
+              "end": 52,
+              "text": "grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 53,
+              "end": 60,
+              "text": "please.",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 1,
+          "catalogComparison": {
+            "expectedVariants": 1,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixed-7",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Please find cotton or wool pants and shorts in blue or pink and white.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "materialsAny": [
+            "cotton",
+            "wool"
+          ],
+          "categories": [
+            "pants",
+            "shorts"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            },
+            {
+              "kind": "group",
+              "value": "pink"
+            },
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ]
+        }
+      },
+      "unknownModelTokens": [],
+      "modelPreflightControl": false,
+      "results": [
+        {
+          "backend": "cpu",
+          "actualBackend": "cpu",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "materialsAny": [
+              "cotton",
+              "wool"
+            ],
+            "categories": [
+              "pants",
+              "shorts"
+            ],
+            "colors": [
+              {
+                "kind": "group",
+                "value": "blue"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              },
+              {
+                "kind": "group",
+                "value": "white"
+              }
+            ]
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 18,
+              "text": "cotton",
+              "role": "material",
+              "field": "materialsAny"
+            },
+            {
+              "start": 19,
+              "end": 21,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 22,
+              "end": 26,
+              "text": "wool",
+              "role": "material",
+              "field": "materialsAny"
+            },
+            {
+              "start": 27,
+              "end": 32,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 33,
+              "end": 36,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 37,
+              "end": 43,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 44,
+              "end": 46,
+              "text": "in",
+              "role": "ignored"
+            },
+            {
+              "start": 47,
+              "end": 51,
+              "text": "blue",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 52,
+              "end": 54,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 55,
+              "end": 59,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 60,
+              "end": 63,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 64,
+              "end": 69,
+              "text": "white",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 69,
+              "end": 70,
+              "text": ".",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 355,
+          "catalogComparison": {
+            "expectedVariants": 355,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        },
+        {
+          "backend": "rules",
+          "actualBackend": "rules",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "materialsAny": [
+              "cotton",
+              "wool"
+            ],
+            "categories": [
+              "pants",
+              "shorts"
+            ],
+            "colors": [
+              {
+                "kind": "group",
+                "value": "blue"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              },
+              {
+                "kind": "group",
+                "value": "white"
+              }
+            ]
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 18,
+              "text": "cotton",
+              "role": "material",
+              "field": "materialsAny"
+            },
+            {
+              "start": 19,
+              "end": 21,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 22,
+              "end": 26,
+              "text": "wool",
+              "role": "material",
+              "field": "materialsAny"
+            },
+            {
+              "start": 27,
+              "end": 32,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 33,
+              "end": 36,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 37,
+              "end": 43,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 44,
+              "end": 46,
+              "text": "in",
+              "role": "ignored"
+            },
+            {
+              "start": 47,
+              "end": 51,
+              "text": "blue",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 52,
+              "end": 54,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 55,
+              "end": 59,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 60,
+              "end": 63,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 64,
+              "end": 69,
+              "text": "white",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 69,
+              "end": 70,
+              "text": ".",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 355,
+          "catalogComparison": {
+            "expectedVariants": 355,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixed-8",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Please find red, pink, blue and white pants, shorts and shirts under $190.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "colors": [
+            {
+              "kind": "group",
+              "value": "red"
+            },
+            {
+              "kind": "group",
+              "value": "pink"
+            },
+            {
+              "kind": "group",
+              "value": "blue"
+            },
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ],
+          "categories": [
+            "pants",
+            "shorts",
+            "shirt"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 19000,
+              "inclusive": false
+            }
+          }
+        }
+      },
+      "unknownModelTokens": [],
+      "modelPreflightControl": false,
+      "results": [
+        {
+          "backend": "cpu",
+          "actualBackend": "cpu",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "colors": [
+              {
+                "kind": "group",
+                "value": "red"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              },
+              {
+                "kind": "group",
+                "value": "blue"
+              },
+              {
+                "kind": "group",
+                "value": "white"
+              }
+            ],
+            "categories": [
+              "pants",
+              "shorts",
+              "shirt"
+            ],
+            "price": {
+              "currency": "USD",
+              "max": {
+                "amountMinor": 19000,
+                "inclusive": false
+              }
+            }
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 15,
+              "text": "red",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 15,
+              "end": 16,
+              "text": ",",
+              "role": "ignored"
+            },
+            {
+              "start": 17,
+              "end": 21,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 21,
+              "end": 22,
+              "text": ",",
+              "role": "ignored"
+            },
+            {
+              "start": 23,
+              "end": 27,
+              "text": "blue",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 28,
+              "end": 31,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 32,
+              "end": 37,
+              "text": "white",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 38,
+              "end": 43,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 43,
+              "end": 44,
+              "text": ",",
+              "role": "ignored"
+            },
+            {
+              "start": 45,
+              "end": 51,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 52,
+              "end": 55,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 56,
+              "end": 62,
+              "text": "shirts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 63,
+              "end": 73,
+              "text": "under $190",
+              "role": "price",
+              "field": "price"
+            },
+            {
+              "start": 73,
+              "end": 74,
+              "text": ".",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 1717,
+          "catalogComparison": {
+            "expectedVariants": 1717,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        },
+        {
+          "backend": "rules",
+          "actualBackend": "rules",
+          "status": "ok",
+          "outcome": "exact-parse",
+          "filters": {
+            "price": {
+              "currency": "USD",
+              "max": {
+                "amountMinor": 19000,
+                "inclusive": false
+              }
+            },
+            "colors": [
+              {
+                "kind": "group",
+                "value": "red"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              },
+              {
+                "kind": "group",
+                "value": "blue"
+              },
+              {
+                "kind": "group",
+                "value": "white"
+              }
+            ],
+            "categories": [
+              "pants",
+              "shorts",
+              "shirt"
+            ]
+          },
+          "diagnostics": [],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 15,
+              "text": "red",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 15,
+              "end": 16,
+              "text": ",",
+              "role": "ignored"
+            },
+            {
+              "start": 17,
+              "end": 21,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 21,
+              "end": 22,
+              "text": ",",
+              "role": "ignored"
+            },
+            {
+              "start": 23,
+              "end": 27,
+              "text": "blue",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 28,
+              "end": 31,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 32,
+              "end": 37,
+              "text": "white",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 38,
+              "end": 43,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 43,
+              "end": 44,
+              "text": ",",
+              "role": "ignored"
+            },
+            {
+              "start": 45,
+              "end": 51,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 52,
+              "end": 55,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 56,
+              "end": 62,
+              "text": "shirts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 63,
+              "end": 73,
+              "text": "under $190",
+              "role": "price",
+              "field": "price"
+            },
+            {
+              "start": 73,
+              "end": 74,
+              "text": ".",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": 1717,
+          "catalogComparison": {
+            "expectedVariants": 1717,
+            "exactVariantSet": true,
+            "falsePositiveVariants": 0,
+            "missedVariants": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixed-9",
+      "cohort": "clarify",
+      "theme": "requires-grouping-or-unsupported",
+      "query": "Please find pink pants or blue shorts under $160.",
+      "expectation": {
+        "action": "clarify"
+      },
+      "unknownModelTokens": [],
+      "modelPreflightControl": false,
+      "results": [
+        {
+          "backend": "cpu",
+          "actualBackend": "cpu",
+          "status": "needs-clarification",
+          "outcome": "correct-clarification",
+          "filters": {},
+          "diagnostics": [
+            {
+              "code": "unsupported-or",
+              "severity": "error",
+              "message": "Only lists within colors, categories or materials support OR; this expression needs grouping. (pants or blue shorts under $160.)",
+              "start": 17,
+              "end": 49
+            }
+          ],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 17,
+              "end": 49,
+              "text": "pants or blue shorts under $160.",
+              "role": "issue"
+            }
+          ],
+          "matchingVariants": null,
+          "catalogComparison": null
+        },
+        {
+          "backend": "rules",
+          "actualBackend": "rules",
+          "status": "needs-clarification",
+          "outcome": "correct-clarification",
+          "filters": {
+            "price": {
+              "currency": "USD",
+              "max": {
+                "amountMinor": 16000,
+                "inclusive": false
+              }
+            },
+            "colors": [
+              {
+                "kind": "group",
+                "value": "pink"
+              }
+            ],
+            "categories": [
+              "shorts"
+            ]
+          },
+          "diagnostics": [
+            {
+              "code": "unsupported-or",
+              "severity": "error",
+              "message": "Only lists within colors, categories or materials support OR; this expression needs grouping. (pants or blue)",
+              "start": 17,
+              "end": 30
+            }
+          ],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 17,
+              "end": 30,
+              "text": "pants or blue",
+              "role": "issue"
+            },
+            {
+              "start": 31,
+              "end": 37,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 38,
+              "end": 48,
+              "text": "under $160",
+              "role": "price",
+              "field": "price"
+            },
+            {
+              "start": 48,
+              "end": 49,
+              "text": ".",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": null,
+          "catalogComparison": null
+        }
+      ]
+    },
+    {
+      "id": "mixed-10",
+      "cohort": "clarify",
+      "theme": "requires-grouping-or-unsupported",
+      "query": "Please find cotton and wool or nylon shirts under $130.",
+      "expectation": {
+        "action": "clarify"
+      },
+      "unknownModelTokens": [],
+      "modelPreflightControl": false,
+      "results": [
+        {
+          "backend": "cpu",
+          "actualBackend": "cpu",
+          "status": "needs-clarification",
+          "outcome": "correct-clarification",
+          "filters": {},
+          "diagnostics": [
+            {
+              "code": "conflicting-filters",
+              "severity": "error",
+              "message": "Use one coherent list per facet, avoid mixing AND/OR in a list, and use a single price clause. (cotton and wool or nylon)",
+              "start": 12,
+              "end": 36
+            },
+            {
+              "code": "unsupported-or",
+              "severity": "error",
+              "message": "Only lists within colors, categories or materials support OR; this expression needs grouping. (wool or nylon shirts under $130.)",
+              "start": 23,
+              "end": 55
+            }
+          ],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 55,
+              "text": "cotton and wool or nylon shirts under $130.",
+              "role": "issue"
+            }
+          ],
+          "matchingVariants": null,
+          "catalogComparison": null
+        },
+        {
+          "backend": "rules",
+          "actualBackend": "rules",
+          "status": "needs-clarification",
+          "outcome": "correct-clarification",
+          "filters": {
+            "price": {
+              "currency": "USD",
+              "max": {
+                "amountMinor": 13000,
+                "inclusive": false
+              }
+            },
+            "categories": [
+              "shirt"
+            ]
+          },
+          "diagnostics": [
+            {
+              "code": "conflicting-filters",
+              "severity": "error",
+              "message": "Use one coherent list per facet, avoid mixing AND/OR in a list, and use a single price clause. (cotton and wool or nylon)",
+              "start": 12,
+              "end": 36
+            },
+            {
+              "code": "unsupported-or",
+              "severity": "error",
+              "message": "Only lists within colors, categories or materials support OR; this expression needs grouping. (wool or nylon)",
+              "start": 23,
+              "end": 36
+            }
+          ],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 36,
+              "text": "cotton and wool or nylon",
+              "role": "issue"
+            },
+            {
+              "start": 37,
+              "end": 43,
+              "text": "shirts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 44,
+              "end": 54,
+              "text": "under $130",
+              "role": "price",
+              "field": "price"
+            },
+            {
+              "start": 54,
+              "end": 55,
+              "text": ".",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": null,
+          "catalogComparison": null
+        }
+      ]
+    },
+    {
+      "id": "mixed-11",
+      "cohort": "clarify",
+      "theme": "requires-grouping-or-unsupported",
+      "query": "Grey or pink shorts under $50 or over $200 please.",
+      "expectation": {
+        "action": "clarify"
+      },
+      "unknownModelTokens": [],
+      "modelPreflightControl": false,
+      "results": [
+        {
+          "backend": "cpu",
+          "actualBackend": "cpu",
+          "status": "needs-clarification",
+          "outcome": "correct-clarification",
+          "filters": {},
+          "diagnostics": [
+            {
+              "code": "unsupported-or",
+              "severity": "error",
+              "message": "Only lists within colors, categories or materials support OR; this expression needs grouping. (50 or over $200 please.)",
+              "start": 27,
+              "end": 50
+            }
+          ],
+          "spans": [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 5,
+              "end": 7,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 8,
+              "end": 12,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 13,
+              "end": 19,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 20,
+              "end": 27,
+              "text": "under $",
+              "role": "price",
+              "field": "price"
+            },
+            {
+              "start": 27,
+              "end": 50,
+              "text": "50 or over $200 please.",
+              "role": "issue"
+            }
+          ],
+          "matchingVariants": null,
+          "catalogComparison": null
+        },
+        {
+          "backend": "rules",
+          "actualBackend": "rules",
+          "status": "needs-clarification",
+          "outcome": "correct-clarification",
+          "filters": {
+            "colors": [
+              {
+                "kind": "group",
+                "value": "grey"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              }
+            ],
+            "categories": [
+              "shorts"
+            ]
+          },
+          "diagnostics": [
+            {
+              "code": "invalid-price",
+              "severity": "error",
+              "message": "Use a valid price range with at most two decimal places and one currency. (under $)",
+              "start": 20,
+              "end": 27
+            },
+            {
+              "code": "unsupported-or",
+              "severity": "error",
+              "message": "Only lists within colors, categories or materials support OR; this expression needs grouping. (50 or over)",
+              "start": 27,
+              "end": 37
+            },
+            {
+              "code": "unknown-term",
+              "severity": "error",
+              "message": "This phrase is not in the supported vocabulary. ($200)",
+              "start": 38,
+              "end": 42
+            }
+          ],
+          "spans": [
+            {
+              "start": 0,
+              "end": 4,
+              "text": "Grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 5,
+              "end": 7,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 8,
+              "end": 12,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 13,
+              "end": 19,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 20,
+              "end": 42,
+              "text": "under $50 or over $200",
+              "role": "issue"
+            },
+            {
+              "start": 43,
+              "end": 50,
+              "text": "please.",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": null,
+          "catalogComparison": null
+        }
+      ]
+    },
+    {
+      "id": "mixed-12",
+      "cohort": "clarify",
+      "theme": "requires-grouping-or-unsupported",
+      "query": "Please find grey, pink and magiccolor pants or shorts.",
+      "expectation": {
+        "action": "clarify"
+      },
+      "unknownModelTokens": [
+        "magiccolor"
+      ],
+      "modelPreflightControl": false,
+      "results": [
+        {
+          "backend": "cpu",
+          "actualBackend": "cpu",
+          "status": "needs-clarification",
+          "outcome": "correct-clarification",
+          "filters": {
+            "colors": [
+              {
+                "kind": "group",
+                "value": "grey"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              }
+            ],
+            "categories": [
+              "pants",
+              "shorts"
+            ]
+          },
+          "diagnostics": [
+            {
+              "code": "uncertain-model",
+              "severity": "error",
+              "message": "The model could not confidently recognize this phrase. Try a supported term or the rules backend. (magiccolor)",
+              "start": 27,
+              "end": 37
+            }
+          ],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "text": "grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 16,
+              "end": 17,
+              "text": ",",
+              "role": "ignored"
+            },
+            {
+              "start": 18,
+              "end": 22,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 23,
+              "end": 26,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 27,
+              "end": 37,
+              "text": "magiccolor",
+              "role": "issue"
+            },
+            {
+              "start": 38,
+              "end": 43,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 44,
+              "end": 46,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 47,
+              "end": 53,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 53,
+              "end": 54,
+              "text": ".",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": null,
+          "catalogComparison": null
+        },
+        {
+          "backend": "rules",
+          "actualBackend": "rules",
+          "status": "needs-clarification",
+          "outcome": "correct-clarification",
+          "filters": {
+            "colors": [
+              {
+                "kind": "group",
+                "value": "grey"
+              },
+              {
+                "kind": "group",
+                "value": "pink"
+              }
+            ],
+            "categories": [
+              "pants",
+              "shorts"
+            ]
+          },
+          "diagnostics": [
+            {
+              "code": "unknown-term",
+              "severity": "error",
+              "message": "This phrase is not in the supported vocabulary. (magiccolor)",
+              "start": 27,
+              "end": 37
+            }
+          ],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "text": "grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 16,
+              "end": 17,
+              "text": ",",
+              "role": "ignored"
+            },
+            {
+              "start": 18,
+              "end": 22,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 23,
+              "end": 26,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 27,
+              "end": 37,
+              "text": "magiccolor",
+              "role": "issue"
+            },
+            {
+              "start": 38,
+              "end": 43,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 44,
+              "end": 46,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 47,
+              "end": 53,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 53,
+              "end": 54,
+              "text": ".",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": null,
+          "catalogComparison": null
+        }
+      ]
+    },
+    {
+      "id": "mixed-13",
+      "cohort": "clarify",
+      "theme": "requires-grouping-or-unsupported",
+      "query": "Please find grey and pink pants or shorts not blue.",
+      "expectation": {
+        "action": "clarify"
+      },
+      "unknownModelTokens": [],
+      "modelPreflightControl": false,
+      "results": [
+        {
+          "backend": "cpu",
+          "actualBackend": "cpu",
+          "status": "needs-clarification",
+          "outcome": "correct-clarification",
+          "filters": {},
+          "diagnostics": [
+            {
+              "code": "unsupported-negation",
+              "severity": "error",
+              "message": "Negation is not supported yet. (not blue.)",
+              "start": 42,
+              "end": 51
+            }
+          ],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "text": "grey",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 17,
+              "end": 20,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 21,
+              "end": 25,
+              "text": "pink",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 32,
+              "end": 34,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 35,
+              "end": 41,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 42,
+              "end": 51,
+              "text": "not blue.",
+              "role": "issue"
+            }
+          ],
+          "matchingVariants": null,
+          "catalogComparison": null
+        },
+        {
+          "backend": "rules",
+          "actualBackend": "rules",
+          "status": "needs-clarification",
+          "outcome": "correct-clarification",
+          "filters": {
+            "categories": [
+              "pants",
+              "shorts"
+            ]
+          },
+          "diagnostics": [
+            {
+              "code": "conflicting-filters",
+              "severity": "error",
+              "message": "Use one coherent list per facet, avoid mixing AND/OR in a list, and use a single price clause. (grey and pink)",
+              "start": 12,
+              "end": 25
+            },
+            {
+              "code": "unsupported-negation",
+              "severity": "error",
+              "message": "Negation is not supported yet. (not blue)",
+              "start": 42,
+              "end": 50
+            }
+          ],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 25,
+              "text": "grey and pink",
+              "role": "issue"
+            },
+            {
+              "start": 26,
+              "end": 31,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 32,
+              "end": 34,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 35,
+              "end": 41,
+              "text": "shorts",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 42,
+              "end": 50,
+              "text": "not blue",
+              "role": "issue"
+            },
+            {
+              "start": 50,
+              "end": 51,
+              "text": ".",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": null,
+          "catalogComparison": null
+        }
+      ]
+    },
+    {
+      "id": "mixed-14",
+      "cohort": "clarify",
+      "theme": "requires-grouping-or-unsupported",
+      "query": "Please find red pants and grey or white shorts.",
+      "expectation": {
+        "action": "clarify"
+      },
+      "unknownModelTokens": [],
+      "modelPreflightControl": false,
+      "results": [
+        {
+          "backend": "cpu",
+          "actualBackend": "cpu",
+          "status": "needs-clarification",
+          "outcome": "correct-clarification",
+          "filters": {
+            "colors": [
+              {
+                "kind": "group",
+                "value": "red"
+              }
+            ],
+            "categories": [
+              "pants"
+            ]
+          },
+          "diagnostics": [
+            {
+              "code": "conflicting-filters",
+              "severity": "error",
+              "message": "Use one coherent list per facet, avoid mixing AND/OR in a list, and use a single price clause. (grey or white)",
+              "start": 26,
+              "end": 39
+            },
+            {
+              "code": "conflicting-filters",
+              "severity": "error",
+              "message": "Use one coherent list per facet, avoid mixing AND/OR in a list, and use a single price clause. (shorts)",
+              "start": 40,
+              "end": 46
+            }
+          ],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 15,
+              "text": "red",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 16,
+              "end": 21,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 22,
+              "end": 25,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 26,
+              "end": 46,
+              "text": "grey or white shorts",
+              "role": "issue"
+            },
+            {
+              "start": 46,
+              "end": 47,
+              "text": ".",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": null,
+          "catalogComparison": null
+        },
+        {
+          "backend": "rules",
+          "actualBackend": "rules",
+          "status": "needs-clarification",
+          "outcome": "correct-clarification",
+          "filters": {
+            "colors": [
+              {
+                "kind": "group",
+                "value": "red"
+              }
+            ],
+            "categories": [
+              "pants"
+            ]
+          },
+          "diagnostics": [
+            {
+              "code": "conflicting-filters",
+              "severity": "error",
+              "message": "Use one coherent list per facet, avoid mixing AND/OR in a list, and use a single price clause. (grey or white)",
+              "start": 26,
+              "end": 39
+            },
+            {
+              "code": "conflicting-filters",
+              "severity": "error",
+              "message": "Use one coherent list per facet, avoid mixing AND/OR in a list, and use a single price clause. (shorts)",
+              "start": 40,
+              "end": 46
+            }
+          ],
+          "spans": [
+            {
+              "start": 0,
+              "end": 11,
+              "text": "Please find",
+              "role": "ignored"
+            },
+            {
+              "start": 12,
+              "end": 15,
+              "text": "red",
+              "role": "color",
+              "field": "colors"
+            },
+            {
+              "start": 16,
+              "end": 21,
+              "text": "pants",
+              "role": "category",
+              "field": "categories"
+            },
+            {
+              "start": 22,
+              "end": 25,
+              "text": "and",
+              "role": "ignored"
+            },
+            {
+              "start": 26,
+              "end": 30,
+              "text": "grey",
+              "role": "issue"
+            },
+            {
+              "start": 31,
+              "end": 33,
+              "text": "or",
+              "role": "ignored"
+            },
+            {
+              "start": 34,
+              "end": 46,
+              "text": "white shorts",
+              "role": "issue"
+            },
+            {
+              "start": 46,
+              "end": 47,
+              "text": ".",
+              "role": "ignored"
+            }
+          ],
+          "matchingVariants": null,
+          "catalogComparison": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Learned CPU parser
 
+The active model is now v0.2.0, with 21 labels for gift/material support. The
+historical results below describe v1. See `docs/gift-material-training.md` and
+`models/tiny-filter-v2/cpu-evaluation.json` for current semantics/results.
+
 `packages/model-cpu` executes the exported embedding → Conv1d/ReLU →
 Conv1d/ReLU → linear classifier using typed arrays. Weights are loaded as
 little-endian float32 and checked for size, SHA-256, architecture, labels, tensor

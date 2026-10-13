@@ -38,10 +38,12 @@ const sourceCategoryFallback: Record<string, Category[]> = {
 /** Explicit, inspectable source-to-domain mapping; never changes saved source data. */
 export function mapCategories(name: string, subtitle: string, sourceType: string): Category[] {
   const found = categoryRules.filter(([, pattern]) => pattern.test(`${name} ${subtitle}`)).map(([category]) => category);
+  if (/\bsocks?\b/i.test(name)) found.push("socks");
   // Fleece jacket/hoodie titles do not make these ordinary sweatshirts.
   const specific = found.includes("jacket") || found.includes("hoodie") || found.includes("vest")
     ? found.filter(c => c !== "sweatshirt") : found;
-  return specific.length ? [...new Set(specific)] : sourceCategoryFallback[sourceType] ?? [];
+  const scoped = specific.filter(c => !(c === "pants" && (specific.includes("shorts") || specific.includes("boardshorts"))) && !(c === "sweatshirt" && specific.includes("socks")));
+  return scoped.length ? [...new Set(scoped)] : sourceCategoryFallback[sourceType] ?? [];
 }
 
 const featureMap: Record<string, Feature> = {
@@ -76,6 +78,7 @@ export function adaptVuoriCatalogue(input: unknown): CatalogProduct[] {
         const taxonomy = record(c.taxonomy, "colorway.taxonomy");
         if (taxonomy.tier3 === "Tops") categories.push("top");
         return {
+          accessory: taxonomy.tier1 === "Accessories" || taxonomy.tier3 === "Accessories" || ["Accessories", "Bags", "Headwear", "Shoes"].includes(c.category),
           id, name, color: string(c.color, "colorway.color"),
           colorGroups: strings(c.colorGroups, "colorway.colorGroups"),
           categories,

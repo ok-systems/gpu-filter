@@ -1,0 +1,88 @@
+{
+  "suite": "catalog-colors-v1",
+  "version": 1,
+  "sha256": "d432a6ae4a9f88620e6236ef23c970e4daa394d39e15d0dcdc31eb4ea50074bf",
+  "frozenAt": "2026-10-13T08:48:07.538Z",
+  "cases": 10,
+  "cohorts": {
+    "contract": 10,
+    "extension": 0,
+    "clarify": 0
+  },
+  "baselineModel": {
+    "version": "0.4.0",
+    "weightsSha256": "dee959664bcf46064f0dd12c98f01d41c350500f0d0e8af89874d094d51e4896"
+  },
+  "authorship": "Assistant-authored supplementary exact-color targets grounded in captured catalogue, before evaluating these queries; not a real-user sample",
+  "policy": "Targets frozen before first inference. No tuning or training on this suite. Assistant-authored, not independently human-labeled or a real-user study. Exact query overlap audited; similar concepts/templates may occur in training.",
+  "overlapAudit": {
+    "coverage": [
+      {
+        "file": "data/training/generated/train.jsonl",
+        "sha256": "69ff0e125288a2ea71dc5ab2657f2eb62a1f642ca061e968e89516b75003f6e7",
+        "rows": 6400
+      },
+      {
+        "file": "data/training/generated/validation.jsonl",
+        "sha256": "d37739601351f0170fc11d0ca36662cc0b72cde33100f575d0bba39955c09eff",
+        "rows": 1600
+      },
+      {
+        "file": "data/training/generated/test.jsonl",
+        "sha256": "293650b093847489016244ed45df947d37ecabb457b7cde862c6377a17bc6ffe",
+        "rows": 1600
+      },
+      {
+        "file": "data/training/v2/generated/train.jsonl",
+        "sha256": "7a7a74727c20f77ad93fcd284237704fb9464ced223b03024d624ac24e7151cc",
+        "rows": 9597
+      },
+      {
+        "file": "data/training/v2/generated/validation.jsonl",
+        "sha256": "e4ba6b9cbebd1309467789389c4d0e5a5dc795103d8a00721fa9312c241e9410",
+        "rows": 2400
+      },
+      {
+        "file": "data/training/v2/generated/test.jsonl",
+        "sha256": "48228b73d8981197038e1b65be69d63f65501ec9f4b5c233e99f74154e879bf9",
+        "rows": 2400
+      },
+      {
+        "file": "data/training/v3/generated/train.jsonl",
+        "sha256": "e629892bf4032ce2c9216da3db2ee7272d4deec44568783ff694682dce593f35",
+        "rows": 23989
+      },
+      {
+        "file": "data/training/v3/generated/validation.jsonl",
+        "sha256": "caac00b1e2c3f384fb0185e3983d8957e3709c4ebcbb25fa0877e0d2d211c8bf",
+        "rows": 5997
+      },
+      {
+        "file": "data/training/v3/generated/test.jsonl",
+        "sha256": "ddfa76c62a10134034c186b716a8cbb62a632a1fab55091988cb30a5adab89db",
+        "rows": 5996
+      },
+      {
+        "file": "data/training/v4/generated/train.jsonl",
+        "sha256": "1bbe2fe6ac326db822e00f899d85293a4aca62f077bec3fcd0158423365c7276",
+        "rows": 34494
+      },
+      {
+        "file": "data/training/v4/generated/validation.jsonl",
+        "sha256": "b10dda84fc8f8711484f76626a98807f4e0857f2ae6687d745697b2b597c1fdc",
+        "rows": 8703
+      },
+      {
+        "file": "data/training/v4/generated/test.jsonl",
+        "sha256": "0ac9e861a661c2afa5182c66cfad8659dcdc0d084a96f831034e2dcc92626b63",
+        "rows": 8608
+      }
+    ],
+    "priorDevelopmentFixtures": true,
+    "exactOverlaps": 0,
+    "boundaryControls": {
+      "ids": [],
+      "note": "Empty/whitespace inputs are intentional API controls, not independent language queries; empty input appears in v3 training."
+    }
+  }
+}

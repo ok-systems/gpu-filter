@@ -43,3 +43,9 @@ test("search composition accepts asynchronous backends and respects their issues
   assert.equal(result.status, "needs-clarification");
   assert.deepEqual(result.results, []);
 });
+test("filler-only searches are blocked before matching the whole catalogue",async()=>{
+ for(const query of ['Please show me some.','Could you show me?','thanks!','some, any, a few']){
+  const r=await searchQuery(query,catalog,parser);assert.equal(r.status,'needs-clarification',query);assert.deepEqual(r.results,[]);
+ }
+ const recognized=await searchQuery('Please show me some socks.',catalog,parser);assert.equal(recognized.status,'matched');
+});

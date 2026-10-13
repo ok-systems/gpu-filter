@@ -1,0 +1,103 @@
+{
+  "suite": "phrasing-v2",
+  "version": 2,
+  "sha256": "b0970c1ff8bd78d8bbf92608fbe97683afbc78c2a5d430f9f4f851823ea726f3",
+  "frozenAt": "2026-10-13T09:01:26.953Z",
+  "cases": 60,
+  "cohorts": {
+    "contract": 40,
+    "extension": 0,
+    "clarify": 20
+  },
+  "baselineModel": {
+    "version": "0.5.0",
+    "weightsSha256": "00b3e639c85355a2ba29d92098539b7eb0caee73c0fa7a8db9c7185c3b62d846"
+  },
+  "authorship": "Assistant-authored prospective phrasing targets before v5 inference; separate from shopping-v1 findings, not human-labelled real-user traffic",
+  "policy": "Targets frozen before first inference. No tuning or training on this suite. Assistant-authored, not independently human-labeled or a real-user study. Exact query overlap audited; similar concepts/templates may occur in training.",
+  "overlapAudit": {
+    "coverage": [
+      {
+        "file": "data/training/generated/train.jsonl",
+        "sha256": "69ff0e125288a2ea71dc5ab2657f2eb62a1f642ca061e968e89516b75003f6e7",
+        "rows": 6400
+      },
+      {
+        "file": "data/training/generated/validation.jsonl",
+        "sha256": "d37739601351f0170fc11d0ca36662cc0b72cde33100f575d0bba39955c09eff",
+        "rows": 1600
+      },
+      {
+        "file": "data/training/generated/test.jsonl",
+        "sha256": "293650b093847489016244ed45df947d37ecabb457b7cde862c6377a17bc6ffe",
+        "rows": 1600
+      },
+      {
+        "file": "data/training/v2/generated/train.jsonl",
+        "sha256": "7a7a74727c20f77ad93fcd284237704fb9464ced223b03024d624ac24e7151cc",
+        "rows": 9597
+      },
+      {
+        "file": "data/training/v2/generated/validation.jsonl",
+        "sha256": "e4ba6b9cbebd1309467789389c4d0e5a5dc795103d8a00721fa9312c241e9410",
+        "rows": 2400
+      },
+      {
+        "file": "data/training/v2/generated/test.jsonl",
+        "sha256": "48228b73d8981197038e1b65be69d63f65501ec9f4b5c233e99f74154e879bf9",
+        "rows": 2400
+      },
+      {
+        "file": "data/training/v3/generated/train.jsonl",
+        "sha256": "e629892bf4032ce2c9216da3db2ee7272d4deec44568783ff694682dce593f35",
+        "rows": 23989
+      },
+      {
+        "file": "data/training/v3/generated/validation.jsonl",
+        "sha256": "caac00b1e2c3f384fb0185e3983d8957e3709c4ebcbb25fa0877e0d2d211c8bf",
+        "rows": 5997
+      },
+      {
+        "file": "data/training/v3/generated/test.jsonl",
+        "sha256": "ddfa76c62a10134034c186b716a8cbb62a632a1fab55091988cb30a5adab89db",
+        "rows": 5996
+      },
+      {
+        "file": "data/training/v4/generated/train.jsonl",
+        "sha256": "1bbe2fe6ac326db822e00f899d85293a4aca62f077bec3fcd0158423365c7276",
+        "rows": 34494
+      },
+      {
+        "file": "data/training/v4/generated/validation.jsonl",
+        "sha256": "b10dda84fc8f8711484f76626a98807f4e0857f2ae6687d745697b2b597c1fdc",
+        "rows": 8703
+      },
+      {
+        "file": "data/training/v4/generated/test.jsonl",
+        "sha256": "0ac9e861a661c2afa5182c66cfad8659dcdc0d084a96f831034e2dcc92626b63",
+        "rows": 8608
+      },
+      {
+        "file": "data/training/v5/generated/train.jsonl",
+        "sha256": "2d972732133a18acf0ab6719033f85ebd34da1bc72d3390553cf3c41072afe3f",
+        "rows": 68988
+      },
+      {
+        "file": "data/training/v5/generated/validation.jsonl",
+        "sha256": "7d4321e9df1c53aaf696b2b1c26d75ca7082d76436dafd41044f571835e95620",
+        "rows": 17406
+      },
+      {
+        "file": "data/training/v5/generated/test.jsonl",
+        "sha256": "fc855eb054bad5273bcbbb7e662b7d228a5119cefe2f7e2e3dd4805842136774",
+        "rows": 17216
+      }
+    ],
+    "priorDevelopmentFixtures": true,
+    "exactOverlaps": 0,
+    "boundaryControls": {
+      "ids": [],
+      "note": "Empty/whitespace inputs are intentional API controls, not independent language queries; empty input appears in v3 training."
+    }
+  }
+}

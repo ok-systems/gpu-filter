@@ -4,7 +4,7 @@ import { categoryAliases, genderAliases, colorGroupAliases, sizeAliases, feature
 export const roles = ["category", "gender", "color", "size", "feature", "price", "availability", "unsupported"] as const;
 export type Role = typeof roles[number];
 export const labels = ["O", ...roles.flatMap(role => [`B-${role}`, `I-${role}`])];
-export interface Segment { text: string; role?: Role }
+export interface Segment { text: string; role?: Role | "gift" | "material" }
 export interface Example {
   query: string; template: string;
   tokens: { text: string; normalized: string; start: number; end: number; label: string }[];

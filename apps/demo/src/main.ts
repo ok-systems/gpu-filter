@@ -63,7 +63,11 @@ function renderFilters(output: ParseOutput) {
       const price = output.filters.price!;
       label = [price.min && `${price.min.inclusive ? "≥" : ">"} ${money(price.min.amountMinor, price.currency)}`,
         price.max && `${price.max.inclusive ? "≤" : "<"} ${money(price.max.amountMinor, price.currency)}`].filter(Boolean).join(" · ");
-    } else if (field === "colors") label = output.filters.colors!.map(c => c.value).join(", ");
+    } else if (field === "colors") label = output.filters.colors!.map(c => c.value).join(" or ");
+    else if (field === "categories") label = (value as string[]).join(" or ");
+    else if (field === "materialsAny") label = (value as string[]).join(" or ");
+    else if (field === "materials") label = (value as string[]).join(" and ");
+    else if (field === "gift") label = "Gift eligible";
     else if (field === "availableOnly") label = value ? "In stock" : "Including sold out";
     else label = (value as string[]).join(", ");
     const chip = node("span", label, "filter-chip"); chip.title = field; chips.append(chip);

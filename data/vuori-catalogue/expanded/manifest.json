@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "source": "https://vuoriclothing.com",
+  "discoveryUrl": "https://vuoriclothing.com/sitemap.xml",
+  "startedAt": "2026-10-13T06:35:05.706813+00:00",
+  "generatedAt": "2026-10-13T06:53:58.394331+00:00",
+  "earliestProductFetch": "2026-10-13T06:35:07.776253+00:00",
+  "latestProductFetch": "2026-10-13T06:53:57.683807+00:00",
+  "selection": "First 753 distinct product families in sitemap order (requested up to 1000, excluding giftcard); all family colorways and size variants exposed by each page.",
+  "productCount": 753,
+  "colorwayCount": 2563,
+  "variantCount": 17488,
+  "requestedStyleCount": 1000,
+  "requestedStyleCountReached": false,
+  "discoveryProductUrlCount": 3413,
+  "discoveryExhausted": true,
+  "offline": false,
+  "availableVariantCount": 11741,
+  "currencies": [
+    "USD"
+  ],
+  "moneyUnit": "minor units (USD cents)",
+  "imageStorage": "Remote source URLs; image files are not downloaded.",
+  "requestsThisRun": 990,
+  "errors": [],
+  "validation": "Unique family, colorway and variant IDs; non-negative variant prices; boolean availability; product descriptions and images present.",
+  "availableStyleCount": 747,
+  "availableColorwayCount": 2542
+}

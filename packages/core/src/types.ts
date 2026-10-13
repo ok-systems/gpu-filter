@@ -2,7 +2,7 @@
 export const categories = [
   "jacket", "hoodie", "vest", "sweatshirt", "joggers", "pants", "shorts",
   "boardshorts", "leggings", "shirt", "t-shirt", "polo", "tank", "bra",
-  "dress", "skirt", "shoes", "hat", "bag", "underwear", "accessory", "top",
+  "dress", "skirt", "shoes", "hat", "bag", "underwear", "accessory", "top", "socks",
 ] as const;
 export type Category = (typeof categories)[number];
 export const features = [
@@ -10,6 +10,8 @@ export const features = [
   "anti-odor", "4-way-stretch", "2-way-stretch", "recycled-content",
 ] as const;
 export type Feature = (typeof features)[number];
+export const materials = ["acrylic", "aluminum", "bamboo", "carbon-fiber", "cashmere", "cork", "cotton", "cupro", "down", "elastane", "elastomultiester", "eva", "faux-leather", "foam", "hemp", "leather", "lenzing-ecovero", "linen", "lyocell", "microsuede", "modal", "neoprene", "nylon", "paper", "polyamide", "polyester", "polypropylene", "polyurethane", "rayon", "rubber", "silk", "stainless-steel", "suede", "tencel", "tyvek", "viscose", "wood", "wool"] as const;
+export type Material = (typeof materials)[number];
 export type Gender = "mens" | "womens";
 export type ColorFilter = { kind: "group" | "name"; value: string };
 export type PriceBound = { amountMinor: number; inclusive: boolean };
@@ -17,6 +19,12 @@ export type PriceFilter = { currency: string; min?: PriceBound; max?: PriceBound
 
 /** Values within one facet are OR; different facets and features are AND. */
 export interface EcommerceFilter {
+  /** Rule-defined accessory gift eligibility, on the same matching variant. */
+  gift?: true;
+  /** All required materials must be evidenced on the matching colorway; blends qualify. */
+  materials?: Material[];
+  /** At least one evidenced material must be present on the matching colorway. */
+  materialsAny?: Material[];
   categories?: Category[];
   genders?: Gender[];
   colors?: ColorFilter[];
@@ -40,6 +48,7 @@ export interface ParseResult {
 }
 
 export interface CatalogVariant {
+  tags?: string[];
   id: string;
   sku: string | null;
   size: string | null;
@@ -49,6 +58,10 @@ export interface CatalogVariant {
   url: string;
 }
 export interface CatalogColorway {
+  accessory?: boolean;
+  materials?: Material[];
+  /** At least one evidenced material must be present on the matching colorway. */
+  materialsAny?: Material[];
   id: string;
   name: string;
   color: string;

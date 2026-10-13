@@ -1,10 +1,12 @@
+import {decodePrice,findPriceSpans,currencies} from "../../parser-price/src/index.ts";
 import { validateFilter } from "../../core/src/schema.ts";
-import type { Category, ColorFilter, EcommerceFilter, Feature, Gender, ParseResult, PriceBound, QueryIssue } from "../../core/src/types.ts";
+import type { Category, ColorFilter, EcommerceFilter, Feature, Material, Gender, ParseResult, QueryIssue } from "../../core/src/types.ts";
+import { facetLists } from "./facet-lists.ts";
 import { tokenize } from "../../tokenizer/src/index.ts";
 import type { Token } from "../../tokenizer/src/index.ts";
-import { categoryAliases, colorGroupAliases, featureAliases, filler, genderAliases, sizeAliases } from "./lexicon.ts";
+import { categoryAliases, colorGroupAliases, featureAliases, giftAliases, materialAliases, filler, genderAliases, sizeAliases } from "./lexicon.ts";
 
-export type TokenRole = "category" | "gender" | "color" | "feature" | "size" | "price" | "availability" | "ignored" | "issue" | "unknown";
+export type TokenRole = "gift" | "material" | "category" | "gender" | "color" | "feature" | "size" | "price" | "availability" | "ignored" | "issue" | "unknown";
 export interface AnalyzedToken extends Token { role: TokenRole }
 export interface QueryAnalysis extends ParseResult { tokens: AnalyzedToken[]; issueSpans: { start: number; end: number }[] }
 export interface RulesOptions {
@@ -12,9 +14,7 @@ export interface RulesOptions {
   /** Inject catalog vocabulary; no product data or source-specific imports here. */
   namedColors?: readonly string[];
 }
-interface Entry { words: string[]; role: "category" | "gender" | "color" | "feature" | "size"; value: string | ColorFilter }
-interface Money { end: number; amountMinor: number; currency?: string }
-const currencies: Record<string, string> = { "$": "USD", usd: "USD", dollars: "USD", dollar: "USD", "€": "EUR", eur: "EUR", euros: "EUR", euro: "EUR", "£": "GBP", gbp: "GBP", pounds: "GBP", pound: "GBP" };
+interface Entry { words: string[]; role: "gift" | "material" | "category" | "gender" | "color" | "feature" | "size"; value: string | ColorFilter }
 const unique = <T>(values: T[]): T[] => [...new Set(values)];
 
 export function createRulesParser(options: RulesOptions = {}) {
@@ -24,6 +24,8 @@ export function createRulesParser(options: RulesOptions = {}) {
   function add(role: Entry["role"], value: Entry["value"], aliases: readonly string[]) {
     for (const alias of aliases) lexicon.push({ role, value, words: tokenize(alias).map(t => t.normalized) });
   }
+  add("gift", "gift", giftAliases);
+  for (const [v, aliases] of materialAliases) add("material", v, aliases);
   for (const [v, aliases] of categoryAliases) add("category", v, aliases);
   for (const [v, aliases] of genderAliases) add("gender", v, aliases);
   for (const [v, aliases] of featureAliases) add("feature", v, aliases);
@@ -55,30 +57,31 @@ export function createRulesParser(options: RulesOptions = {}) {
       const e = entryAt(i);
       return e?.role === "category" && e.value === "shoes";
     });
-    function moneyAt(start: number): Money | undefined {
-      if (!open(start)) return;
-      let i = start;
-      let currency = currencies[word(i) ?? ""];
-      if (currency) i++;
-      const number = word(i);
-      if (!open(i) || !number || !/^\d+(?:,\d{3})*(?:\.\d+)?$/.test(number)) return;
-      const [whole, fraction = ""] = number.replaceAll(",", "").split(".");
-      const amountMinor = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
-      i++;
-      const suffix = open(i) ? currencies[word(i) ?? ""] : undefined;
-      if (suffix) { if (currency && currency !== suffix) return; currency = suffix; i++; }
-      if (fraction.length > 2 || !Number.isSafeInteger(amountMinor)) return;
-      return { end: i, amountMinor, currency };
+    const identified = [];
+    for (let i = 0; i < tokens.length;) {
+      const e = entryAt(i);
+      if (e) { identified.push({start:i,end:i + e.words.length,role:e.role}); i += e.words.length; }
+      else i++;
     }
+    const lists = facetLists(tokens.map(t => t.normalized), identified);
+    const listAt = (i: number) => lists.find(g => g.spans.some(s => s.start === i));
+    const allowedOr = new Set(lists.filter(g => !g.mixed).flatMap(g => g.connectors));
+    for (const group of lists) {
+      const role = group.spans[0]!.role;
+      if (group.mixed || (group.mode === "any" && identified.filter(s => s.role === role).length !== group.spans.length)) issue("conflicting-filters", group.spans[0]!.start, group.spans.at(-1)!.end);
+    }
+    const prices=findPriceSpans(tokens.map(t=>t.normalized));
+    const priceToken=(i:number)=>prices.some(s=>s.start<=i&&i<s.end);
     // Unsupported clauses are masked before extracting positive facets.
     for (let i = 0; i < tokens.length; i++) {
-      if (word(i) !== "or") continue;
+      if (word(i) !== "or" || priceToken(i)) continue;
       const left = lexicon.find(e => e.words.every((w, j) => open(i - e.words.length + j) && word(i - e.words.length + j) === w));
       const right = entryAt(i + 1);
+      if (allowedOr.has(i)) { mark(i, i + 1, "ignored"); continue; }
       issue("unsupported-or", left ? i - left.words.length : Math.max(0, i - 1), right ? i + 1 + right.words.length : Math.min(tokens.length, i + 2));
     }
     for (let i = 0; i < tokens.length; i++) {
-      if (!open(i)) continue;
+      if (!open(i) || priceToken(i)) continue;
       if (["not", "without", "aren't", "isn't", "no", "excluding", "except"].includes(word(i)!)) {
         const e = entryAt(i + 1);
         issue("unsupported-negation", i, e ? i + 1 + e.words.length : Math.min(tokens.length, i + 2));
@@ -90,37 +93,14 @@ export function createRulesParser(options: RulesOptions = {}) {
       issues.push({ code: "unsupported-currency-conversion", phrase: phrase(conversion, tokens.length), position: tokens[conversion]!.start, end: tokens.at(-1)!.end });
       for (let i = conversion; i < tokens.length; i++) if (["convert", "price", "prices", "to"].includes(word(i)!) || currencies[word(i)!]) mark(i, i + 1, "issue");
     }
-    // Prices consume their numeric tokens before sizes are considered.
-    const operators: [string[], "min" | "max" | "exact", boolean][] = [
-      [["at", "least"], "min", true], [["at", "most"], "max", true], [["up", "to"], "max", true],
-      [["under"], "max", false], [["below"], "max", false], [["over"], "min", false],
-      [["above"], "min", false], [["exactly"], "exact", true],
-    ];
-    function setPrice(start: number, end: number, min?: PriceBound, max?: PriceBound, currency: string = defaultCurrency) {
-      if (f.price) { issue("conflicting-filters", start, end); return; }
-      const candidate = { currency, ...(min ? { min } : {}), ...(max ? { max } : {}) };
-      try { validateFilter({ price: candidate }); f.price = candidate; mark(start, end, "price"); }
-      catch { issue("invalid-price", start, end); }
+    // Full price spans are identified by the shared value grammar before facets.
+    for(const span of prices){
+      if(!tokens.slice(span.start,span.end).every(t=>t.role==="unknown"))continue;
+      const candidate=decodePrice(tokens.slice(span.start,span.end).map(t=>t.normalized),defaultCurrency)!;
+      if(f.price)issue("conflicting-filters",span.start,span.end);
+      else {f.price=candidate;mark(span.start,span.end,"price");}
     }
-    for (let i = 0; i < tokens.length; i++) {
-      if (!open(i)) continue;
-      if (word(i) === "between") {
-        const a = moneyAt(i + 1);
-        const b = a && word(a.end) === "and" ? moneyAt(a.end + 1) : undefined;
-        if (a && b) {
-          if (a.currency && b.currency && a.currency !== b.currency) issue("invalid-price", i, b.end);
-          else setPrice(i, b.end, { amountMinor: a.amountMinor, inclusive: true }, { amountMinor: b.amountMinor, inclusive: true }, a.currency ?? b.currency ?? defaultCurrency);
-        } else issue("invalid-price", i, Math.min(tokens.length, i + 2));
-        continue;
-      }
-      const op = operators.find(([words]) => words.every((w, j) => open(i + j) && word(i + j) === w));
-      if (!op) continue;
-      const [words, direction, inclusive] = op;
-      const amount = moneyAt(i + words.length);
-      if (!amount) { issue("invalid-price", i, Math.min(tokens.length, i + words.length + 2)); continue; }
-      const bound = { amountMinor: amount.amountMinor, inclusive };
-      setPrice(i, amount.end, direction !== "max" ? bound : undefined, direction !== "min" ? bound : undefined, amount.currency ?? defaultCurrency);
-    }
+    for(let i=0;i<tokens.length;i++)if(open(i)&&(["under","below","over","above","between","exactly"].includes(word(i)!) || word(i)==="from" && (!!currencies[word(i+1)??""] || /^\d/.test(word(i+1)??""))))issue("invalid-price",i,Math.min(tokens.length,i+2));
     for (let i = 0; i < tokens.length; i++) {
       if (!open(i)) continue;
       if (word(i) === "sold-out" || (word(i) === "sold" && word(i + 1) === "out")) {
@@ -149,9 +129,14 @@ export function createRulesParser(options: RulesOptions = {}) {
       }
       const e = entryAt(i);
       if (e) {
-        const previous = e.role === "category" ? f.categories : e.role === "gender" ? f.genders : e.role === "size" ? f.sizes : undefined;
-        if (previous?.some(v => v !== e.value) || (e.role === "color" && f.colors?.some(c => JSON.stringify(c) !== JSON.stringify(e.value)))) {
+        const previous = e.role === "category" && listAt(i)?.mode !== "any" ? f.categories : e.role === "gender" ? f.genders : e.role === "size" ? f.sizes : undefined;
+        if (previous?.some(v => v !== e.value) || (e.role === "color" && f.colors?.some(c => JSON.stringify(c) !== JSON.stringify(e.value)) && listAt(i)?.mode !== "any")) {
           issue("conflicting-filters", i, i + e.words.length); continue;
+        }
+        if (e.role === "gift") f.gift = true;
+        if (e.role === "material") {
+          const field = listAt(i)?.mode === "any" ? "materialsAny" : "materials";
+          f[field] = unique([...(f[field] ?? []), e.value as Material]);
         }
         if (e.role === "category") f.categories = unique([...(f.categories ?? []), e.value as Category]);
         if (e.role === "gender") f.genders = unique([...(f.genders ?? []), e.value as Gender]);
@@ -172,6 +157,7 @@ export function createRulesParser(options: RulesOptions = {}) {
       while (end < tokens.length && open(end)) end++;
       issue("unknown-term", i, end);
     }
+    if (!Object.keys(f).length && !issues.length) issue("unknown-term", 0, tokens.length);
     issues.sort((a, b) => a.position - b.position);
     return { filters: validateFilter(f), issues: issues.map(({ code, phrase }) => ({ code, phrase })), tokens,
       issueSpans: issues.map(i => ({ start: i.position, end: i.end })) };

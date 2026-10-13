@@ -1,5 +1,10 @@
 # Local WebGPU model inference
 
+The active v0.2.0 model adds gift/material labels and uses manifest-driven output
+dimensions. Historical v1 metrics below remain comparison evidence. Current
+results live in `models/tiny-filter-v2/webgpu-evaluation.json` and the v2 guide
+at `docs/gift-material-training.md`.
+
 ```ts
 import { parse } from "gpu-filter";
 

@@ -23,16 +23,17 @@ export function validateManifest(value: unknown): ModelManifest {
       typeof m.id !== "string" || typeof m.version !== "string" || !/^[a-f0-9]{64}$/.test(m.weightsSha256) ||
       !a || a.type !== "embedding-conv1d-relu-conv1d-relu-linear" || a.embeddingWidth !== 24 || a.hiddenWidth !== 32 ||
       a.kernelSize !== 3 || a.padding !== 1 || a.paddingMaskAfterEachConv !== true || a.convConvention !== "cross-correlation" ||
-      !c || c.version !== 1 || c.tokenizer !== "gpu-filter-tokenizer-v1" || c.offsets !== "utf16" || c.numericToken !== "<number>" ||
+      !c || ![1, 2].includes(c.version) || c.tokenizer !== "gpu-filter-tokenizer-v1" || c.offsets !== "utf16" || c.numericToken !== "<number>" ||
       c.paddingId !== 0 || c.unknownId !== 1 || !Array.isArray(c.vocabulary) || c.vocabulary.length < 3 ||
       c.vocabulary.some(v => typeof v !== "string") || new Set(c.vocabulary).size !== c.vocabulary.length ||
       c.vocabulary[0] !== "<pad>" || c.vocabulary[1] !== "<unk>" || c.vocabulary[2] !== "<number>") throw new Error("Unsupported model contract");
   const roles = ["category", "gender", "color", "size", "feature", "price", "availability", "unsupported"];
+  if (c.version === 2) roles.push("gift", "material");
   const expectedLabels = ["O", ...roles.flatMap(r => [`B-${r}`, `I-${r}`])];
   if (JSON.stringify(c.labels) !== JSON.stringify(expectedLabels)) throw new Error("Unsupported model labels");
   const shapes: Record<string, number[]> = {
     "embedding.weight": [c.vocabulary.length, 24], "conv1.weight": [32, 24, 3], "conv1.bias": [32],
-    "conv2.weight": [32, 32, 3], "conv2.bias": [32], "classifier.weight": [17, 32], "classifier.bias": [17],
+    "conv2.weight": [32, 32, 3], "conv2.bias": [32], "classifier.weight": [c.labels.length, 32], "classifier.bias": [c.labels.length],
   };
   if (!Array.isArray(m.tensors) || m.tensors.length !== Object.keys(shapes).length) throw new Error("Invalid model tensors");
   let offset = 0;

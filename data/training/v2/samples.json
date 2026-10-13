@@ -1,0 +1,818 @@
+{
+  "train": [
+    {
+      "query": "WOMENS BLACK MADE OF STAINLESS-STEEL ACCESSORY XXS",
+      "template": "compact",
+      "tokens": [
+        {
+          "text": "WOMENS",
+          "normalized": "womens",
+          "start": 0,
+          "end": 6,
+          "label": "B-gender"
+        },
+        {
+          "text": "BLACK",
+          "normalized": "black",
+          "start": 7,
+          "end": 12,
+          "label": "B-color"
+        },
+        {
+          "text": "MADE",
+          "normalized": "made",
+          "start": 13,
+          "end": 17,
+          "label": "O"
+        },
+        {
+          "text": "OF",
+          "normalized": "of",
+          "start": 18,
+          "end": 20,
+          "label": "O"
+        },
+        {
+          "text": "STAINLESS-STEEL",
+          "normalized": "stainless-steel",
+          "start": 21,
+          "end": 36,
+          "label": "B-material"
+        },
+        {
+          "text": "ACCESSORY",
+          "normalized": "accessory",
+          "start": 37,
+          "end": 46,
+          "label": "B-category"
+        },
+        {
+          "text": "XXS",
+          "normalized": "xxs",
+          "start": 47,
+          "end": 50,
+          "label": "B-size"
+        }
+      ],
+      "styleId": "s6-wordmark-mizu-water-bottle-black",
+      "expected": {
+        "categories": [
+          "accessory"
+        ],
+        "genders": [
+          "womens"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "black"
+          }
+        ],
+        "sizes": [
+          "XXS"
+        ],
+        "materials": [
+          "stainless-steel"
+        ]
+      },
+      "unsupported": false
+    },
+    {
+      "query": "mens polypropylene and carbon fiber accessories size extra extra large up to $105.50",
+      "template": "compact",
+      "tokens": [
+        {
+          "text": "mens",
+          "normalized": "mens",
+          "start": 0,
+          "end": 4,
+          "label": "B-gender"
+        },
+        {
+          "text": "polypropylene",
+          "normalized": "polypropylene",
+          "start": 5,
+          "end": 18,
+          "label": "B-material"
+        },
+        {
+          "text": "and",
+          "normalized": "and",
+          "start": 19,
+          "end": 22,
+          "label": "O"
+        },
+        {
+          "text": "carbon",
+          "normalized": "carbon",
+          "start": 23,
+          "end": 29,
+          "label": "B-material"
+        },
+        {
+          "text": "fiber",
+          "normalized": "fiber",
+          "start": 30,
+          "end": 35,
+          "label": "I-material"
+        },
+        {
+          "text": "accessories",
+          "normalized": "accessories",
+          "start": 36,
+          "end": 47,
+          "label": "B-category"
+        },
+        {
+          "text": "size",
+          "normalized": "size",
+          "start": 48,
+          "end": 52,
+          "label": "O"
+        },
+        {
+          "text": "extra",
+          "normalized": "extra",
+          "start": 53,
+          "end": 58,
+          "label": "B-size"
+        },
+        {
+          "text": "extra",
+          "normalized": "extra",
+          "start": 59,
+          "end": 64,
+          "label": "I-size"
+        },
+        {
+          "text": "large",
+          "normalized": "large",
+          "start": 65,
+          "end": 70,
+          "label": "I-size"
+        },
+        {
+          "text": "up",
+          "normalized": "up",
+          "start": 71,
+          "end": 73,
+          "label": "B-price"
+        },
+        {
+          "text": "to",
+          "normalized": "to",
+          "start": 74,
+          "end": 76,
+          "label": "I-price"
+        },
+        {
+          "text": "$",
+          "normalized": "$",
+          "start": 77,
+          "end": 78,
+          "label": "I-price"
+        },
+        {
+          "text": "105.50",
+          "normalized": "105.50",
+          "start": 78,
+          "end": 84,
+          "label": "I-price"
+        }
+      ],
+      "styleId": "vuori-pickleball-paddle",
+      "expected": {
+        "categories": [
+          "accessory"
+        ],
+        "genders": [
+          "mens"
+        ],
+        "sizes": [
+          "XXL"
+        ],
+        "price": {
+          "currency": "USD",
+          "max": {
+            "amountMinor": 10550,
+            "inclusive": true
+          }
+        },
+        "materials": [
+          "polypropylene",
+          "carbon-fiber"
+        ]
+      },
+      "unsupported": false
+    },
+    {
+      "query": "women Charcoal made from polyester chinos under €145",
+      "template": "compact",
+      "tokens": [
+        {
+          "text": "women",
+          "normalized": "women",
+          "start": 0,
+          "end": 5,
+          "label": "B-gender"
+        },
+        {
+          "text": "Charcoal",
+          "normalized": "charcoal",
+          "start": 6,
+          "end": 14,
+          "label": "B-color"
+        },
+        {
+          "text": "made",
+          "normalized": "made",
+          "start": 15,
+          "end": 19,
+          "label": "O"
+        },
+        {
+          "text": "from",
+          "normalized": "from",
+          "start": 20,
+          "end": 24,
+          "label": "O"
+        },
+        {
+          "text": "polyester",
+          "normalized": "polyester",
+          "start": 25,
+          "end": 34,
+          "label": "B-material"
+        },
+        {
+          "text": "chinos",
+          "normalized": "chinos",
+          "start": 35,
+          "end": 41,
+          "label": "B-category"
+        },
+        {
+          "text": "under",
+          "normalized": "under",
+          "start": 42,
+          "end": 47,
+          "label": "B-price"
+        },
+        {
+          "text": "€",
+          "normalized": "€",
+          "start": 48,
+          "end": 49,
+          "label": "I-price"
+        },
+        {
+          "text": "145",
+          "normalized": "145",
+          "start": 49,
+          "end": 52,
+          "label": "I-price"
+        }
+      ],
+      "styleId": "meta-pant",
+      "expected": {
+        "categories": [
+          "pants"
+        ],
+        "genders": [
+          "womens"
+        ],
+        "colors": [
+          {
+            "kind": "name",
+            "value": "Charcoal"
+          }
+        ],
+        "price": {
+          "currency": "EUR",
+          "max": {
+            "amountMinor": 14500,
+            "inclusive": false
+          }
+        },
+        "materials": [
+          "polyester"
+        ]
+      },
+      "unsupported": false
+    }
+  ],
+  "validation": [
+    {
+      "query": "top polyester Black under $66",
+      "template": "please",
+      "tokens": [
+        {
+          "text": "top",
+          "normalized": "top",
+          "start": 0,
+          "end": 3,
+          "label": "B-category"
+        },
+        {
+          "text": "polyester",
+          "normalized": "polyester",
+          "start": 4,
+          "end": 13,
+          "label": "B-material"
+        },
+        {
+          "text": "Black",
+          "normalized": "black",
+          "start": 14,
+          "end": 19,
+          "label": "B-color"
+        },
+        {
+          "text": "under",
+          "normalized": "under",
+          "start": 20,
+          "end": 25,
+          "label": "B-price"
+        },
+        {
+          "text": "$",
+          "normalized": "$",
+          "start": 26,
+          "end": 27,
+          "label": "I-price"
+        },
+        {
+          "text": "66",
+          "normalized": "66",
+          "start": 27,
+          "end": 29,
+          "label": "I-price"
+        }
+      ],
+      "styleId": "women's-renew-trainer-shell",
+      "expected": {
+        "categories": [
+          "top"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "black"
+          }
+        ],
+        "price": {
+          "currency": "USD",
+          "max": {
+            "amountMinor": 6600,
+            "inclusive": false
+          }
+        },
+        "materials": [
+          "polyester"
+        ]
+      },
+      "unsupported": false
+    },
+    {
+      "query": "lycra and polyester Moonlight under €102.50 luxurious",
+      "template": "please",
+      "tokens": [
+        {
+          "text": "lycra",
+          "normalized": "lycra",
+          "start": 0,
+          "end": 5,
+          "label": "B-material"
+        },
+        {
+          "text": "and",
+          "normalized": "and",
+          "start": 6,
+          "end": 9,
+          "label": "O"
+        },
+        {
+          "text": "polyester",
+          "normalized": "polyester",
+          "start": 10,
+          "end": 19,
+          "label": "B-material"
+        },
+        {
+          "text": "Moonlight",
+          "normalized": "moonlight",
+          "start": 20,
+          "end": 29,
+          "label": "B-color"
+        },
+        {
+          "text": "under",
+          "normalized": "under",
+          "start": 30,
+          "end": 35,
+          "label": "B-price"
+        },
+        {
+          "text": "€",
+          "normalized": "€",
+          "start": 36,
+          "end": 37,
+          "label": "I-price"
+        },
+        {
+          "text": "102.50",
+          "normalized": "102.50",
+          "start": 37,
+          "end": 43,
+          "label": "I-price"
+        },
+        {
+          "text": "luxurious",
+          "normalized": "luxurious",
+          "start": 44,
+          "end": 53,
+          "label": "B-unsupported"
+        }
+      ],
+      "styleId": "aim-short",
+      "expected": {
+        "colors": [
+          {
+            "kind": "name",
+            "value": "Moonlight"
+          }
+        ],
+        "price": {
+          "currency": "EUR",
+          "max": {
+            "amountMinor": 10250,
+            "inclusive": false
+          }
+        },
+        "materials": [
+          "elastane",
+          "polyester"
+        ]
+      },
+      "unsupported": true
+    },
+    {
+      "query": "WOMENS OVER €80 ANTI ODOR XYZNEW",
+      "template": "please",
+      "tokens": [
+        {
+          "text": "WOMENS",
+          "normalized": "womens",
+          "start": 0,
+          "end": 6,
+          "label": "B-gender"
+        },
+        {
+          "text": "OVER",
+          "normalized": "over",
+          "start": 7,
+          "end": 11,
+          "label": "B-price"
+        },
+        {
+          "text": "€",
+          "normalized": "€",
+          "start": 12,
+          "end": 13,
+          "label": "I-price"
+        },
+        {
+          "text": "80",
+          "normalized": "80",
+          "start": 13,
+          "end": 15,
+          "label": "I-price"
+        },
+        {
+          "text": "ANTI",
+          "normalized": "anti",
+          "start": 16,
+          "end": 20,
+          "label": "B-feature"
+        },
+        {
+          "text": "ODOR",
+          "normalized": "odor",
+          "start": 21,
+          "end": 25,
+          "label": "I-feature"
+        },
+        {
+          "text": "XYZNEW",
+          "normalized": "xyznew",
+          "start": 26,
+          "end": 32,
+          "label": "B-unsupported"
+        }
+      ],
+      "styleId": "aim-trouser",
+      "expected": {
+        "genders": [
+          "womens"
+        ],
+        "price": {
+          "currency": "EUR",
+          "min": {
+            "amountMinor": 8000,
+            "inclusive": false
+          }
+        },
+        "features": [
+          "anti-odor"
+        ]
+      },
+      "unsupported": true
+    }
+  ],
+  "test": [
+    {
+      "query": "linen and lyocell gifts dress female at most £71",
+      "template": "would-like",
+      "tokens": [
+        {
+          "text": "linen",
+          "normalized": "linen",
+          "start": 0,
+          "end": 5,
+          "label": "B-material"
+        },
+        {
+          "text": "and",
+          "normalized": "and",
+          "start": 6,
+          "end": 9,
+          "label": "O"
+        },
+        {
+          "text": "lyocell",
+          "normalized": "lyocell",
+          "start": 10,
+          "end": 17,
+          "label": "B-material"
+        },
+        {
+          "text": "gifts",
+          "normalized": "gifts",
+          "start": 18,
+          "end": 23,
+          "label": "B-gift"
+        },
+        {
+          "text": "dress",
+          "normalized": "dress",
+          "start": 24,
+          "end": 29,
+          "label": "B-category"
+        },
+        {
+          "text": "female",
+          "normalized": "female",
+          "start": 30,
+          "end": 36,
+          "label": "B-gender"
+        },
+        {
+          "text": "at",
+          "normalized": "at",
+          "start": 37,
+          "end": 39,
+          "label": "B-price"
+        },
+        {
+          "text": "most",
+          "normalized": "most",
+          "start": 40,
+          "end": 44,
+          "label": "I-price"
+        },
+        {
+          "text": "£",
+          "normalized": "£",
+          "start": 45,
+          "end": 46,
+          "label": "I-price"
+        },
+        {
+          "text": "71",
+          "normalized": "71",
+          "start": 46,
+          "end": 48,
+          "label": "I-price"
+        }
+      ],
+      "styleId": "trestles-twill-dress",
+      "expected": {
+        "categories": [
+          "dress"
+        ],
+        "genders": [
+          "womens"
+        ],
+        "price": {
+          "currency": "GBP",
+          "max": {
+            "amountMinor": 7100,
+            "inclusive": true
+          }
+        },
+        "materials": [
+          "linen",
+          "lyocell"
+        ],
+        "gift": true
+      },
+      "unsupported": false
+    },
+    {
+      "query": "size small Black men's under €127",
+      "template": "would-like",
+      "tokens": [
+        {
+          "text": "size",
+          "normalized": "size",
+          "start": 0,
+          "end": 4,
+          "label": "O"
+        },
+        {
+          "text": "small",
+          "normalized": "small",
+          "start": 5,
+          "end": 10,
+          "label": "B-size"
+        },
+        {
+          "text": "Black",
+          "normalized": "black",
+          "start": 11,
+          "end": 16,
+          "label": "B-color"
+        },
+        {
+          "text": "men's",
+          "normalized": "men's",
+          "start": 17,
+          "end": 22,
+          "label": "B-gender"
+        },
+        {
+          "text": "under",
+          "normalized": "under",
+          "start": 23,
+          "end": 28,
+          "label": "B-price"
+        },
+        {
+          "text": "€",
+          "normalized": "€",
+          "start": 29,
+          "end": 30,
+          "label": "I-price"
+        },
+        {
+          "text": "127",
+          "normalized": "127",
+          "start": 30,
+          "end": 33,
+          "label": "I-price"
+        }
+      ],
+      "styleId": "nomad-insulated-shirt-jacket",
+      "expected": {
+        "genders": [
+          "mens"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "black"
+          }
+        ],
+        "sizes": [
+          "S"
+        ],
+        "price": {
+          "currency": "EUR",
+          "max": {
+            "amountMinor": 12700,
+            "inclusive": false
+          }
+        }
+      },
+      "unsupported": false
+    },
+    {
+      "query": "tencel and lyocell short between £30 and £154 anti-odor",
+      "template": "would-like",
+      "tokens": [
+        {
+          "text": "tencel",
+          "normalized": "tencel",
+          "start": 0,
+          "end": 6,
+          "label": "B-material"
+        },
+        {
+          "text": "and",
+          "normalized": "and",
+          "start": 7,
+          "end": 10,
+          "label": "O"
+        },
+        {
+          "text": "lyocell",
+          "normalized": "lyocell",
+          "start": 11,
+          "end": 18,
+          "label": "B-material"
+        },
+        {
+          "text": "short",
+          "normalized": "short",
+          "start": 19,
+          "end": 24,
+          "label": "B-category"
+        },
+        {
+          "text": "between",
+          "normalized": "between",
+          "start": 25,
+          "end": 32,
+          "label": "B-price"
+        },
+        {
+          "text": "£",
+          "normalized": "£",
+          "start": 33,
+          "end": 34,
+          "label": "I-price"
+        },
+        {
+          "text": "30",
+          "normalized": "30",
+          "start": 34,
+          "end": 36,
+          "label": "I-price"
+        },
+        {
+          "text": "and",
+          "normalized": "and",
+          "start": 37,
+          "end": 40,
+          "label": "I-price"
+        },
+        {
+          "text": "£",
+          "normalized": "£",
+          "start": 41,
+          "end": 42,
+          "label": "I-price"
+        },
+        {
+          "text": "154",
+          "normalized": "154",
+          "start": 42,
+          "end": 45,
+          "label": "I-price"
+        },
+        {
+          "text": "anti-odor",
+          "normalized": "anti-odor",
+          "start": 46,
+          "end": 55,
+          "label": "B-feature"
+        }
+      ],
+      "styleId": "beach-fleece-short",
+      "expected": {
+        "categories": [
+          "shorts"
+        ],
+        "price": {
+          "currency": "GBP",
+          "min": {
+            "amountMinor": 3000,
+            "inclusive": true
+          },
+          "max": {
+            "amountMinor": 15400,
+            "inclusive": true
+          }
+        },
+        "materials": [
+          "tencel",
+          "lyocell"
+        ],
+        "features": [
+          "anti-odor"
+        ]
+      },
+      "unsupported": false
+    }
+  ]
+}

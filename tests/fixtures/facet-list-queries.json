@@ -1,0 +1,424 @@
+[
+  {
+    "id": "list-1",
+    "query": "Red, white or grey pants under $200",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "colors": [
+        {
+          "kind": "group",
+          "value": "red"
+        },
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        }
+      ],
+      "categories": [
+        "pants"
+      ],
+      "price": {
+        "currency": "USD",
+        "max": {
+          "amountMinor": 20000,
+          "inclusive": false
+        }
+      }
+    }
+  },
+  {
+    "id": "list-2",
+    "query": "Cotton or woll tops",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "materialsAny": [
+        "cotton",
+        "wool"
+      ],
+      "categories": [
+        "top"
+      ]
+    }
+  },
+  {
+    "id": "list-3",
+    "query": "red, white, grey, blue or black pants",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "colors": [
+        {
+          "kind": "group",
+          "value": "red"
+        },
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        },
+        {
+          "kind": "group",
+          "value": "blue"
+        },
+        {
+          "kind": "group",
+          "value": "black"
+        }
+      ],
+      "categories": [
+        "pants"
+      ]
+    }
+  },
+  {
+    "id": "list-4",
+    "query": "red or white or grey or blue or black or green or pink or purple pants",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "colors": [
+        {
+          "kind": "group",
+          "value": "red"
+        },
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        },
+        {
+          "kind": "group",
+          "value": "blue"
+        },
+        {
+          "kind": "group",
+          "value": "black"
+        },
+        {
+          "kind": "group",
+          "value": "green"
+        },
+        {
+          "kind": "group",
+          "value": "pink"
+        },
+        {
+          "kind": "group",
+          "value": "purple"
+        }
+      ],
+      "categories": [
+        "pants"
+      ]
+    }
+  },
+  {
+    "id": "list-5",
+    "query": "shirts, shorts or pants under $200",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "shirt",
+        "shorts",
+        "pants"
+      ],
+      "price": {
+        "currency": "USD",
+        "max": {
+          "amountMinor": 20000,
+          "inclusive": false
+        }
+      }
+    }
+  },
+  {
+    "id": "list-6",
+    "query": "shirts or pants or shorts or skirts or dresses or tops",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "shirt",
+        "pants",
+        "shorts",
+        "skirt",
+        "dress",
+        "top"
+      ]
+    }
+  },
+  {
+    "id": "list-7",
+    "query": "cotton, wool or linen tops",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "materialsAny": [
+        "cotton",
+        "wool",
+        "linen"
+      ],
+      "categories": [
+        "top"
+      ]
+    }
+  },
+  {
+    "id": "list-8",
+    "query": "cotton, wool, linen, nylon or polyester tops",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "materialsAny": [
+        "cotton",
+        "wool",
+        "linen",
+        "nylon",
+        "polyester"
+      ],
+      "categories": [
+        "top"
+      ]
+    }
+  },
+  {
+    "id": "list-9",
+    "query": "cotton and wool tops",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "materials": [
+        "cotton",
+        "wool"
+      ],
+      "categories": [
+        "top"
+      ]
+    }
+  },
+  {
+    "id": "list-10",
+    "query": "cotton, wool and nylon tops",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "materials": [
+        "cotton",
+        "wool",
+        "nylon"
+      ],
+      "categories": [
+        "top"
+      ]
+    }
+  },
+  {
+    "id": "list-11",
+    "query": "white, grey pants",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        }
+      ],
+      "categories": [
+        "pants"
+      ]
+    }
+  },
+  {
+    "id": "list-12",
+    "query": "cotton, wool tops",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "materialsAny": [
+        "cotton",
+        "wool"
+      ],
+      "categories": [
+        "top"
+      ]
+    }
+  },
+  {
+    "id": "list-13",
+    "query": "red, white, or grey pants",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "colors": [
+        {
+          "kind": "group",
+          "value": "red"
+        },
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        }
+      ],
+      "categories": [
+        "pants"
+      ]
+    }
+  },
+  {
+    "id": "list-14",
+    "query": "red or red or white pants",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "colors": [
+        {
+          "kind": "group",
+          "value": "red"
+        },
+        {
+          "kind": "group",
+          "value": "white"
+        }
+      ],
+      "categories": [
+        "pants"
+      ]
+    }
+  },
+  {
+    "id": "list-15",
+    "query": "Cotton or wool tops that are red or white under $200",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "materialsAny": [
+        "cotton",
+        "wool"
+      ],
+      "categories": [
+        "top"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "red"
+        },
+        {
+          "kind": "group",
+          "value": "white"
+        }
+      ],
+      "price": {
+        "currency": "USD",
+        "max": {
+          "amountMinor": 20000,
+          "inclusive": false
+        }
+      }
+    }
+  },
+  {
+    "id": "list-16",
+    "query": "red, white or grey shirts, shorts or pants under $200",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "colors": [
+        {
+          "kind": "group",
+          "value": "red"
+        },
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        }
+      ],
+      "categories": [
+        "shirt",
+        "shorts",
+        "pants"
+      ],
+      "price": {
+        "currency": "USD",
+        "max": {
+          "amountMinor": 20000,
+          "inclusive": false
+        }
+      }
+    }
+  },
+  {
+    "id": "list-17",
+    "query": "red shirts or grey pants",
+    "shouldAccept": false
+  },
+  {
+    "id": "list-18",
+    "query": "cotton or wool and nylon tops",
+    "shouldAccept": false
+  },
+  {
+    "id": "list-19",
+    "query": "red or white and grey pants",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "colors": [
+        {
+          "kind": "group",
+          "value": "red"
+        },
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        }
+      ],
+      "categories": [
+        "pants"
+      ]
+    }
+  },
+  {
+    "id": "list-20",
+    "query": "shirts or under $200",
+    "shouldAccept": false
+  },
+  {
+    "id": "list-21",
+    "query": "cotton or magicfabric tops",
+    "shouldAccept": false
+  },
+  {
+    "id": "list-22",
+    "query": "red or bluish pants",
+    "shouldAccept": false
+  },
+  {
+    "id": "list-23",
+    "query": "red pants white or grey",
+    "shouldAccept": false
+  },
+  {
+    "id": "list-24",
+    "query": "cotton tops wool or linen",
+    "shouldAccept": false
+  },
+  {
+    "id": "list-25",
+    "query": "shirts, or, pants",
+    "shouldAccept": false
+  }
+]

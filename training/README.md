@@ -1,5 +1,11 @@
 # Offline training
 
+The active gift/material model uses the separate v2 corpus and output directory:
+`npm run generate:training:v2`, then `npm run train:model:v2`. The v1 reproduction
+commands below remain available for baseline comparison. See
+`docs/gift-material-training.md` for source-style/template separation and current
+runtime validation.
+
 This directory owns dataset composition and PyTorch training. It is separate
 from product data, browser modules, public API code, and model artifacts.
 

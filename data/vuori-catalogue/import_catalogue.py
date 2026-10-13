@@ -171,12 +171,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=100)
     parser.add_argument("--offline", action="store_true", help="Rebuild using cached sitemap and raw data")
+    parser.add_argument("--output-dir", type=Path, default=ROOT, help="Separate snapshot directory")
+    parser.add_argument("--allow-partial", action="store_true", help="Keep all discovered styles when fewer than the requested limit exist")
+    parser.add_argument("--max-errors", type=int, default=20, help="Stop after this many failed pages")
     args = parser.parse_args()
     if args.limit < 1:
         parser.error("--limit must be positive")
-    (ROOT / "raw").mkdir(parents=True, exist_ok=True)
+    root = args.output_dir.resolve()
+    (root / "raw").mkdir(parents=True, exist_ok=True)
     started = timestamp()
-    sitemap_path = ROOT / "raw" / "sitemap.xml"
+    sitemap_path = root / "raw" / "sitemap.xml"
     if not args.offline:
         sitemap_path.write_bytes(fetch(SITEMAP))
     urls = unique(e.text for e in ET.parse(sitemap_path).getroot().iter()
@@ -187,7 +191,7 @@ def main():
         handle = url.rsplit("/", 1)[-1]
         if handle in seen_handles or handle == "giftcard":
             continue
-        cache = ROOT / "raw" / f"{handle}.json.gz"
+        cache = root / "raw" / f"{handle}.json.gz"
         if args.offline and not cache.exists():
             continue
         try:
@@ -212,19 +216,21 @@ def main():
         except (ValueError, KeyError, StopIteration, subprocess.CalledProcessError) as error:
             errors.append({"url": url, "error": str(error)})
             print(f"Skipped {handle}: {error}", flush=True)
-            if len(errors) >= 20:
-                raise RuntimeError("Stopping after 20 failures; cached progress is retained")
-    if len(products) != args.limit:
+            if len(errors) >= args.max_errors:
+                raise RuntimeError(f"Stopping after {args.max_errors} failures; cached progress is retained")
+    if len(products) != args.limit and not args.allow_partial:
         raise RuntimeError(f"Only found {len(products)} of {args.limit} products")
+    if not products:
+        raise RuntimeError("No products captured; refusing to write an empty snapshot")
     colorways = [p for f in products for p in f["colorways"]]
     variants = [v for p in colorways for v in p["variants"]]
-    assert len({f["id"] for f in products}) == args.limit
+    assert len({f["id"] for f in products}) == len(products)
     assert len({p["id"] for p in colorways}) == len(colorways), "Duplicate colorway IDs"
     assert len({v["id"] for v in variants}) == len(variants), "Duplicate variant IDs"
     assert all(v["priceMinor"] >= 0 and isinstance(v["available"], bool) for v in variants)
     assert all(p["images"] and p["description"] for p in colorways), "Missing description or images"
-    dump(ROOT / "products.json", products)
-    dump(ROOT / "facets.json", {
+    dump(root / "products.json", products)
+    dump(root / "facets.json", {
         "categories": dict(sorted(Counter(f["category"] for f in products).items())),
         "genders": unique(g for f in products for g in f["gender"]),
         "colors": sorted(unique(c for f in products for c in f["colors"])),
@@ -234,14 +240,19 @@ def main():
         "activities": sorted(unique(x for f in products for x in f["activities"])),
         "currencies": unique(v["currency"] for v in variants),
     })
-    dump(ROOT / "manifest.json", {
+    dump(root / "manifest.json", {
         "schemaVersion": 1, "source": BASE, "discoveryUrl": SITEMAP,
         "startedAt": started, "generatedAt": timestamp(),
         "earliestProductFetch": min(f["source"]["fetchedAt"] for f in products),
         "latestProductFetch": max(f["source"]["fetchedAt"] for f in products),
-        "selection": f"First {args.limit} distinct product families in sitemap order (excluding giftcard); all family colorways and size variants exposed by each page.",
+        "selection": f"First {len(products)} distinct product families in sitemap order (requested up to {args.limit}, excluding giftcard); all family colorways and size variants exposed by each page.",
         "productCount": len(products), "colorwayCount": len(colorways), "variantCount": len(variants),
+        "requestedStyleCount": args.limit, "requestedStyleCountReached": len(products) == args.limit,
+        "discoveryProductUrlCount": len(urls), "discoveryExhausted": len(products) < args.limit,
+        "offline": args.offline,
         "availableVariantCount": sum(v["available"] for v in variants),
+        "availableStyleCount": sum(f["available"] for f in products),
+        "availableColorwayCount": sum(p["available"] for p in colorways),
         "currencies": unique(v["currency"] for v in variants), "moneyUnit": "minor units (USD cents)",
         "imageStorage": "Remote source URLs; image files are not downloaded.",
         "requestsThisRun": requests, "errors": errors,

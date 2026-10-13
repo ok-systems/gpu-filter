@@ -1,0 +1,396 @@
+[
+  {
+    "id": "conversation-1",
+    "query": "White or grey pants",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "pants"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        }
+      ]
+    }
+  },
+  {
+    "id": "conversation-2",
+    "query": "white or gray trousers",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "pants"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        }
+      ]
+    }
+  },
+  {
+    "id": "conversation-3",
+    "query": "pants that are white or grey",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "pants"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        }
+      ]
+    }
+  },
+  {
+    "id": "conversation-4",
+    "query": "Can you show me white or grey pants?",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "pants"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        }
+      ]
+    }
+  },
+  {
+    "id": "conversation-5",
+    "query": "I’m looking for white or grey pants",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "pants"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        }
+      ]
+    }
+  },
+  {
+    "id": "conversation-6",
+    "query": "Socks thar are white and under $50",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "socks"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        }
+      ],
+      "price": {
+        "currency": "USD",
+        "max": {
+          "amountMinor": 5000,
+          "inclusive": false
+        }
+      }
+    }
+  },
+  {
+    "id": "conversation-7",
+    "query": "socks that are white and under $50",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "socks"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        }
+      ],
+      "price": {
+        "currency": "USD",
+        "max": {
+          "amountMinor": 5000,
+          "inclusive": false
+        }
+      }
+    }
+  },
+  {
+    "id": "conversation-8",
+    "query": "white socks under $50",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "socks"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        }
+      ],
+      "price": {
+        "currency": "USD",
+        "max": {
+          "amountMinor": 5000,
+          "inclusive": false
+        }
+      }
+    }
+  },
+  {
+    "id": "conversation-9",
+    "query": "Could you show me socks which are white and under $50?",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "socks"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        }
+      ],
+      "price": {
+        "currency": "USD",
+        "max": {
+          "amountMinor": 5000,
+          "inclusive": false
+        }
+      }
+    }
+  },
+  {
+    "id": "conversation-10",
+    "query": "I need white socks under $50",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "socks"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        }
+      ],
+      "price": {
+        "currency": "USD",
+        "max": {
+          "amountMinor": 5000,
+          "inclusive": false
+        }
+      }
+    }
+  },
+  {
+    "id": "conversation-11",
+    "query": "Do you have socks that are white and under $50?",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "socks"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        }
+      ],
+      "price": {
+        "currency": "USD",
+        "max": {
+          "amountMinor": 5000,
+          "inclusive": false
+        }
+      }
+    }
+  },
+  {
+    "id": "conversation-12",
+    "query": "black or blue jackets",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "jacket"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "black"
+        },
+        {
+          "kind": "group",
+          "value": "blue"
+        }
+      ]
+    }
+  },
+  {
+    "id": "conversation-13",
+    "query": "red or blue or white socks",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "socks"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "red"
+        },
+        {
+          "kind": "group",
+          "value": "blue"
+        },
+        {
+          "kind": "group",
+          "value": "white"
+        }
+      ]
+    }
+  },
+  {
+    "id": "conversation-14",
+    "query": "cotton socks that are white",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "socks"
+      ],
+      "materials": [
+        "cotton"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        }
+      ]
+    }
+  },
+  {
+    "id": "conversation-15",
+    "query": "show me gifts that are made from cotton",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "gift": true,
+      "materials": [
+        "cotton"
+      ]
+    }
+  },
+  {
+    "id": "conversation-16",
+    "query": "white pants or grey socks",
+    "shouldAccept": false
+  },
+  {
+    "id": "conversation-17",
+    "query": "white or under $50 pants",
+    "shouldAccept": false
+  },
+  {
+    "id": "conversation-18",
+    "query": "cotton or wool socks",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "materialsAny": [
+        "cotton",
+        "wool"
+      ],
+      "categories": [
+        "socks"
+      ]
+    }
+  },
+  {
+    "id": "conversation-19",
+    "query": "white and grey pants",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        }
+      ],
+      "categories": [
+        "pants"
+      ]
+    }
+  },
+  {
+    "id": "conversation-20",
+    "query": "not white socks",
+    "shouldAccept": false
+  },
+  {
+    "id": "conversation-21",
+    "query": "socks thar are purpleish and under $50",
+    "shouldAccept": false
+  },
+  {
+    "id": "conversation-22",
+    "query": "white socks under $50 or over $100",
+    "shouldAccept": false
+  },
+  {
+    "id": "conversation-23",
+    "query": "socks that are white with a price under $50",
+    "shouldAccept": true,
+    "expectedFilters": {
+      "categories": [
+        "socks"
+      ],
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        }
+      ],
+      "price": {
+        "currency": "USD",
+        "max": {
+          "amountMinor": 5000,
+          "inclusive": false
+        }
+      }
+    }
+  }
+]

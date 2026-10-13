@@ -26,9 +26,19 @@ variant. A black size S and a blue size M cannot satisfy a black size M query.
 
 ## Facets
 
+- `gift: true`: only explicitly accessory colorways with a labeled gift variant
+  in USD strictly below $100. Price, accessory classification and stock are
+  rechecked on the actual matching colorway/variant. False/negation unsupported.
+- `materials`: all requested source-evidenced materials must be present on the
+  same colorway. Blends/components may qualify; percentages and mandatory
+  blend/organic/recycled qualifiers require clarification.
+
+- `materialsAny`: at least one listed source-evidenced material must be present
+  on the matching colorway. Can be combined with required `materials` in structured filters.
+
 - Categories: jacket, hoodie, vest, sweatshirt, joggers, pants, shorts,
   boardshorts, leggings, shirt, t-shirt, polo, tank, bra, dress, skirt, shoes,
-  hat, bag, underwear, accessory, top.
+  hat, bag, underwear, accessory, top, socks.
 - Genders: `mens`, `womens`; future parsers normalize common English spellings.
 - Colors: `group` matches the source's broad color group; `name` matches a full
   named color such as Charcoal Heather. Matching ignores case and outer spaces.
@@ -44,8 +54,8 @@ variant. A black size S and a blue size M cannot satisfy a black size M query.
 - `availableOnly`: defaults to `true`. Set `false` to include sold-out variants.
 
 Values within categories, genders, colors, or sizes are OR; separate facets are
-AND. The structured API supports multi-value facets, but natural-language OR is
-deliberately outside the first parser milestone.
+AND. The structured API supports multi-value facets. Natural-language OR currently
+supports adjacent color/category/material lists; cross-clause OR requires clarification.
 
 The Vuori adapter maps category nouns in colorway names/subtitles and uses the
 source type as fallback. Some source colorways have an empty type; for those,
@@ -97,3 +107,9 @@ against these targets. Insulation is intentionally reported
 as an unknown feature until an authoritative source-to-feature mapping is added.
 Do not train on this suite; use separate synthetic data and held-out template
 families when training the model.
+
+Adjacent color/category lists populate existing alternatives. Material OR uses
+`materialsAny`; material AND keeps `materials`. Different facets require the
+same matching colorway/variant. Cross-clause and price OR remain unsupported.
+
+Current list grammar and ALL/ANY semantics: [facet lists](facet-lists.md).

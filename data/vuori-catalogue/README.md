@@ -1,5 +1,9 @@
 # Vuori catalogue snapshot
 
+The expanded capture and auditable gift/material training labels live separately
+in [expanded/README.md](expanded/README.md). This original 100-style snapshot
+remains the demo/evaluation baseline.
+
 A local catalogue for the gpu-filter demo, collected from public product pages
 on `https://vuoriclothing.com`. Discovery uses the public sitemap, not search
 results or an authenticated API.

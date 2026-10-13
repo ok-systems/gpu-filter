@@ -11,9 +11,11 @@ of the public API and demo, with native WGSL for every learned GPU operation.
 
 ```text
 data/vuori-catalogue/        Captured product data and its Python importer
+data/vuori-catalogue/expanded/ Expanded source capture and derived gift/material corpus
 data/training/              Synthetic dataset manifest and labeled samples
 training/                   Dataset generator and offline PyTorch trainer
 models/tiny-filter-v1/      Learned weights, tensor contract, parity, and report
+models/tiny-filter-v6.1/    Active price model; earlier versions retained for comparison
 packages/core/src/          Shared filter types, validation, and pure matcher
 packages/catalog-vuori/src/ Source-specific catalog adapter and field mappings
 packages/tokenizer/src/     Text tokens, normalization, and original offsets
@@ -25,6 +27,8 @@ packages/parser-model/src/  Model span decoding and strict validation
 packages/search/src/        Parser-independent query-to-catalog composition
 packages/gpu-filter/src/    Public async parse API and truthful backend reporting
 apps/demo/                 Vite browser playground and build-time data projection
+benchmarks/query-understanding/ Frozen query targets, evaluation code, reports and analysis
+benchmarks/performance/     Future controlled timing and device benchmarks
 apps/demo/gpu-validation.html Browser-run GPU/CPU/PyTorch parity checks
 tests/fixtures/queries.json 50 handwritten parser targets with expected issues
 tests/                     Core behavior and real-snapshot integration checks
@@ -80,7 +84,7 @@ its final package name:
 ```ts
 import { parse } from "gpu-filter";
 
-const result = await parse("men's black joggers under $120", {
+const result = await parse("cotton gifts under $100", {
   backend: "webgpu",
   currency: "USD",
 });
@@ -117,7 +121,7 @@ generalization measurement or trained-model accuracy claim.
 
 ## Next stages
 
-1. Expand model coverage beyond the current 32/39 supported handwritten queries.
+1. Expand independent evaluation and handling of unseen vocabulary/qualifiers.
 2. Quantization and numerical validation of the smaller model.
 3. Measured CPU/GPU benchmarks and broader browser/device verification.
 
@@ -125,6 +129,28 @@ The offline training milestone is documented in [training/README.md](training/RE
 CPU behavior and evaluation are documented in [docs/cpu-parser.md](docs/cpu-parser.md).
 WebGPU behavior and verification are documented in [docs/webgpu-parser.md](docs/webgpu-parser.md).
 Run `npm run evaluate:cpu` to inspect exact filters, coverage gaps, and blocked requests.
+Gift/material v2 training and matching use the 753-style expanded capture; see
+[docs/gift-material-training.md](docs/gift-material-training.md). The original
+100-style source and v1 weights remain reproducible comparison artifacts.
 
 Keep synthetic training data separate from `tests/fixtures/queries.json`; the
 handwritten suite is an evaluation set, not training input.
+
+Conversational phrasing and color alternatives: [guide](docs/conversational-filters.md).
+
+Variable-length colors, categories and material alternatives: [guide](docs/facet-lists.md).
+
+Fresh query evaluation: `npm run benchmark:queries`. See
+[benchmark findings](benchmarks/query-understanding/analysis.md) and
+[directory boundaries](benchmarks/README.md). Training targets, app code and
+benchmark targets/results stay in separate areas.
+
+V5 phrasing improvements: [training notes](training/v5.md) and
+[regression/fresh evaluation](benchmarks/query-understanding/v5-analysis.md).
+For the active candidate use `npm run benchmark:queries -- --candidate=0.5.0`;
+for the untouched phrasing suite use `npm run benchmark:queries -- --suite=phrasing-v2`.
+
+Explicit price comparisons and ranges: [training/grammar](training/v6.md),
+[regression and untouched evaluation](benchmarks/query-understanding/v6-analysis.md).
+Active regression command: `npm run benchmark:queries -- --candidate=0.6.1`.
+Untouched price check: `npm run benchmark:queries -- --suite=prices-v2`.

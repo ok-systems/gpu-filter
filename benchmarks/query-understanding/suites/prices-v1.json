@@ -1,0 +1,1164 @@
+{
+  "id": "prices-v1",
+  "version": 1,
+  "authorship": "Assistant-authored prospective explicit-price cases before v6 evaluation; not human-labelled real-user traffic",
+  "cases": [
+    {
+      "id": "price-01",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Please find coats over $63.25 but under $198.75.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 6325,
+              "inclusive": false
+            },
+            "max": {
+              "amountMinor": 19875,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-02",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "A few socks above 11.35 USD and below 28.65 USD, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 1135,
+              "inclusive": false
+            },
+            "max": {
+              "amountMinor": 2865,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-03",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Some trousers at least €88.35 but at most €174.65.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "price": {
+            "currency": "EUR",
+            "min": {
+              "amountMinor": 8835,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 17465,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-04",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Find tees below £91.15 and above £43.85.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "price": {
+            "currency": "GBP",
+            "min": {
+              "amountMinor": 4385,
+              "inclusive": false
+            },
+            "max": {
+              "amountMinor": 9115,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-05",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Can you find hoodies under $129.45 but at least $72.55?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hoodie"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 7255,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 12945,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-06",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Skirts over 54.75 euros and up to 98.25 euros please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt"
+          ],
+          "price": {
+            "currency": "EUR",
+            "min": {
+              "amountMinor": 5475,
+              "inclusive": false
+            },
+            "max": {
+              "amountMinor": 9825,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-07",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Find shirts at most 103.75 dollars and above 61.25 dollars.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shirt"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 6125,
+              "inclusive": false
+            },
+            "max": {
+              "amountMinor": 10375,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-08",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Socks at least 13.85 pounds and below 25.15 pounds.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "price": {
+            "currency": "GBP",
+            "min": {
+              "amountMinor": 1385,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 2515,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-09",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Please show tops over 42.65 but under 87.35 dollars.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 4265,
+              "inclusive": false
+            },
+            "max": {
+              "amountMinor": 8735,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-10",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Some shorts at most 93.45 EUR and at least 58.55.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "price": {
+            "currency": "EUR",
+            "min": {
+              "amountMinor": 5855,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 9345,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-11",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Can you show bags costing less than $96.35?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "bag"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 9635,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-12",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Please find dresses costing more than 134.65 dollars.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "dress"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 13465,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-13",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Some caps no more than £38.25, thanks!",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hat"
+          ],
+          "price": {
+            "currency": "GBP",
+            "max": {
+              "amountMinor": 3825,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-14",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Show socks priced at 17.65 euros.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "price": {
+            "currency": "EUR",
+            "min": {
+              "amountMinor": 1765,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 1765,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-15",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Tees with a maximum price of USD 68.35 please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 6835,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-16",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Trousers with a minimum price of €92.65.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "price": {
+            "currency": "EUR",
+            "min": {
+              "amountMinor": 9265,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-17",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Find jackets not more than £186.75.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "price": {
+            "currency": "GBP",
+            "max": {
+              "amountMinor": 18675,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-18",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Some tops no less than 37.25 dollars.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 3725,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-19",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Please find socks for 21.85 USD exactly.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 2185,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 2185,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-20",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Can you show coats priced below 164.15 EUR?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "price": {
+            "currency": "EUR",
+            "max": {
+              "amountMinor": 16415,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-21",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Please find pants costing 156.35 dollars or less.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 15635,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-22",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Some dresses 127.65 EUR or more, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "dress"
+          ],
+          "price": {
+            "currency": "EUR",
+            "min": {
+              "amountMinor": 12765,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-23",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "A few tees priced $73.35 or below.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 7335,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-24",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Find tops £48.65 or above.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "price": {
+            "currency": "GBP",
+            "min": {
+              "amountMinor": 4865,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-25",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Find socks from $12.15 to $26.85 please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 1215,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 2685,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-26",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Jackets priced from 115.35 euros to 191.65 euros.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "price": {
+            "currency": "EUR",
+            "min": {
+              "amountMinor": 11535,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 19165,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-27",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Some skirts from £59.25 up to £97.75.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt"
+          ],
+          "price": {
+            "currency": "GBP",
+            "min": {
+              "amountMinor": 5925,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 9775,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-28",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Trousers between 89.15 EUR–176.85 EUR please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "price": {
+            "currency": "EUR",
+            "min": {
+              "amountMinor": 8915,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 17685,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-29",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Can I get hoodies with price $71.25 to $138.75?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hoodie"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 7125,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 13875,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-30",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Find shirts from USD 44.85 to USD 102.15 inclusive.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shirt"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 4485,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 10215,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-31",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Please find white socks over $12.25 but under $29.75.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 1225,
+              "inclusive": false
+            },
+            "max": {
+              "amountMinor": 2975,
+              "inclusive": false
+            }
+          },
+          "colors": [
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "price-32",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Cotton or wool tops costing less than 86.45 dollars please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 8645,
+              "inclusive": false
+            }
+          },
+          "materialsAny": [
+            "cotton",
+            "wool"
+          ]
+        }
+      }
+    },
+    {
+      "id": "price-33",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Blue or grey trousers 149.55 USD or less.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 14955,
+              "inclusive": true
+            }
+          },
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            },
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "price-34",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Show hats or bags at least £23.15 but below £79.85.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hat",
+            "bag"
+          ],
+          "price": {
+            "currency": "GBP",
+            "min": {
+              "amountMinor": 2315,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 7985,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-35",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Find gifts from $26.25 to $83.75, thanks!",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "gift": true,
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 2625,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 8375,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "price-36",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Can you show nylon socks not more than 22.55 euros?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "price": {
+            "currency": "EUR",
+            "max": {
+              "amountMinor": 2255,
+              "inclusive": true
+            }
+          },
+          "materials": [
+            "nylon"
+          ]
+        }
+      }
+    },
+    {
+      "id": "price-37",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Women’s grey jackets costing more than USD 118.65.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 11865,
+              "inclusive": false
+            }
+          },
+          "genders": [
+            "womens"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "price-38",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Waterproof coats priced at £163.45 please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "price": {
+            "currency": "GBP",
+            "min": {
+              "amountMinor": 16345,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 16345,
+              "inclusive": true
+            }
+          },
+          "features": [
+            "waterproof"
+          ]
+        }
+      }
+    },
+    {
+      "id": "price-39",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Some size M tees from 51.65 USD to 94.35 USD.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 5165,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 9435,
+              "inclusive": true
+            }
+          },
+          "sizes": [
+            "M"
+          ]
+        }
+      }
+    },
+    {
+      "id": "price-40",
+      "cohort": "contract",
+      "theme": "explicit-price-grammar",
+      "query": "Cotton and polyester shorts above $48.15 but up to $97.85.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 4815,
+              "inclusive": false
+            },
+            "max": {
+              "amountMinor": 9785,
+              "inclusive": true
+            }
+          },
+          "materials": [
+            "cotton",
+            "polyester"
+          ]
+        }
+      }
+    },
+    {
+      "id": "price-41",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Socks under $24.35 or over $68.65.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-42",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Pants over $174.25 but below $82.75.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-43",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Caps above $32.45 and at most $32.45.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-44",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Tees from 45 euros to 98 dollars.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-45",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Coats no more than $194.999.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-46",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Dresses under $-48.25.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-47",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Shirts below USD 77.65 EUR.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-48",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Socks no wool and under $25.35.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-49",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "No red tops under $95.65 please.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-50",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Jackets not black, no more than $184.45.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-51",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Tops less than $58.35 and less than $87.65.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-52",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Caps above $21.25 and over $36.75.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-53",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Socks $17.85 or less than $24.15.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-54",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Shirts from $65.25 to $95.75 to $129.35.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-55",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Find some cheap jackets, less than $180.35.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-56",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Coats over 90 but under 140, convert prices to euros.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-57",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Tees no more than $74.65 or grey pants.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-58",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Socks priced at $19.35 and under $28.65.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-59",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Find white or below $27.75 socks.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "price-60",
+      "cohort": "clarify",
+      "theme": "price-constraint-preservation",
+      "query": "Tops above $0.00 but below $0.00.",
+      "expectation": {
+        "action": "clarify"
+      }
+    }
+  ]
+}

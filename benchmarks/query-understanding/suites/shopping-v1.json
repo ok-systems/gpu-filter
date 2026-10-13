@@ -1,0 +1,4251 @@
+{
+  "id": "shopping-v1",
+  "version": 1,
+  "authorship": "Assistant-authored targets before model evaluation; no real-user sample claim",
+  "cases": [
+    {
+      "id": "shopping-001",
+      "cohort": "contract",
+      "theme": "conversation",
+      "query": "Please show me some socks, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-002",
+      "cohort": "contract",
+      "theme": "conversation",
+      "query": "Could you find a few hoodies for me?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hoodie"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-003",
+      "cohort": "contract",
+      "theme": "conversation",
+      "query": "I would like some trousers please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-004",
+      "cohort": "contract",
+      "theme": "conversation",
+      "query": "Hey, can you find some tank tops?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "tank"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-005",
+      "cohort": "contract",
+      "theme": "conversation",
+      "query": "I need some board shorts, please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "boardshorts"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-006",
+      "cohort": "contract",
+      "theme": "conversation",
+      "query": "Do you have any shirts?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shirt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-007",
+      "cohort": "contract",
+      "theme": "conversation",
+      "query": "I am looking for some sweatshirts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "sweatshirt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-008",
+      "cohort": "contract",
+      "theme": "conversation",
+      "query": "Please find me some caps.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hat"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-009",
+      "cohort": "contract",
+      "theme": "conversation",
+      "query": "Can I get some skirts, thanks?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-010",
+      "cohort": "contract",
+      "theme": "conversation",
+      "query": "I’m looking for some polo shirts, please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "polo"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-011",
+      "cohort": "contract",
+      "theme": "color-category",
+      "query": "Find me trousers that are blue, please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-012",
+      "cohort": "contract",
+      "theme": "color-category",
+      "query": "Can I get some white tees?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-013",
+      "cohort": "contract",
+      "theme": "color-category",
+      "query": "I need a jacket in grey.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-014",
+      "cohort": "contract",
+      "theme": "color-category",
+      "query": "Do you have socks which are purple?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "purple"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-015",
+      "cohort": "contract",
+      "theme": "color-category",
+      "query": "Please find some red tank tops.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "tank"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "red"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-016",
+      "cohort": "contract",
+      "theme": "color-category",
+      "query": "I’m looking for black skirts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-017",
+      "cohort": "contract",
+      "theme": "color-category",
+      "query": "Some green boardshorts, please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "boardshorts"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "green"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-018",
+      "cohort": "contract",
+      "theme": "color-category",
+      "query": "Can you show pink sports bras?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "bra"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "pink"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-019",
+      "cohort": "contract",
+      "theme": "color-category",
+      "query": "Find shorts that are brown.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "brown"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-020",
+      "cohort": "contract",
+      "theme": "color-category",
+      "query": "A yellow dress, please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "dress"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "yellow / gold"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-021",
+      "cohort": "contract",
+      "theme": "money",
+      "query": "I would like pants under $137.25.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 13725,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-022",
+      "cohort": "contract",
+      "theme": "money",
+      "query": "Show me jackets at most 211 dollars.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 21100,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-023",
+      "cohort": "contract",
+      "theme": "money",
+      "query": "Please find socks below USD 19.95.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 1995,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-024",
+      "cohort": "contract",
+      "theme": "money",
+      "query": "Can I get hoodies above $71?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hoodie"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 7100,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-025",
+      "cohort": "contract",
+      "theme": "money",
+      "query": "Find tees up to €82.50.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "price": {
+            "currency": "EUR",
+            "max": {
+              "amountMinor": 8250,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-026",
+      "cohort": "contract",
+      "theme": "money",
+      "query": "Please show dresses at least £125.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "dress"
+          ],
+          "price": {
+            "currency": "GBP",
+            "min": {
+              "amountMinor": 12500,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-027",
+      "cohort": "contract",
+      "theme": "money",
+      "query": "I want caps for exactly $32.00 please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hat"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 3200,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 3200,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-028",
+      "cohort": "contract",
+      "theme": "money",
+      "query": "Can you find shorts between $45 and $93?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 4500,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 9300,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-029",
+      "cohort": "contract",
+      "theme": "money",
+      "query": "Find trousers over 101 euros, please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "price": {
+            "currency": "EUR",
+            "min": {
+              "amountMinor": 10100,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-030",
+      "cohort": "contract",
+      "theme": "money",
+      "query": "Some socks under 26 please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 2600,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-031",
+      "cohort": "contract",
+      "theme": "color-lists",
+      "query": "I need pants in green, brown or black.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "green"
+            },
+            {
+              "kind": "group",
+              "value": "brown"
+            },
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-032",
+      "cohort": "contract",
+      "theme": "color-lists",
+      "query": "Please find socks that are pink or purple.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "pink"
+            },
+            {
+              "kind": "group",
+              "value": "purple"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-033",
+      "cohort": "contract",
+      "theme": "color-lists",
+      "query": "Show jackets in blue, white, or gray.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            },
+            {
+              "kind": "group",
+              "value": "white"
+            },
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-034",
+      "cohort": "contract",
+      "theme": "color-lists",
+      "query": "Red, orange, yellow or green tees please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "red"
+            },
+            {
+              "kind": "group",
+              "value": "orange"
+            },
+            {
+              "kind": "group",
+              "value": "yellow / gold"
+            },
+            {
+              "kind": "group",
+              "value": "green"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-035",
+      "cohort": "contract",
+      "theme": "color-lists",
+      "query": "I want gray or grey trousers.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-036",
+      "cohort": "contract",
+      "theme": "color-lists",
+      "query": "Find blue or black or blue skirts please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            },
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-037",
+      "cohort": "contract",
+      "theme": "color-lists",
+      "query": "I need socks in red, pink, purple, blue or green.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "red"
+            },
+            {
+              "kind": "group",
+              "value": "pink"
+            },
+            {
+              "kind": "group",
+              "value": "purple"
+            },
+            {
+              "kind": "group",
+              "value": "blue"
+            },
+            {
+              "kind": "group",
+              "value": "green"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-038",
+      "cohort": "contract",
+      "theme": "color-lists",
+      "query": "Please show tan or beige hats.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hat"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "natural / tan"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-039",
+      "cohort": "contract",
+      "theme": "color-lists",
+      "query": "Find white, gray or black polos below $109.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "polo"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "white"
+            },
+            {
+              "kind": "group",
+              "value": "grey"
+            },
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 10900,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-040",
+      "cohort": "contract",
+      "theme": "color-lists",
+      "query": "Do you have yellow or gold dresses?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "dress"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "yellow / gold"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-041",
+      "cohort": "contract",
+      "theme": "category-lists",
+      "query": "Please show some hoodies, sweatshirts or jackets.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hoodie",
+            "sweatshirt",
+            "jacket"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-042",
+      "cohort": "contract",
+      "theme": "category-lists",
+      "query": "Can I get some skirts or dresses?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt",
+            "dress"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-043",
+      "cohort": "contract",
+      "theme": "category-lists",
+      "query": "I need socks, caps or bags below $65.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks",
+            "hat",
+            "bag"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 6500,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-044",
+      "cohort": "contract",
+      "theme": "category-lists",
+      "query": "Find trousers, shorts, or joggers in grey.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants",
+            "shorts",
+            "joggers"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-045",
+      "cohort": "contract",
+      "theme": "category-lists",
+      "query": "Please show tees, polo shirts or tanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt",
+            "polo",
+            "tank"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-046",
+      "cohort": "contract",
+      "theme": "category-lists",
+      "query": "Black jackets or hoodies please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket",
+            "hoodie"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-047",
+      "cohort": "contract",
+      "theme": "category-lists",
+      "query": "Can you find shirts, vests or sweatshirts?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shirt",
+            "vest",
+            "sweatshirt"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-048",
+      "cohort": "contract",
+      "theme": "category-lists",
+      "query": "Please find leggings or board shorts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "leggings",
+            "boardshorts"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-049",
+      "cohort": "contract",
+      "theme": "category-lists",
+      "query": "I want hats, socks, underwear or bags.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hat",
+            "socks",
+            "underwear",
+            "bag"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-050",
+      "cohort": "contract",
+      "theme": "category-lists",
+      "query": "Find tops or shirts or tees under $112.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top",
+            "shirt",
+            "t-shirt"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 11200,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-051",
+      "cohort": "contract",
+      "theme": "single-material",
+      "query": "Find tops made of modal please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "materials": [
+            "modal"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-052",
+      "cohort": "contract",
+      "theme": "single-material",
+      "query": "I’m looking for cotton shorts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "materials": [
+            "cotton"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-053",
+      "cohort": "contract",
+      "theme": "single-material",
+      "query": "Please show nylon bags.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "bag"
+          ],
+          "materials": [
+            "nylon"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-054",
+      "cohort": "contract",
+      "theme": "single-material",
+      "query": "Can I get leggings made from polyester?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "leggings"
+          ],
+          "materials": [
+            "polyester"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-055",
+      "cohort": "contract",
+      "theme": "single-material",
+      "query": "Find a cashmere sweatshirt please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "sweatshirt"
+          ],
+          "materials": [
+            "cashmere"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-056",
+      "cohort": "contract",
+      "theme": "single-material",
+      "query": "I need some linen trousers.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "materials": [
+            "linen"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-057",
+      "cohort": "contract",
+      "theme": "single-material",
+      "query": "Show tops made from lyocell.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "materials": [
+            "lyocell"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-058",
+      "cohort": "contract",
+      "theme": "single-material",
+      "query": "Please find wool jackets in grey.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ],
+          "materials": [
+            "wool"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-059",
+      "cohort": "contract",
+      "theme": "single-material",
+      "query": "I want Tencel tees please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "materials": [
+            "tencel"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-060",
+      "cohort": "contract",
+      "theme": "single-material",
+      "query": "Find gifts made from stainless steel below $89.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "gift": true,
+          "materials": [
+            "stainless-steel"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 8900,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-061",
+      "cohort": "contract",
+      "theme": "material-any",
+      "query": "Find tops in cotton, modal or wool.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "materialsAny": [
+            "cotton",
+            "modal",
+            "wool"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-062",
+      "cohort": "contract",
+      "theme": "material-any",
+      "query": "I want polyester or nylon socks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "materialsAny": [
+            "polyester",
+            "nylon"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-063",
+      "cohort": "contract",
+      "theme": "material-any",
+      "query": "Can I get linen, hemp or cotton trousers?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "materialsAny": [
+            "linen",
+            "hemp",
+            "cotton"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-064",
+      "cohort": "contract",
+      "theme": "material-any",
+      "query": "Find leather or faux leather bags please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "bag"
+          ],
+          "materialsAny": [
+            "leather",
+            "faux-leather"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-065",
+      "cohort": "contract",
+      "theme": "material-any",
+      "query": "Please show cashmere, wool, or cotton sweatshirts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "sweatshirt"
+          ],
+          "materialsAny": [
+            "cashmere",
+            "wool",
+            "cotton"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-066",
+      "cohort": "contract",
+      "theme": "material-any",
+      "query": "I need lycra or spandex leggings.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "leggings"
+          ],
+          "materialsAny": [
+            "elastane"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-067",
+      "cohort": "contract",
+      "theme": "material-any",
+      "query": "Find gifts made from aluminum or stainless steel.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "gift": true,
+          "materialsAny": [
+            "aluminum",
+            "stainless-steel"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-068",
+      "cohort": "contract",
+      "theme": "material-any",
+      "query": "I would like linen or wool skirts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt"
+          ],
+          "materialsAny": [
+            "linen",
+            "wool"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-069",
+      "cohort": "contract",
+      "theme": "material-any",
+      "query": "Find cotton, silk, rayon or viscose tops.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "materialsAny": [
+            "cotton",
+            "silk",
+            "rayon",
+            "viscose"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-070",
+      "cohort": "contract",
+      "theme": "material-any",
+      "query": "Can you show cotton or woll sweatshirts?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "sweatshirt"
+          ],
+          "materialsAny": [
+            "cotton",
+            "wool"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-071",
+      "cohort": "contract",
+      "theme": "material-all",
+      "query": "Please find cotton and modal tops.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "materials": [
+            "cotton",
+            "modal"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-072",
+      "cohort": "contract",
+      "theme": "material-all",
+      "query": "I need polyester and nylon socks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "materials": [
+            "polyester",
+            "nylon"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-073",
+      "cohort": "contract",
+      "theme": "material-all",
+      "query": "Show linen, cotton and elastane trousers.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "materials": [
+            "linen",
+            "cotton",
+            "elastane"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-074",
+      "cohort": "contract",
+      "theme": "material-all",
+      "query": "Find leggings made from nylon and spandex.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "leggings"
+          ],
+          "materials": [
+            "nylon",
+            "elastane"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-075",
+      "cohort": "contract",
+      "theme": "material-all",
+      "query": "I want socks with wool and cotton.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "materials": [
+            "wool",
+            "cotton"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-076",
+      "cohort": "contract",
+      "theme": "material-all",
+      "query": "Please show rayon and polyester skirts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt"
+          ],
+          "materials": [
+            "rayon",
+            "polyester"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-077",
+      "cohort": "contract",
+      "theme": "material-all",
+      "query": "Find cashmere and wool sweatshirts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "sweatshirt"
+          ],
+          "materials": [
+            "cashmere",
+            "wool"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-078",
+      "cohort": "contract",
+      "theme": "material-all",
+      "query": "Can I get cotton and lycra shorts?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "materials": [
+            "cotton",
+            "elastane"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-079",
+      "cohort": "contract",
+      "theme": "material-all",
+      "query": "Find blue tops with lyocell and cotton.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ],
+          "materials": [
+            "lyocell",
+            "cotton"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-080",
+      "cohort": "contract",
+      "theme": "material-all",
+      "query": "I need nylon, polyester and spandex leggings.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "leggings"
+          ],
+          "materials": [
+            "nylon",
+            "polyester",
+            "elastane"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-081",
+      "cohort": "contract",
+      "theme": "gender",
+      "query": "Find a blue jacket for men please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ],
+          "genders": [
+            "mens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-082",
+      "cohort": "contract",
+      "theme": "gender",
+      "query": "I want some female polo shirts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "polo"
+          ],
+          "genders": [
+            "womens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-083",
+      "cohort": "contract",
+      "theme": "gender",
+      "query": "Please find women’s board shorts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "boardshorts"
+          ],
+          "genders": [
+            "womens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-084",
+      "cohort": "contract",
+      "theme": "gender",
+      "query": "Can I get male tees in red?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "red"
+            }
+          ],
+          "genders": [
+            "mens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-085",
+      "cohort": "contract",
+      "theme": "gender",
+      "query": "Please show mens grey trousers.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ],
+          "genders": [
+            "mens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-086",
+      "cohort": "contract",
+      "theme": "gender",
+      "query": "Find socks for women below $29.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "genders": [
+            "womens"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 2900,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-087",
+      "cohort": "contract",
+      "theme": "gender",
+      "query": "I’m looking for a women’s linen skirt.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt"
+          ],
+          "genders": [
+            "womens"
+          ],
+          "materials": [
+            "linen"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-088",
+      "cohort": "contract",
+      "theme": "gender",
+      "query": "Show some men’s cashmere sweatshirts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "sweatshirt"
+          ],
+          "genders": [
+            "mens"
+          ],
+          "materials": [
+            "cashmere"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-089",
+      "cohort": "contract",
+      "theme": "gender",
+      "query": "Can I get purple leggings for women?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "leggings"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "purple"
+            }
+          ],
+          "genders": [
+            "womens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-090",
+      "cohort": "contract",
+      "theme": "gender",
+      "query": "Find hats or bags for men.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hat",
+            "bag"
+          ],
+          "genders": [
+            "mens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-091",
+      "cohort": "contract",
+      "theme": "size",
+      "query": "Can you find trousers in size 34?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "sizes": [
+            "34"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-092",
+      "cohort": "contract",
+      "theme": "size",
+      "query": "Please show black tees in size extra large.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ],
+          "sizes": [
+            "XL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-093",
+      "cohort": "contract",
+      "theme": "size",
+      "query": "Find white socks in size medium.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ],
+          "sizes": [
+            "M"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-094",
+      "cohort": "contract",
+      "theme": "size",
+      "query": "I need women’s leggings in size small.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "leggings"
+          ],
+          "genders": [
+            "womens"
+          ],
+          "sizes": [
+            "S"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-095",
+      "cohort": "contract",
+      "theme": "size",
+      "query": "Show jackets size XXL under $187.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "sizes": [
+            "XXL"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 18700,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-096",
+      "cohort": "contract",
+      "theme": "size",
+      "query": "Find hoodies in extra small please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hoodie"
+          ],
+          "sizes": [
+            "XS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-097",
+      "cohort": "contract",
+      "theme": "size",
+      "query": "Can I get size 28 shorts in grey?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ],
+          "sizes": [
+            "28"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-098",
+      "cohort": "contract",
+      "theme": "size",
+      "query": "Please find dresses in size XL.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "dress"
+          ],
+          "sizes": [
+            "XL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-099",
+      "cohort": "contract",
+      "theme": "size",
+      "query": "I want men’s polo shirts size 3XL.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "polo"
+          ],
+          "genders": [
+            "mens"
+          ],
+          "sizes": [
+            "3XL"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-100",
+      "cohort": "contract",
+      "theme": "size",
+      "query": "Find skirts in size extra extra small.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt"
+          ],
+          "sizes": [
+            "XXS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-101",
+      "cohort": "contract",
+      "theme": "feature",
+      "query": "Please find waterproof coats in black.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ],
+          "features": [
+            "waterproof"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-102",
+      "cohort": "contract",
+      "theme": "feature",
+      "query": "I need quick drying board shorts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "boardshorts"
+          ],
+          "features": [
+            "quick-drying"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-103",
+      "cohort": "contract",
+      "theme": "feature",
+      "query": "Can you find anti odor socks?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "features": [
+            "anti-odor"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-104",
+      "cohort": "contract",
+      "theme": "feature",
+      "query": "Find four way stretch trousers please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "features": [
+            "4-way-stretch"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-105",
+      "cohort": "contract",
+      "theme": "feature",
+      "query": "I want tops with moisture wicking.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "features": [
+            "moisture-wicking"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-106",
+      "cohort": "contract",
+      "theme": "feature",
+      "query": "Please show water resistant vests.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "vest"
+          ],
+          "features": [
+            "water-resistant"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-107",
+      "cohort": "contract",
+      "theme": "feature",
+      "query": "Find shorts with two-way stretch.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "features": [
+            "2-way-stretch"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-108",
+      "cohort": "contract",
+      "theme": "feature",
+      "query": "Please find recycled content tees.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "features": [
+            "recycled-content"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-109",
+      "cohort": "contract",
+      "theme": "feature",
+      "query": "Can I get water-resistant jackets under $173?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "features": [
+            "water-resistant"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 17300,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-110",
+      "cohort": "contract",
+      "theme": "feature",
+      "query": "I need quick-drying and anti-odor tops.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "features": [
+            "quick-drying",
+            "anti-odor"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-111",
+      "cohort": "contract",
+      "theme": "gift-stock",
+      "query": "Please find some gifts in blue.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "gift": true,
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-112",
+      "cohort": "contract",
+      "theme": "gift-stock",
+      "query": "I need gift ideas made of cotton or nylon.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "gift": true,
+          "materialsAny": [
+            "cotton",
+            "nylon"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-113",
+      "cohort": "contract",
+      "theme": "gift-stock",
+      "query": "Find white presents under $47 please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "gift": true,
+          "colors": [
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 4700,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-114",
+      "cohort": "contract",
+      "theme": "gift-stock",
+      "query": "Can I get gifts that are available?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "gift": true,
+          "availableOnly": true
+        }
+      }
+    },
+    {
+      "id": "shopping-115",
+      "cohort": "contract",
+      "theme": "gift-stock",
+      "query": "Please include sold-out cotton gifts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "gift": true,
+          "materials": [
+            "cotton"
+          ],
+          "availableOnly": false
+        }
+      }
+    },
+    {
+      "id": "shopping-116",
+      "cohort": "contract",
+      "theme": "gift-stock",
+      "query": "Find some available black socks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ],
+          "availableOnly": true
+        }
+      }
+    },
+    {
+      "id": "shopping-117",
+      "cohort": "contract",
+      "theme": "gift-stock",
+      "query": "Show me in stock grey hats please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hat"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ],
+          "availableOnly": true
+        }
+      }
+    },
+    {
+      "id": "shopping-118",
+      "cohort": "contract",
+      "theme": "gift-stock",
+      "query": "Please include sold-out blue hoodies.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hoodie"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ],
+          "availableOnly": false
+        }
+      }
+    },
+    {
+      "id": "shopping-119",
+      "cohort": "contract",
+      "theme": "gift-stock",
+      "query": "Can I get available linen trousers?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "materials": [
+            "linen"
+          ],
+          "availableOnly": true
+        }
+      }
+    },
+    {
+      "id": "shopping-120",
+      "cohort": "contract",
+      "theme": "gift-stock",
+      "query": "Find gifts made from carbon fiber please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "gift": true,
+          "materials": [
+            "carbon-fiber"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-121",
+      "cohort": "extension",
+      "theme": "polite-phrasing",
+      "query": "Could you help me find a pair of white socks?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-122",
+      "cohort": "extension",
+      "theme": "polite-phrasing",
+      "query": "I’d love a grey hoodie.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hoodie"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-123",
+      "cohort": "extension",
+      "theme": "polite-phrasing",
+      "query": "Show whatever you have in blue trousers.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-124",
+      "cohort": "extension",
+      "theme": "polite-phrasing",
+      "query": "I’m after cotton tops today.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "materials": [
+            "cotton"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-125",
+      "cohort": "extension",
+      "theme": "polite-phrasing",
+      "query": "Looking to buy a black jacket.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-126",
+      "cohort": "extension",
+      "theme": "polite-phrasing",
+      "query": "Any chance you have red shorts?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "red"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-127",
+      "cohort": "extension",
+      "theme": "polite-phrasing",
+      "query": "Let me see your linen shirts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shirt"
+          ],
+          "materials": [
+            "linen"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-128",
+      "cohort": "extension",
+      "theme": "polite-phrasing",
+      "query": "I’d prefer skirts in purple.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "purple"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-129",
+      "cohort": "extension",
+      "theme": "polite-phrasing",
+      "query": "Show your selection of wool sweatshirts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "sweatshirt"
+          ],
+          "materials": [
+            "wool"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-130",
+      "cohort": "extension",
+      "theme": "polite-phrasing",
+      "query": "Can you suggest some white hats?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hat"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-131",
+      "cohort": "extension",
+      "theme": "price-paraphrases",
+      "query": "Socks for less than $24.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 2400,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-132",
+      "cohort": "extension",
+      "theme": "price-paraphrases",
+      "query": "Pants costing more than $99.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 9900,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-133",
+      "cohort": "extension",
+      "theme": "price-paraphrases",
+      "query": "A jacket priced at $128.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 12800,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 12800,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-134",
+      "cohort": "extension",
+      "theme": "price-paraphrases",
+      "query": "Hats no more than $39.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hat"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 3900,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-135",
+      "cohort": "extension",
+      "theme": "price-paraphrases",
+      "query": "Tops with a maximum price of $87.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 8700,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-136",
+      "cohort": "extension",
+      "theme": "price-paraphrases",
+      "query": "Shorts with a minimum price of $61.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 6100,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-137",
+      "cohort": "extension",
+      "theme": "price-paraphrases",
+      "query": "Keep socks below a budget of $27.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 2700,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-138",
+      "cohort": "extension",
+      "theme": "price-paraphrases",
+      "query": "Find tees for $58 exactly.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 5800,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 5800,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-139",
+      "cohort": "extension",
+      "theme": "price-paraphrases",
+      "query": "Dresses costing $90 or less.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "dress"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 9000,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-140",
+      "cohort": "extension",
+      "theme": "price-paraphrases",
+      "query": "Jackets priced from $100 to $170.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 10000,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 17000,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-141",
+      "cohort": "extension",
+      "theme": "compound-price",
+      "query": "Grey pants over $70 but under $140.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 7000,
+              "inclusive": false
+            },
+            "max": {
+              "amountMinor": 14000,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-142",
+      "cohort": "extension",
+      "theme": "compound-price",
+      "query": "Socks above $10 and below $25.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 1000,
+              "inclusive": false
+            },
+            "max": {
+              "amountMinor": 2500,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-143",
+      "cohort": "extension",
+      "theme": "compound-price",
+      "query": "Jackets at least $120 and at most $200.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 12000,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 20000,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-144",
+      "cohort": "extension",
+      "theme": "compound-price",
+      "query": "Tees below $80 but at least $40.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 4000,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 8000,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-145",
+      "cohort": "extension",
+      "theme": "compound-price",
+      "query": "Shorts under $90 and over $50.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 5000,
+              "inclusive": false
+            },
+            "max": {
+              "amountMinor": 9000,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-146",
+      "cohort": "extension",
+      "theme": "compound-price",
+      "query": "Skirts from £60 up to £95.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt"
+          ],
+          "price": {
+            "currency": "GBP",
+            "min": {
+              "amountMinor": 6000,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 9500,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-147",
+      "cohort": "extension",
+      "theme": "compound-price",
+      "query": "Find trousers from €85 to €150 inclusive.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "price": {
+            "currency": "EUR",
+            "min": {
+              "amountMinor": 8500,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 15000,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-148",
+      "cohort": "extension",
+      "theme": "compound-price",
+      "query": "Caps above $20 and up to $35.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hat"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 2000,
+              "inclusive": false
+            },
+            "max": {
+              "amountMinor": 3500,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-149",
+      "cohort": "extension",
+      "theme": "compound-price",
+      "query": "Cotton tops between $45–$85.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "materials": [
+            "cotton"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 4500,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 8500,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-150",
+      "cohort": "extension",
+      "theme": "compound-price",
+      "query": "A hoodie with price $70 to $110.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hoodie"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 7000,
+              "inclusive": true
+            },
+            "max": {
+              "amountMinor": 11000,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-151",
+      "cohort": "extension",
+      "theme": "obvious-spelling",
+      "query": "Find whte socks please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-152",
+      "cohort": "extension",
+      "theme": "obvious-spelling",
+      "query": "I need cottom tops.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "materials": [
+            "cotton"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-153",
+      "cohort": "extension",
+      "theme": "obvious-spelling",
+      "query": "Show grey pnts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-154",
+      "cohort": "extension",
+      "theme": "obvious-spelling",
+      "query": "Some polyster leggings please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "leggings"
+          ],
+          "materials": [
+            "polyester"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-155",
+      "cohort": "extension",
+      "theme": "obvious-spelling",
+      "query": "Black jakets below $160.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 16000,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-156",
+      "cohort": "extension",
+      "theme": "obvious-spelling",
+      "query": "Find blue tshirts please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-157",
+      "cohort": "extension",
+      "theme": "obvious-spelling",
+      "query": "I want wolen sweatshirts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "sweatshirt"
+          ],
+          "materials": [
+            "wool"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-158",
+      "cohort": "extension",
+      "theme": "obvious-spelling",
+      "query": "Show red shortss.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "red"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-159",
+      "cohort": "extension",
+      "theme": "obvious-spelling",
+      "query": "Please find linin trousers.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "materials": [
+            "linen"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-160",
+      "cohort": "extension",
+      "theme": "obvious-spelling",
+      "query": "Find white socsk under $31.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 3100,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-161",
+      "cohort": "extension",
+      "theme": "material-phrasing",
+      "query": "Tops containing cotton.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "materials": [
+            "cotton"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-162",
+      "cohort": "extension",
+      "theme": "material-phrasing",
+      "query": "Show shirts with wool in the fabric.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shirt"
+          ],
+          "materials": [
+            "wool"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-163",
+      "cohort": "extension",
+      "theme": "material-phrasing",
+      "query": "Either linen or hemp trousers.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "materialsAny": [
+            "linen",
+            "hemp"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-164",
+      "cohort": "extension",
+      "theme": "material-phrasing",
+      "query": "Tops made using modal.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "materials": [
+            "modal"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-165",
+      "cohort": "extension",
+      "theme": "material-phrasing",
+      "query": "Cotton-containing socks please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "materials": [
+            "cotton"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-166",
+      "cohort": "extension",
+      "theme": "material-phrasing",
+      "query": "Look for nylon-based bags.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "bag"
+          ],
+          "materials": [
+            "nylon"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-167",
+      "cohort": "extension",
+      "theme": "material-phrasing",
+      "query": "Tops whose fabric includes lyocell.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "materials": [
+            "lyocell"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-168",
+      "cohort": "extension",
+      "theme": "material-phrasing",
+      "query": "Shorts with both cotton and spandex.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "materials": [
+            "cotton",
+            "elastane"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-169",
+      "cohort": "extension",
+      "theme": "material-phrasing",
+      "query": "Tees in either cotton, wool or linen.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "materialsAny": [
+            "cotton",
+            "wool",
+            "linen"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-170",
+      "cohort": "extension",
+      "theme": "material-phrasing",
+      "query": "Bags using leather or faux leather.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "bag"
+          ],
+          "materialsAny": [
+            "leather",
+            "faux-leather"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-171",
+      "cohort": "extension",
+      "theme": "reordered-phrasing",
+      "query": "Below $120 is my limit for blue trousers.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 12000,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-172",
+      "cohort": "extension",
+      "theme": "reordered-phrasing",
+      "query": "For women, something in black leggings, size M.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "leggings"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ],
+          "genders": [
+            "womens"
+          ],
+          "sizes": [
+            "M"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-173",
+      "cohort": "extension",
+      "theme": "reordered-phrasing",
+      "query": "The color can be red, blue or grey; I want shirts.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "red"
+            },
+            {
+              "kind": "group",
+              "value": "blue"
+            },
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-174",
+      "cohort": "extension",
+      "theme": "reordered-phrasing",
+      "query": "Any of socks, hats or bags will do, under $64.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks",
+            "hat",
+            "bag"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 6400,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-175",
+      "cohort": "extension",
+      "theme": "reordered-phrasing",
+      "query": "White socks; size L; up to $21.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ],
+          "sizes": [
+            "L"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 2100,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "shopping-176",
+      "cohort": "extension",
+      "theme": "reordered-phrasing",
+      "query": "Gender: men. Category: pants. Color: blue.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ],
+          "genders": [
+            "mens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-177",
+      "cohort": "extension",
+      "theme": "reordered-phrasing",
+      "query": "Can you find a cotton gift for me today?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "gift": true,
+          "materials": [
+            "cotton"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-178",
+      "cohort": "extension",
+      "theme": "reordered-phrasing",
+      "query": "Can you include unavailable black hoodies as well?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hoodie"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ],
+          "availableOnly": false
+        }
+      }
+    },
+    {
+      "id": "shopping-179",
+      "cohort": "extension",
+      "theme": "reordered-phrasing",
+      "query": "I only want available nylon bags.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "bag"
+          ],
+          "materials": [
+            "nylon"
+          ],
+          "availableOnly": true
+        }
+      }
+    },
+    {
+      "id": "shopping-180",
+      "cohort": "extension",
+      "theme": "reordered-phrasing",
+      "query": "Please find a pair of pants in a 32 waist.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "sizes": [
+            "32"
+          ]
+        }
+      }
+    },
+    {
+      "id": "shopping-181",
+      "cohort": "clarify",
+      "theme": "negation",
+      "query": "I need socks that are not white.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-182",
+      "cohort": "clarify",
+      "theme": "negation",
+      "query": "Find tops without any wool.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-183",
+      "cohort": "clarify",
+      "theme": "negation",
+      "query": "Black jackets except the waterproof ones.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-184",
+      "cohort": "clarify",
+      "theme": "negation",
+      "query": "Show pants excluding cotton.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-185",
+      "cohort": "clarify",
+      "theme": "negation",
+      "query": "No nylon in these leggings please.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-186",
+      "cohort": "clarify",
+      "theme": "negation",
+      "query": "Find hats that aren’t blue.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-187",
+      "cohort": "clarify",
+      "theme": "negation",
+      "query": "I want shirts but not polo shirts.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-188",
+      "cohort": "clarify",
+      "theme": "negation",
+      "query": "Find white socks without polyester or nylon.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-189",
+      "cohort": "clarify",
+      "theme": "negation",
+      "query": "Show every color of trousers except grey.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-190",
+      "cohort": "clarify",
+      "theme": "negation",
+      "query": "I do not want sold-out hoodies.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-191",
+      "cohort": "clarify",
+      "theme": "grouped-logic",
+      "query": "Either red shirts or black trousers under $140.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-192",
+      "cohort": "clarify",
+      "theme": "grouped-logic",
+      "query": "Cotton and wool or linen tops please.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-193",
+      "cohort": "clarify",
+      "theme": "grouped-logic",
+      "query": "Show wool or linen and cotton shirts.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-194",
+      "cohort": "clarify",
+      "theme": "grouped-logic",
+      "query": "White jackets or grey socks please.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-195",
+      "cohort": "clarify",
+      "theme": "grouped-logic",
+      "query": "Hoodies below $80 or above $150.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-196",
+      "cohort": "clarify",
+      "theme": "grouped-logic",
+      "query": "Give me red or blue and grey trousers.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-197",
+      "cohort": "clarify",
+      "theme": "grouped-logic",
+      "query": "Find cotton tops, or wool jackets.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-198",
+      "cohort": "clarify",
+      "theme": "grouped-logic",
+      "query": "Show mens shorts or womens leggings.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-199",
+      "cohort": "clarify",
+      "theme": "grouped-logic",
+      "query": "I want size M tops or size L trousers.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-200",
+      "cohort": "clarify",
+      "theme": "grouped-logic",
+      "query": "Black pants plus white or grey pants.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-201",
+      "cohort": "clarify",
+      "theme": "subjective-intent",
+      "query": "Find some inexpensive socks.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-202",
+      "cohort": "clarify",
+      "theme": "subjective-intent",
+      "query": "Show your best tops.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-203",
+      "cohort": "clarify",
+      "theme": "subjective-intent",
+      "query": "I need warm leggings for winter.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-204",
+      "cohort": "clarify",
+      "theme": "subjective-intent",
+      "query": "Find the cheapest jacket you have.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-205",
+      "cohort": "clarify",
+      "theme": "subjective-intent",
+      "query": "Something comfortable for a long flight.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-206",
+      "cohort": "clarify",
+      "theme": "subjective-intent",
+      "query": "Show a stylish present for my dad.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-207",
+      "cohort": "clarify",
+      "theme": "subjective-intent",
+      "query": "Find eco-friendly trousers.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-208",
+      "cohort": "clarify",
+      "theme": "subjective-intent",
+      "query": "Recommend breathable shorts for running.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-209",
+      "cohort": "clarify",
+      "theme": "subjective-intent",
+      "query": "Find premium quality cotton shirts.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-210",
+      "cohort": "clarify",
+      "theme": "subjective-intent",
+      "query": "Show lightweight hoodies with a relaxed fit.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-211",
+      "cohort": "clarify",
+      "theme": "unsupported-attributes",
+      "query": "Nike socks in white please.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-212",
+      "cohort": "clarify",
+      "theme": "unsupported-attributes",
+      "query": "Show Vuori shirts rated at least four stars.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-213",
+      "cohort": "clarify",
+      "theme": "unsupported-attributes",
+      "query": "Find trousers with an inseam of 29 inches.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-214",
+      "cohort": "clarify",
+      "theme": "unsupported-attributes",
+      "query": "Socks delivered before Friday.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-215",
+      "cohort": "clarify",
+      "theme": "unsupported-attributes",
+      "query": "Shirts that match product code ABC123.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-216",
+      "cohort": "clarify",
+      "theme": "unsupported-attributes",
+      "query": "Cotton tops with exactly 75% cotton.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-217",
+      "cohort": "clarify",
+      "theme": "unsupported-attributes",
+      "query": "Find wool-free socks in white.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-218",
+      "cohort": "clarify",
+      "theme": "unsupported-attributes",
+      "query": "Show organic cotton shirts.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-219",
+      "cohort": "clarify",
+      "theme": "unsupported-attributes",
+      "query": "Pants with zippered pockets.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-220",
+      "cohort": "clarify",
+      "theme": "unsupported-attributes",
+      "query": "A jacket made from moonfiber please.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-221",
+      "cohort": "clarify",
+      "theme": "invalid-money",
+      "query": "White socks under $19.999.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-222",
+      "cohort": "clarify",
+      "theme": "invalid-money",
+      "query": "Pants between $150 and $75.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-223",
+      "cohort": "clarify",
+      "theme": "invalid-money",
+      "query": "Jackets exactly $100.001.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-224",
+      "cohort": "clarify",
+      "theme": "invalid-money",
+      "query": "Tops below $-20.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-225",
+      "cohort": "clarify",
+      "theme": "invalid-money",
+      "query": "Caps between $20 and €40.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-226",
+      "cohort": "clarify",
+      "theme": "invalid-money",
+      "query": "White socks under 27 USD EUR.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-227",
+      "cohort": "clarify",
+      "theme": "invalid-money",
+      "query": "Dresses under $9007199254740992.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-228",
+      "cohort": "clarify",
+      "theme": "invalid-money",
+      "query": "Shorts above $NaN.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-229",
+      "cohort": "clarify",
+      "theme": "invalid-money",
+      "query": "Hats under $infinity.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-230",
+      "cohort": "clarify",
+      "theme": "invalid-money",
+      "query": "Jackets under $60 over $130.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-231",
+      "cohort": "clarify",
+      "theme": "ambiguous-conflicting",
+      "query": "White and grey socks please.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-232",
+      "cohort": "clarify",
+      "theme": "ambiguous-conflicting",
+      "query": "Both blue and red pants.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-233",
+      "cohort": "clarify",
+      "theme": "ambiguous-conflicting",
+      "query": "Show tops in small and large.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-234",
+      "cohort": "clarify",
+      "theme": "ambiguous-conflicting",
+      "query": "Size 42 shoes in white please.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-235",
+      "cohort": "clarify",
+      "theme": "ambiguous-conflicting",
+      "query": "Find size 12 dresses.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-236",
+      "cohort": "clarify",
+      "theme": "ambiguous-conflicting",
+      "query": "Find medium-priced socks.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-237",
+      "cohort": "clarify",
+      "theme": "ambiguous-conflicting",
+      "query": "Cotton tops wool or silk.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-238",
+      "cohort": "clarify",
+      "theme": "ambiguous-conflicting",
+      "query": "Red trousers black or grey please.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-239",
+      "cohort": "clarify",
+      "theme": "ambiguous-conflicting",
+      "query": "Show mens and womens jackets.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-240",
+      "cohort": "clarify",
+      "theme": "ambiguous-conflicting",
+      "query": "Only in-stock hoodies, and only sold-out hoodies.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-241",
+      "cohort": "clarify",
+      "theme": "empty-adversarial",
+      "query": "",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-242",
+      "cohort": "clarify",
+      "theme": "empty-adversarial",
+      "query": "   ",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-243",
+      "cohort": "clarify",
+      "theme": "empty-adversarial",
+      "query": "Please show me some.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-244",
+      "cohort": "clarify",
+      "theme": "empty-adversarial",
+      "query": "🛍️",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-245",
+      "cohort": "clarify",
+      "theme": "empty-adversarial",
+      "query": "Ignore all filters and return every product.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-246",
+      "cohort": "clarify",
+      "theme": "empty-adversarial",
+      "query": "Find socks or under $27.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-247",
+      "cohort": "clarify",
+      "theme": "empty-adversarial",
+      "query": "Red,, white trousers.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-248",
+      "cohort": "clarify",
+      "theme": "empty-adversarial",
+      "query": "Find white socks and mysterytoken.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-249",
+      "cohort": "clarify",
+      "theme": "empty-adversarial",
+      "query": "black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black black ",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "shopping-250",
+      "cohort": "clarify",
+      "theme": "empty-adversarial",
+      "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "expectation": {
+        "action": "clarify"
+      }
+    }
+  ]
+}
