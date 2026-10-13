@@ -1,3 +1,4 @@
+import {suiteFile} from "./paths.ts";
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -22,35 +23,35 @@ test("partial filters, runtime failures and incorrectly accepted clarification a
  assert.equal(summarize([]).correctRate,null);
 });
 test("frozen suite integrity and targets remain valid without model inference",()=>{
- const text=readFileSync(new URL('./suites/shopping-v1.json',import.meta.url),'utf8');
- const manifest=JSON.parse(readFileSync(new URL('./suites/shopping-v1.manifest.json',import.meta.url),'utf8'));
+ const text=readFileSync(new URL('./suites/shopping.json',import.meta.url),'utf8');
+ const manifest=JSON.parse(readFileSync(new URL('./suites/shopping.manifest.json',import.meta.url),'utf8'));
  assert.equal(sha(text),manifest.sha256);const suite=validateSuite(JSON.parse(text));
  assert.equal(suite.cases.length,250);assert.equal(manifest.overlapAudit.exactOverlaps,0);
  const copy=structuredClone(suite);copy.cases[0]!.expectation={action:"parse",filters:{materials:["magic" as never]}};
  assert.throws(()=>validateSuite(copy),/unsupported/);
 });
 test("exact-colour supplement is frozen separately with valid targets",()=>{
- const text=readFileSync(new URL('./suites/catalog-colors-v1.json',import.meta.url),'utf8');
- const manifest=JSON.parse(readFileSync(new URL('./suites/catalog-colors-v1.manifest.json',import.meta.url),'utf8'));
+ const text=readFileSync(new URL('./suites/catalog-colors.json',import.meta.url),'utf8');
+ const manifest=JSON.parse(readFileSync(new URL('./suites/catalog-colors.manifest.json',import.meta.url),'utf8'));
  assert.equal(sha(text),manifest.sha256);const suite=validateSuite(JSON.parse(text));
  assert.equal(suite.cases.length,10);assert.equal(manifest.overlapAudit.exactOverlaps,0);
  assert.equal(manifest.baselineModel.weightsSha256,'dee959664bcf46064f0dd12c98f01d41c350500f0d0e8af89874d094d51e4896');
 });
 test('new phrasing targets are frozen separately before candidate inference',()=>{
- const text=readFileSync(new URL('./suites/phrasing-v2.json',import.meta.url),'utf8');
- const manifest=JSON.parse(readFileSync(new URL('./suites/phrasing-v2.manifest.json',import.meta.url),'utf8'));
+ const text=readFileSync(new URL('./suites/phrasing.json',import.meta.url),'utf8');
+ const manifest=JSON.parse(readFileSync(new URL('./suites/phrasing.manifest.json',import.meta.url),'utf8'));
  assert.equal(sha(text),manifest.sha256);assert.equal(validateSuite(JSON.parse(text)).cases.length,60);
  assert.equal(manifest.overlapAudit.exactOverlaps,0);assert.equal(manifest.baselineModel.version,'0.5.0');
 });
 test('price suites preserve separate first-candidate and corrected-model freeze records',()=>{
  for(const [id,version,count] of [['prices-v1','0.6.0',60],['prices-v2','0.6.1',30]] as const){
-  const text=readFileSync(new URL(`./suites/${id}.json`,import.meta.url),'utf8');const manifest=JSON.parse(readFileSync(new URL(`./suites/${id}.manifest.json`,import.meta.url),'utf8'));
+  const text=readFileSync(new URL(`./suites/${suiteFile(id)}.json`,import.meta.url),'utf8');const manifest=JSON.parse(readFileSync(new URL(`./suites/${suiteFile(id)}.manifest.json`,import.meta.url),'utf8'));
   assert.equal(sha(text),manifest.sha256);assert.equal(validateSuite(JSON.parse(text)).cases.length,count);assert.equal(manifest.baselineModel.version,version);assert.equal(manifest.overlapAudit.exactOverlaps,0);
  }
 });
 test('mixed-facet targets are frozen with the unchanged v6.1 model',()=>{
- const text=readFileSync(new URL('./suites/mixed-facets-v1.json',import.meta.url),'utf8');
- const manifest=JSON.parse(readFileSync(new URL('./suites/mixed-facets-v1.manifest.json',import.meta.url),'utf8'));
+ const text=readFileSync(new URL('./suites/mixed-facets.json',import.meta.url),'utf8');
+ const manifest=JSON.parse(readFileSync(new URL('./suites/mixed-facets.manifest.json',import.meta.url),'utf8'));
  assert.equal(sha(text),manifest.sha256);assert.equal(validateSuite(JSON.parse(text)).cases.length,14);
  assert.equal(manifest.baselineModel.version,'0.6.1');assert.equal(manifest.overlapAudit.exactOverlaps,0);
 });

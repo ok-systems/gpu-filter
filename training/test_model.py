@@ -21,7 +21,7 @@ class ModelTests(unittest.TestCase):
         torch.testing.assert_close(short[0], batched[0, :3], rtol=1e-6, atol=1e-6)
 
     def test_export_offsets_hash_and_parity(self):
-        path = ROOT / os.environ.get("MODEL_DIR", "models/tiny-filter-v1")
+        path = ROOT / os.environ.get("MODEL_DIR", "models/tiny-filter")
         manifest = json.loads((path / "manifest.json").read_text())
         blob = (path / "weights.bin").read_bytes()
         self.assertEqual(hashlib.sha256(blob).hexdigest(), manifest["weightsSha256"])
@@ -52,7 +52,10 @@ class ModelTests(unittest.TestCase):
                     padded = np.pad(x, ((1, 1), (0, 0)))
                     x = np.stack([np.maximum(0, bias + np.einsum("oik,ki->o", weights, padded[i:i + 3])) for i in range(len(x))])
                 expected = x @ state["classifier.weight"].numpy().T + state["classifier.bias"].numpy()
-                np.testing.assert_allclose(logits.numpy(), expected, rtol=1e-5, atol=1e-5)
+                # Independent float32 kernels accumulate in different orders.
+                # Match the CPU/browser parity tolerance; export round-trip above stays exact.
+                np.testing.assert_allclose(logits.numpy(), expected, rtol=1e-5, atol=5e-5)
+                np.testing.assert_array_equal(expected.argmax(-1), fixture["labelIds"])
 
 
 if __name__ == "__main__":

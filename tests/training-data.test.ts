@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
-import { annotate, generateDataset, labels, templateSplits, vocabularyKey } from "../training/dataset.ts";
+import { annotate, vocabularyKey } from "../training/dataset.ts";
+import { catalogueLabels as labels } from "../training/catalogue-dataset.ts";
 import { tokenize } from "../packages/tokenizer/src/index.ts";
 
 test("annotations preserve UTF-16 spans and BIO boundaries across numeric/Unicode tokens", () => {
@@ -19,10 +20,10 @@ test("annotations preserve UTF-16 spans and BIO boundaries across numeric/Unicod
 });
 
 test("export parity token IDs agree with the shared browser tokenizer and vocabulary", () => {
-  const manifest = JSON.parse(readFileSync(new URL("../models/tiny-filter-v1/manifest.json", import.meta.url), "utf8")) as {
+  const manifest = JSON.parse(readFileSync(new URL("../models/tiny-filter/manifest.json", import.meta.url), "utf8")) as {
     contract: { vocabulary: string[]; labels: string[] };
   };
-  const fixtures = JSON.parse(readFileSync(new URL("../models/tiny-filter-v1/parity.json", import.meta.url), "utf8")) as {
+  const fixtures = JSON.parse(readFileSync(new URL("../models/tiny-filter/parity.json", import.meta.url), "utf8")) as {
     query: string; tokenIds: number[]; logits: number[][]; labelIds: number[];
   }[];
   const vocabulary = new Map(manifest.contract.vocabulary.map((value, id) => [value, id]));
@@ -36,23 +37,4 @@ test("export parity token IDs agree with the shared browser tokenizer and vocabu
       assert.equal(logits.indexOf(Math.max(...logits)), fixture.labelIds[index]);
     });
   }
-});
-
-test("generator is reproducible, keeps templates and normalized queries separate, and uses valid labels", () => {
-  const data = generateDataset(["Navy Heather", "Black"], 30);
-  assert.deepEqual(data, generateDataset(["Navy Heather", "Black"], 30));
-  const seen = new Set<string>();
-  for (const split of Object.keys(templateSplits) as (keyof typeof templateSplits)[]) {
-    assert.equal(data[split].length, templateSplits[split].length * 30);
-    for (const row of data[split]) {
-      assert.ok((templateSplits[split] as readonly string[]).includes(row.template));
-      const key = row.tokens.map(t => t.normalized).join(" ");
-      assert.ok(!seen.has(key)); seen.add(key);
-      for (const token of row.tokens) {
-        assert.ok(labels.includes(token.label));
-        assert.equal(row.query.slice(token.start, token.end), token.text);
-      }
-    }
-  }
-  assert.throws(() => generateDataset([], 0), /positive integer/);
 });

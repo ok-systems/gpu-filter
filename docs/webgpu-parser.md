@@ -1,9 +1,6 @@
 # Local WebGPU model inference
 
-The active v0.2.0 model adds gift/material labels and uses manifest-driven output
-dimensions. Historical v1 metrics below remain comparison evidence. Current
-results live in `models/tiny-filter-v2/webgpu-evaluation.json` and the v2 guide
-at `docs/gift-material-training.md`.
+The current 0.6.1 export uses 21 labels and manifest-driven dimensions.
 
 ```ts
 import { parse } from "gpu-filter";
@@ -23,7 +20,7 @@ console.log(result.model);
 two width-3 Conv1d/ReLU layers, and the final linear classifier. Tokenization,
 argmax/probabilities, and deterministic span-to-filter validation use the same
 shared code as CPU. There is no inference server or runtime ML framework.
-The exported 13,225 float32 parameters are uploaded directly; quantization is a
+The exported 18,085 float32 parameters are uploaded directly; quantization is a
 later milestone. Known model URLs are bundled exactly as for CPU.
 
 ## Runtime boundaries
@@ -69,8 +66,8 @@ require clarification before loading or inference, also with backend null.
 defaults to explicit WebGPU and offers CPU/rules as manual choices. Metadata
 identifies the actual backend and trained model. `inferenceMs` is wall time for
 tokenization, queued work, GPU submission/compute/readback, and predictions; it
-is not pure GPU execution time. No speed advantage is claimed. Model asset size
-is the same 59,742 raw bytes as CPU, independent of shader/API bundle size.
+is not pure GPU execution time. No speed advantage is claimed. Both backends use the same manifest and 72,340 weight bytes, independent of
+shader/API bundle size.
 
 ## Browser verification
 
@@ -85,19 +82,9 @@ Run `npm run dev`, open `http://127.0.0.1:5173/gpu-validation.html`, and click
 5. Rejection of empty/oversized requests without claiming GPU inference.
 6. Disposal, failure of the old runtime, and recreation through the public API.
 
-The tracked `models/tiny-filter-v1/webgpu-evaluation.json` records the verified
-browser/adapter, model and shader hashes, checks, and numerical differences.
-On the Apple Metal-3 adapter, maximum absolute GPU/CPU and GPU/PyTorch logit
-differences were 0.0000076294; all 50 complete API outputs agreed with CPU.
-This is one browser/adapter, not a cross-browser portability or performance
-benchmark. Device recreation uses explicit disposal, not a real driver failure.
-
-GPU execution preserves existing model limitations: 32/39 supported handwritten
-queries accepted with exact filters, 7 blocked, all 11 unsupported queries
-blocked, and no incorrect accepted answer in that suite. See
-[the CPU coverage report](cpu-parser.md) for the seven supported rejections.
-Broader training/evaluation, quantization, and measured CPU/GPU performance are
-the next stages.
-
-Implementation references: [WebGPU API/type definitions](https://gpuweb.github.io/types/interfaces/GPUDevice)
-and [WGSL specification](https://www.w3.org/TR/WGSL/).
+Recorded browser validation is in `models/tiny-filter/webgpu-evaluation.json`
+and `benchmarks/query-understanding/results/mixed-facets/webgpu-validation.json`.
+These record particular browser/adapter checks, not a cross-browser portability
+or performance benchmark. The harness also checks current gift/material, list,
+price and phrasing targets. After runtime changes, run it on a real browser/device
+before claiming new GPU validation.

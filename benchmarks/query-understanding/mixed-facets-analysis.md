@@ -20,9 +20,9 @@ are targeted correctness checks, not independently human-labelled traffic.
 Both CPU and rules achieve 8/8 exact supported parses and 6/6 correct
 clarifications, with zero incorrect accepted answers. Catalogue variant sets
 match the explicit target filters. See
-[results](results/mixed-facets-v1-v0.6.1/summary.md).
+[results](results/mixed-facets/summary.md).
 
-Historical models, reports and frozen targets remain unchanged. Development
+Frozen targets remain unchanged; older models and reports are recoverable from Git history. Development
 fixture list-19 and conversation-19 now expect color alternatives. Frozen
 phrasing-v2 case phrasing-56 (green AND red jackets) expected rejection under the
 old contract; it is superseded and omitted explicitly from current browser

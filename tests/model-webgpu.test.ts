@@ -5,8 +5,8 @@ import { createWebGpuModel, WebGpuError } from "../packages/model-webgpu/src/ind
 import { validateManifest } from "../packages/model-shared/src/index.ts";
 import { parse } from "../packages/gpu-filter/src/index.ts";
 
-const manifest = validateManifest(JSON.parse(readFileSync(new URL("../models/tiny-filter-v1/manifest.json", import.meta.url), "utf8")));
-const weights = new Uint8Array(readFileSync(new URL("../models/tiny-filter-v1/weights.bin", import.meta.url)));
+const manifest = validateManifest(JSON.parse(readFileSync(new URL("../models/tiny-filter/manifest.json", import.meta.url), "utf8")));
+const weights = new Uint8Array(readFileSync(new URL("../models/tiny-filter/weights.bin", import.meta.url)));
 
 test("WebGPU capability failures are explicit and never invoke a software adapter/device", async () => {
   const noAdapter = { requestAdapter: async () => null } as unknown as GPU;

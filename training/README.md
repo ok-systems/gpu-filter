@@ -1,15 +1,8 @@
 # Offline training
 
-The active gift/material model uses the separate v2 corpus and output directory:
-`npm run generate:training:v2`, then `npm run train:model:v2`. The v1 reproduction
-commands below remain available for baseline comparison. See
-`docs/gift-material-training.md` for source-style/template separation and current
-runtime validation.
-
-This directory owns dataset composition and PyTorch training. It is separate
-from product data, browser modules, public API code, and model artifacts.
-
-With Python 3.12 and Node's native TypeScript support:
+The current model lives in `models/tiny-filter/`; its immutable export version is
+0.6.1. Dataset files live in `data/training/`. Paths and commands have no model
+version suffixes; metadata retains versions and hashes for provenance.
 
 ```sh
 python3.12 -m venv .venv
@@ -19,37 +12,43 @@ npm run train:model
 npm run test:model
 ```
 
-`requirements.txt` lists direct dependencies; `requirements-lock.txt` records the
-complete environment used for the committed run. The trainer uses CPU, fixed
-random seeds, deterministic PyTorch operations, and two threads. Reproducibility
-is expected on the same software/hardware, not promised across platforms.
-Training takes 24 epochs and selects weights by validation macro F1. The test
-split is evaluated only after checkpoint selection. Training input hashes are
-checked against the dataset manifest before starting. Synthetic dataset files
-and PyTorch checkpoints are ignored; portable artifacts and reports are tracked.
+Generation composes catalogue-grounded compact, conversational and list examples,
+then adds neutral phrasing/currency, explicit prices and neutral `for` contexts.
+The helpers are named by purpose. `lineage.json` preserves intermediate manifests
+and reserved hashes needed to reproduce the current corpus without intermediate
+dataset directories. Direct execution without `--fresh` reproduces the historical
+corpus: every stage is checked against its recorded split hashes, so changed inputs
+fail before replacing output.
 
-The classifier has a 24-wide embedding, two 32-channel width-3 convolutions with
-ReLU, then a linear token classifier. Numbers share an embedding; their exact
-original values stay with source tokens for decoding. ID 0 is padding, ID 1 is
-unknown. Padding is cleared after both convolutions to make real token logits
-independent of batch padding width. No softmax is needed for argmax predictions.
+After refreshing or retagging the catalogue, use `npm run generate:training`.
+This generates from current inputs, excludes all currently reserved evaluation hashes
+at every stage, and writes a new manifest with the actual source, split and generator
+hashes. The npm command includes `--fresh` by default; historical `lineage.json` is unchanged.
+Use `npm run generate:training -- --dry-run` to validate without writing, or
+`npm run generate:training -- --verify` to reproduce and compare a saved fresh dataset.
+For strict historical reproduction, run
+`node --max-old-space-size=8192 training/generate.ts --verify` directly.
+Use `--output-dir=/path/to/dataset` to generate or verify in a separate directory. Generation never
+trains the model or changes frozen benchmark targets.
 
-`models/tiny-filter-v1/` contains float32 little-endian row-major weights,
-tensor shapes/offsets, vocabulary/labels, numerical parity fixtures, and the
-training report. The exporter reconstructs all tensors from binary and verifies
-identical logits. Tests also compare an independent NumPy convolution reference
-and check padding invariance. Export fixtures will be reused by CPU/WGSL runtimes.
+Source styles use deterministic SHA-256 train/validation/test buckets (80/10/10).
+Template families are separately held out. Queries are deduplicated across splits,
+materials are balanced, and vocabulary comes only from training queries. Reserved
+query hashes in `evaluation-exclusions.json` prevent benchmark text entering training.
+Benchmark targets are never read by the generator. The catalogue base generator
+uses the shared price value grammar to construct expected money fields; price
+augmentation builds its targets directly from amounts and operators. Labels are
+segment annotations, never model predictions.
 
-Metrics measure token labels and fully correct token sequences, **not structured
-filters or search results**. Unknown IDs are supported mechanically, but unseen
-language, arbitrary unsupported phrases, negation scope, disjunctions, multiple
-same-role filters, and adversarial requests need broader data and evaluation.
-The handwritten suite remains untouched and is not part of this training run.
+The CPU PyTorch trainer uses fixed seeds, deterministic operations, two threads
+and 32 epochs. It selects checkpoints by validation macro F1, then evaluates the
+test split. It verifies dataset hashes before training. Reproducibility is expected
+on the same environment, not guaranteed across software or hardware changes.
 
-The public API now executes these weights through the TypeScript CPU forward
-pass and strict span decoder. `cpu-evaluation.json` records end-to-end coverage
-on the handwritten development suite, separately from synthetic training metrics.
-The native WGSL/WebGPU runtime also executes these weights and shares the CPU
-decoder. See `docs/cpu-parser.md` and `docs/webgpu-parser.md` for validation and
-known gaps. The original training report preserves the limitations recorded at
-training time; runtime evaluation reports describe the current implementations.
+The model has a 24-wide embedding, two width-3 32-channel convolution/ReLU layers,
+and a 21-label classifier. Padding is masked after each convolution. Portable
+float32 weights, tensor contracts, parity fixtures and reports are tracked;
+generated JSONL and the current `training/checkpoints/tiny-filter.pt` are ignored.
+Synthetic token/sequence accuracy differs from complete filter accuracy. See
+[price grammar](grammar.md), [CPU inference](../docs/cpu-parser.md), and
+[WebGPU inference](../docs/webgpu-parser.md).

@@ -100,14 +100,15 @@ def export_model(model, contract, output, parity_rows, version="0.1.0"):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--epochs", type=int, default=24)
+    parser.add_argument("--epochs", type=int, default=32)
     parser.add_argument("--dataset-dir", type=Path, default=ROOT / "data/training")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "models/tiny-filter-v1")
-    parser.add_argument("--version", default="0.1.0")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "models/tiny-filter")
+    parser.add_argument("--version", default="0.6.1")
     args = parser.parse_args()
     if args.epochs < 1:
         parser.error("epochs must be positive")
-    seed = 20261013 if args.version == "0.2.0" else 20261012
+
+    seed = 20261012
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -117,18 +118,22 @@ def main():
     contract = json.loads((data_path / "contract.json").read_text())
     dataset_manifest = json.loads((args.dataset_dir / "manifest.json").read_text())
     raw = {}
+
     for split in ("train", "validation", "test"):
         content = (data_path / f"{split}.jsonl").read_bytes()
         if hashlib.sha256(content).hexdigest() != dataset_manifest["splits"][split]["sha256"]:
             raise RuntimeError(f"Dataset hash mismatch: {split}")
         raw[split] = [json.loads(line) for line in content.splitlines()]
     keys = [set(row["query"].lower().replace("’", "'") for row in raw[split]) for split in raw]
+
     if any(keys[a] & keys[b] for a in range(3) for b in range(a + 1, 3)):
         raise RuntimeError("Queries overlap across splits")
+
     if dataset_manifest.get("version") == 2:
         styles = [set(row["styleId"] for row in raw[split]) for split in raw]
         if any(styles[a] & styles[b] for a in range(3) for b in range(a + 1, 3)):
             raise RuntimeError("Styles overlap across splits")
+
     datasets = {split: encode(rows, contract) for split, rows in raw.items()}
     model = TokenClassifier(len(contract["vocabulary"]), len(contract["labels"]))
     optimizer = torch.optim.Adam(model.parameters(), lr=.003)
@@ -138,6 +143,7 @@ def main():
     best_epoch = 0
     best_state = None
     history = []
+
     for epoch in range(1, args.epochs + 1):
         model.train()
         losses = []
@@ -153,13 +159,15 @@ def main():
         print(f"Epoch {epoch:02d}: loss={history[-1]['loss']:.4f}, validation token={metrics['tokenAccuracy']:.4f}, sequence={metrics['sequenceAccuracy']:.4f}", flush=True)
         if metrics["macroF1"] > best_score:
             best_score, best_epoch, best_state = metrics["macroF1"], epoch, copy.deepcopy(model.state_dict())
+
     model.load_state_dict(best_state)
     model.eval()
     checkpoints = ROOT / "training/checkpoints"
     checkpoints.mkdir(exist_ok=True)
-    torch.save(model.state_dict(), checkpoints / f"tiny-filter-{args.version}.pt")
+    torch.save(model.state_dict(), checkpoints / "tiny-filter.pt")
     output = args.output_dir
     exported = export_model(model, contract, output, raw["validation"][:3], args.version)
+
     report = {"seed": seed, "epochs": args.epochs, "selectedEpoch": best_epoch,
               "selectionMetric": "validation macroF1", "device": "cpu", "python": platform.python_version(),
               "torch": torch.__version__, "numpy": np.__version__, "platform": platform.platform(),

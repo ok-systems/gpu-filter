@@ -23110,358 +23110,8 @@
     "id": "short-sleeve-ponto-tee",
     "colorways": [
       {
-        "id": "gid://shopify/Product/7636269891687",
-        "handle": "short-sleeve-ponto-performance-tee-black",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
         "id": "gid://shopify/Product/6854309544039",
         "handle": "short-sleeve-ponto-performance-tee-azure-heather",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
-        "id": "gid://shopify/Product/7313875664999",
-        "handle": "short-sleeve-ponto-performance-tee-white",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
-        "id": "gid://shopify/Product/7636270055527",
-        "handle": "short-sleeve-ponto-performance-tee-light-heather-grey",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
-        "id": "gid://shopify/Product/7636270088295",
-        "handle": "short-sleeve-ponto-performance-tee-salty-air-heather",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
-        "id": "gid://shopify/Product/7636269989991",
-        "handle": "short-sleeve-ponto-performance-tee-fig-heather",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
-        "id": "gid://shopify/Product/7304296038503",
-        "handle": "short-sleeve-ponto-tee-relaxed-fit-black-heather",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
-        "id": "gid://shopify/Product/7124600520807",
-        "handle": "short-sleeve-ponto-tee-relaxed-fit-midnight-heather",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
-        "id": "gid://shopify/Product/7636270022759",
-        "handle": "short-sleeve-ponto-performance-tee-army-heather",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
-        "id": "gid://shopify/Product/6854309576807",
-        "handle": "short-sleeve-ponto-performance-tee-black-heather",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
-        "id": "gid://shopify/Product/7304296169575",
-        "handle": "short-sleeve-ponto-tee-relaxed-fit-white",
         "tags": [
           "material:elastane",
           "material:polyester"
@@ -23853,6 +23503,113 @@
         ],
         "giftEligibleVariantIds": [],
         "availableGiftEligibleVariantIds": []
+      }
+    ]
+  },
+  {
+    "id": "v1-water-tech-hat",
+    "colorways": [
+      {
+        "id": "gid://shopify/Product/6854313869415",
+        "handle": "v1-water-tech-hat-white",
+        "tags": [
+          "gift",
+          "material:elastane",
+          "material:polyester"
+        ],
+        "accessoryEvidence": [
+          {
+            "sourceField": "category",
+            "value": "Headwear"
+          },
+          {
+            "sourceField": "taxonomy.tier1",
+            "value": "Accessories"
+          },
+          {
+            "sourceField": "taxonomy.tier3",
+            "value": "Accessories"
+          }
+        ],
+        "materials": [
+          {
+            "material": "polyester",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "92% Polyester 8% Elastane",
+            "match": "Polyester",
+            "start": 4,
+            "end": 13,
+            "percentage": 92.0,
+            "modifiers": []
+          },
+          {
+            "material": "elastane",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "92% Polyester 8% Elastane",
+            "match": "Elastane",
+            "start": 17,
+            "end": 25,
+            "percentage": 8.0,
+            "modifiers": []
+          }
+        ],
+        "giftEligibleVariantIds": [
+          "gid://shopify/ProductVariant/40283898871911"
+        ],
+        "availableGiftEligibleVariantIds": [
+          "gid://shopify/ProductVariant/40283898871911"
+        ]
+      },
+      {
+        "id": "gid://shopify/Product/7178842734695",
+        "handle": "v1-water-tech-hat-light-heather-grey",
+        "tags": [
+          "gift",
+          "material:elastane",
+          "material:polyester"
+        ],
+        "accessoryEvidence": [
+          {
+            "sourceField": "category",
+            "value": "Headwear"
+          },
+          {
+            "sourceField": "taxonomy.tier1",
+            "value": "Accessories"
+          },
+          {
+            "sourceField": "taxonomy.tier3",
+            "value": "Accessories"
+          }
+        ],
+        "materials": [
+          {
+            "material": "polyester",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "92% Polyester 8% Elastane",
+            "match": "Polyester",
+            "start": 4,
+            "end": 13,
+            "percentage": 92.0,
+            "modifiers": []
+          },
+          {
+            "material": "elastane",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "92% Polyester 8% Elastane",
+            "match": "Elastane",
+            "start": 17,
+            "end": 25,
+            "percentage": 8.0,
+            "modifiers": []
+          }
+        ],
+        "giftEligibleVariantIds": [
+          "gid://shopify/ProductVariant/41128674525287"
+        ],
+        "availableGiftEligibleVariantIds": [
+          "gid://shopify/ProductVariant/41128674525287"
+        ]
       }
     ]
   },
@@ -28467,37 +28224,47 @@
     ]
   },
   {
-    "id": "vuori-allthefeels-crew-tank",
+    "id": "villa-trouser-shorts",
     "colorways": [
       {
-        "id": "gid://shopify/Product/7025481744487",
-        "handle": "womens-vuori-allthefeels-crew-tank-black",
+        "id": "gid://shopify/Product/7025485807719",
+        "handle": "womens-villa-trouser-shorts-black",
         "tags": [
           "material:elastane",
-          "material:polyamide"
+          "material:polyester"
         ],
         "accessoryEvidence": [],
         "materials": [
           {
-            "material": "polyamide",
+            "material": "polyester",
             "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "75% Recycled Polyamide, 25% Elastane",
-            "match": "Polyamide",
+            "sourceText": "45% Recycled Polyester, 41% Polyester, 14% Elastane",
+            "match": "Polyester",
             "start": 13,
             "end": 22,
-            "percentage": 75.0,
+            "percentage": 45.0,
             "modifiers": [
               "recycled"
             ]
           },
           {
+            "material": "polyester",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "45% Recycled Polyester, 41% Polyester, 14% Elastane",
+            "match": "Polyester",
+            "start": 28,
+            "end": 37,
+            "percentage": 41.0,
+            "modifiers": []
+          },
+          {
             "material": "elastane",
             "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "75% Recycled Polyamide, 25% Elastane",
+            "sourceText": "45% Recycled Polyester, 41% Polyester, 14% Elastane",
             "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 25.0,
+            "start": 43,
+            "end": 51,
+            "percentage": 14.0,
             "modifiers": []
           }
         ],
@@ -28810,99 +28577,6 @@
             "start": 18,
             "end": 26,
             "percentage": 5.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      }
-    ]
-  },
-  {
-    "id": "birch-jogger",
-    "colorways": [
-      {
-        "id": "gid://shopify/Product/7128782930023",
-        "handle": "womens-birch-jogger-silver-cloud",
-        "tags": [
-          "material:cotton",
-          "material:elastane",
-          "material:polyamide"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "cotton",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "71% Polyamide, 26% Cotton, 3% Elastane",
-            "match": "Cotton",
-            "start": 19,
-            "end": 25,
-            "percentage": 26.0,
-            "modifiers": []
-          },
-          {
-            "material": "polyamide",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "71% Polyamide, 26% Cotton, 3% Elastane",
-            "match": "Polyamide",
-            "start": 4,
-            "end": 13,
-            "percentage": 71.0,
-            "modifiers": []
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "71% Polyamide, 26% Cotton, 3% Elastane",
-            "match": "Elastane",
-            "start": 30,
-            "end": 38,
-            "percentage": 3.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
-        "id": "gid://shopify/Product/7025491181671",
-        "handle": "womens-birch-jogger-army",
-        "tags": [
-          "material:cotton",
-          "material:elastane",
-          "material:polyamide"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "cotton",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "71% Polyamide, 26% Cotton, 3% Elastane",
-            "match": "Cotton",
-            "start": 19,
-            "end": 25,
-            "percentage": 26.0,
-            "modifiers": []
-          },
-          {
-            "material": "polyamide",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "71% Polyamide, 26% Cotton, 3% Elastane",
-            "match": "Polyamide",
-            "start": 4,
-            "end": 13,
-            "percentage": 71.0,
-            "modifiers": []
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "71% Polyamide, 26% Cotton, 3% Elastane",
-            "match": "Elastane",
-            "start": 30,
-            "end": 38,
-            "percentage": 3.0,
             "modifiers": []
           }
         ],
@@ -29342,6 +29016,64 @@
         ],
         "availableGiftEligibleVariantIds": [
           "gid://shopify/ProductVariant/40801042235495"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "halo-headband",
+    "colorways": [
+      {
+        "id": "gid://shopify/Product/7025498685543",
+        "handle": "halo-headband-black-heather",
+        "tags": [
+          "gift",
+          "material:elastane",
+          "material:polyester"
+        ],
+        "accessoryEvidence": [
+          {
+            "sourceField": "category",
+            "value": "Headwear"
+          },
+          {
+            "sourceField": "taxonomy.tier1",
+            "value": "Accessories"
+          },
+          {
+            "sourceField": "taxonomy.tier3",
+            "value": "Accessories"
+          }
+        ],
+        "materials": [
+          {
+            "material": "polyester",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "89% Recycled Polyester, 11% Elastane",
+            "match": "Polyester",
+            "start": 13,
+            "end": 22,
+            "percentage": 89.0,
+            "modifiers": [
+              "recycled"
+            ]
+          },
+          {
+            "material": "elastane",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "89% Recycled Polyester, 11% Elastane",
+            "match": "Elastane",
+            "start": 28,
+            "end": 36,
+            "percentage": 11.0,
+            "modifiers": []
+          }
+        ],
+        "giftEligibleVariantIds": [
+          "gid://shopify/ProductVariant/40801043349607"
+        ],
+        "availableGiftEligibleVariantIds": [
+          "gid://shopify/ProductVariant/40801043349607"
         ]
       }
     ]
@@ -30695,6 +30427,99 @@
             "modifiers": [
               "recycled"
             ]
+          }
+        ],
+        "giftEligibleVariantIds": [],
+        "availableGiftEligibleVariantIds": []
+      }
+    ]
+  },
+  {
+    "id": "birch-jogger",
+    "colorways": [
+      {
+        "id": "gid://shopify/Product/7128782930023",
+        "handle": "womens-birch-jogger-silver-cloud",
+        "tags": [
+          "material:cotton",
+          "material:elastane",
+          "material:polyamide"
+        ],
+        "accessoryEvidence": [],
+        "materials": [
+          {
+            "material": "cotton",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "71% Polyamide, 26% Cotton, 3% Elastane",
+            "match": "Cotton",
+            "start": 19,
+            "end": 25,
+            "percentage": 26.0,
+            "modifiers": []
+          },
+          {
+            "material": "polyamide",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "71% Polyamide, 26% Cotton, 3% Elastane",
+            "match": "Polyamide",
+            "start": 4,
+            "end": 13,
+            "percentage": 71.0,
+            "modifiers": []
+          },
+          {
+            "material": "elastane",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "71% Polyamide, 26% Cotton, 3% Elastane",
+            "match": "Elastane",
+            "start": 30,
+            "end": 38,
+            "percentage": 3.0,
+            "modifiers": []
+          }
+        ],
+        "giftEligibleVariantIds": [],
+        "availableGiftEligibleVariantIds": []
+      },
+      {
+        "id": "gid://shopify/Product/7025491181671",
+        "handle": "womens-birch-jogger-army",
+        "tags": [
+          "material:cotton",
+          "material:elastane",
+          "material:polyamide"
+        ],
+        "accessoryEvidence": [],
+        "materials": [
+          {
+            "material": "cotton",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "71% Polyamide, 26% Cotton, 3% Elastane",
+            "match": "Cotton",
+            "start": 19,
+            "end": 25,
+            "percentage": 26.0,
+            "modifiers": []
+          },
+          {
+            "material": "polyamide",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "71% Polyamide, 26% Cotton, 3% Elastane",
+            "match": "Polyamide",
+            "start": 4,
+            "end": 13,
+            "percentage": 71.0,
+            "modifiers": []
+          },
+          {
+            "material": "elastane",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "71% Polyamide, 26% Cotton, 3% Elastane",
+            "match": "Elastane",
+            "start": 30,
+            "end": 38,
+            "percentage": 3.0,
+            "modifiers": []
           }
         ],
         "giftEligibleVariantIds": [],
@@ -40819,62 +40644,6 @@
         ],
         "giftEligibleVariantIds": [],
         "availableGiftEligibleVariantIds": []
-      }
-    ]
-  },
-  {
-    "id": "v1-water-tech-hat",
-    "colorways": [
-      {
-        "id": "gid://shopify/Product/7178842734695",
-        "handle": "v1-water-tech-hat-light-heather-grey",
-        "tags": [
-          "gift",
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [
-          {
-            "sourceField": "category",
-            "value": "Headwear"
-          },
-          {
-            "sourceField": "taxonomy.tier1",
-            "value": "Accessories"
-          },
-          {
-            "sourceField": "taxonomy.tier3",
-            "value": "Accessories"
-          }
-        ],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "92% Polyester 8% Elastane",
-            "match": "Polyester",
-            "start": 4,
-            "end": 13,
-            "percentage": 92.0,
-            "modifiers": []
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "92% Polyester 8% Elastane",
-            "match": "Elastane",
-            "start": 17,
-            "end": 25,
-            "percentage": 8.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [
-          "gid://shopify/ProductVariant/41128674525287"
-        ],
-        "availableGiftEligibleVariantIds": [
-          "gid://shopify/ProductVariant/41128674525287"
-        ]
       }
     ]
   },
@@ -52366,86 +52135,6 @@
     ]
   },
   {
-    "id": "short-sleeve-maven-oversized-tee",
-    "colorways": [
-      {
-        "id": "gid://shopify/Product/7304321728615",
-        "handle": "womens-short-sleeve-maven-oversized-tee-black",
-        "tags": [
-          "material:elastane",
-          "material:modal",
-          "material:polyamide",
-          "material:tencel"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "modal",
-            "sourceField": "description",
-            "sourceText": "Easy and effortless, the Short Sleeve Maven Oversized Tee has a roomy fit perfect for tossing on over your Vuori bras. Crafted with an ultra soft Modal Tencel blend, this relaxed women's t-shirt offers premium comfort and beautiful drape.",
-            "match": "Modal",
-            "start": 146,
-            "end": 151,
-            "percentage": null,
-            "modifiers": []
-          },
-          {
-            "material": "tencel",
-            "sourceField": "description",
-            "sourceText": "Easy and effortless, the Short Sleeve Maven Oversized Tee has a roomy fit perfect for tossing on over your Vuori bras. Crafted with an ultra soft Modal Tencel blend, this relaxed women's t-shirt offers premium comfort and beautiful drape.",
-            "match": "Tencel",
-            "start": 152,
-            "end": 158,
-            "percentage": null,
-            "modifiers": []
-          },
-          {
-            "material": "polyamide",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "73% Modal Tencel, 23% Polyamide, 4% Elastane",
-            "match": "Polyamide",
-            "start": 22,
-            "end": 31,
-            "percentage": 23.0,
-            "modifiers": []
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "73% Modal Tencel, 23% Polyamide, 4% Elastane",
-            "match": "Elastane",
-            "start": 36,
-            "end": 44,
-            "percentage": 4.0,
-            "modifiers": []
-          },
-          {
-            "material": "modal",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "73% Modal Tencel, 23% Polyamide, 4% Elastane",
-            "match": "Modal",
-            "start": 4,
-            "end": 9,
-            "percentage": 73.0,
-            "modifiers": []
-          },
-          {
-            "material": "tencel",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "73% Modal Tencel, 23% Polyamide, 4% Elastane",
-            "match": "Tencel",
-            "start": 10,
-            "end": 16,
-            "percentage": null,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      }
-    ]
-  },
-  {
     "id": "short-sleeve-heavyweight-os-cotton-tee",
     "colorways": [
       {
@@ -53026,8 +52715,8 @@
     "id": "vuori-allthefeels-triangle-bra",
     "colorways": [
       {
-        "id": "gid://shopify/Product/7304322482279",
-        "handle": "womens-vuori-allthefeels-triangle-bra-rum",
+        "id": "gid://shopify/Product/7304322416743",
+        "handle": "womens-vuori-allthefeels-triangle-bra-black",
         "tags": [
           "material:elastane",
           "material:polyamide"
@@ -70491,45 +70180,6 @@
     ]
   },
   {
-    "id": "long-sleeve-heavyweight-cotton-tee",
-    "colorways": [
-      {
-        "id": "gid://shopify/Product/7447954128999",
-        "handle": "womens-long-sleeve-heavyweight-cotton-tee-acorn",
-        "tags": [
-          "material:cotton"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "cotton",
-            "sourceField": "description",
-            "sourceText": "California cool for any destination. Our women's Long Sleeve Heavyweight Cotton Tee is a laidback top with an oversized fit that fits seamlessly into your wardrobe, whether you’re going for groceries or gearing up for the gym.",
-            "match": "Cotton",
-            "start": 73,
-            "end": 79,
-            "percentage": null,
-            "modifiers": []
-          },
-          {
-            "material": "cotton",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "100% Organic Cotton",
-            "match": "Cotton",
-            "start": 13,
-            "end": 19,
-            "percentage": 100.0,
-            "modifiers": [
-              "organic"
-            ]
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      }
-    ]
-  },
-  {
     "id": "halo-triangle-bra",
     "colorways": [
       {
@@ -71291,6 +70941,46 @@
     ]
   },
   {
+    "id": "halo-cami",
+    "colorways": [
+      {
+        "id": "gid://shopify/Product/7447956062311",
+        "handle": "womens-halo-cami-ecru-heather",
+        "tags": [
+          "material:elastane",
+          "material:polyester"
+        ],
+        "accessoryEvidence": [],
+        "materials": [
+          {
+            "material": "polyester",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "89% Recycled Polyester, 11% Elastane",
+            "match": "Polyester",
+            "start": 13,
+            "end": 22,
+            "percentage": 89.0,
+            "modifiers": [
+              "recycled"
+            ]
+          },
+          {
+            "material": "elastane",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "89% Recycled Polyester, 11% Elastane",
+            "match": "Elastane",
+            "start": 28,
+            "end": 36,
+            "percentage": 11.0,
+            "modifiers": []
+          }
+        ],
+        "giftEligibleVariantIds": [],
+        "availableGiftEligibleVariantIds": []
+      }
+    ]
+  },
+  {
     "id": "long-sleeve-kensington-relaxed-button-down",
     "colorways": [
       {
@@ -71879,6 +71569,50 @@
       {
         "id": "gid://shopify/Product/7447957504103",
         "handle": "womens-pose-twin-tank-french-roast",
+        "tags": [
+          "material:elastane",
+          "material:modal",
+          "material:rayon"
+        ],
+        "accessoryEvidence": [],
+        "materials": [
+          {
+            "material": "elastane",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "87% Modal Rayon, 13% Elastane",
+            "match": "Elastane",
+            "start": 21,
+            "end": 29,
+            "percentage": 13.0,
+            "modifiers": []
+          },
+          {
+            "material": "modal",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "87% Modal Rayon, 13% Elastane",
+            "match": "Modal",
+            "start": 4,
+            "end": 9,
+            "percentage": 87.0,
+            "modifiers": []
+          },
+          {
+            "material": "rayon",
+            "sourceField": "fabricCare.fabric[0]",
+            "sourceText": "87% Modal Rayon, 13% Elastane",
+            "match": "Rayon",
+            "start": 10,
+            "end": 15,
+            "percentage": null,
+            "modifiers": []
+          }
+        ],
+        "giftEligibleVariantIds": [],
+        "availableGiftEligibleVariantIds": []
+      },
+      {
+        "id": "gid://shopify/Product/7447957438567",
+        "handle": "womens-pose-twin-tank-blue-coast",
         "tags": [
           "material:elastane",
           "material:modal",
@@ -74439,43 +74173,8 @@
     "id": "halo-half-zip",
     "colorways": [
       {
-        "id": "gid://shopify/Product/7636292763751",
-        "handle": "womens-halo-half-zip-oasis-blue-heather",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
-        "id": "gid://shopify/Product/7447961927783",
-        "handle": "womens-halo-half-zip-pale-grey-heather",
+        "id": "gid://shopify/Product/7447961895015",
+        "handle": "womens-halo-half-zip-black-heather",
         "tags": [
           "material:elastane",
           "material:polyester"
@@ -78601,8 +78300,8 @@
     "id": "daily-form-ankle-pant",
     "colorways": [
       {
-        "id": "gid://shopify/Product/7447971725415",
-        "handle": "womens-daily-form-ankle-pant-black",
+        "id": "gid://shopify/Product/7447971758183",
+        "handle": "womens-daily-form-ankle-pant-hyacinth",
         "tags": [
           "material:elastane",
           "material:polyamide"
@@ -86333,8 +86032,8 @@
     "id": "cove-canvas-pouch",
     "colorways": [
       {
-        "id": "gid://shopify/Product/7636282966119",
-        "handle": "cove-canvas-pouch-bay-blue",
+        "id": "gid://shopify/Product/7636282998887",
+        "handle": "cove-canvas-pouch-bone",
         "tags": [
           "gift",
           "material:cotton",
@@ -86377,10 +86076,10 @@
           }
         ],
         "giftEligibleVariantIds": [
-          "gid://shopify/ProductVariant/43825106911335"
+          "gid://shopify/ProductVariant/43825106944103"
         ],
         "availableGiftEligibleVariantIds": [
-          "gid://shopify/ProductVariant/43825106911335"
+          "gid://shopify/ProductVariant/43825106944103"
         ]
       }
     ]
@@ -89737,151 +89436,6 @@
     ]
   },
   {
-    "id": "halo-cami",
-    "colorways": [
-      {
-        "id": "gid://shopify/Product/7636287586407",
-        "handle": "womens-halo-cami-velvet-violet",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
-        "id": "gid://shopify/Product/7636287553639",
-        "handle": "womens-halo-cami-pale-grey-heather",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
-        "id": "gid://shopify/Product/7636287520871",
-        "handle": "womens-halo-cami-army-heather",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      },
-      {
-        "id": "gid://shopify/Product/7447956095079",
-        "handle": "womens-halo-cami-solid-black",
-        "tags": [
-          "material:elastane",
-          "material:polyester"
-        ],
-        "accessoryEvidence": [],
-        "materials": [
-          {
-            "material": "polyester",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Polyester",
-            "start": 13,
-            "end": 22,
-            "percentage": 89.0,
-            "modifiers": [
-              "recycled"
-            ]
-          },
-          {
-            "material": "elastane",
-            "sourceField": "fabricCare.fabric[0]",
-            "sourceText": "89% Recycled Polyester, 11% Elastane",
-            "match": "Elastane",
-            "start": 28,
-            "end": 36,
-            "percentage": 11.0,
-            "modifiers": []
-          }
-        ],
-        "giftEligibleVariantIds": [],
-        "availableGiftEligibleVariantIds": []
-      }
-    ]
-  },
-  {
     "id": "vuori-alltheform-tank",
     "colorways": [
       {
@@ -93088,8 +92642,8 @@
     "id": "short-sleeve-heavyweight-cotton-relaxed-tee",
     "colorways": [
       {
-        "id": "gid://shopify/Product/7636290175079",
-        "handle": "womens-short-sleeve-heavyweight-cotton-relaxed-tee-army",
+        "id": "gid://shopify/Product/7636290273383",
+        "handle": "womens-short-sleeve-heavyweight-cotton-relaxed-tee-white",
         "tags": [
           "material:cotton"
         ],

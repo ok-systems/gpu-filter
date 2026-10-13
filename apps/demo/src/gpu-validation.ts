@@ -129,7 +129,7 @@ button.addEventListener("click", async () => {
       }
     });
     let phrasingExact = 0, phrasingBlocked = 0;
-    await check("Frozen v5 phrasing queries: neutral words, punctuation, currency wording and rejection", async () => {
+    await check("Frozen phrasing queries: neutral words, punctuation, currency wording and rejection", async () => {
       for (const fixture of data.phrasingQueries) {
         const [actual, reference] = await Promise.all([parse(fixture.query,{backend:"webgpu"}),parse(fixture.query,{backend:"cpu"})]);
         require(actual.backend === "webgpu", "Phrasing query did not run on GPU");

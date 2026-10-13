@@ -1,469 +1,355 @@
 {
   "train": [
     {
-      "query": "men's Cove Stripe Hickory t-shirt size 3xl please",
+      "query": "WOMENS BLACK MADE OF STAINLESS-STEEL ACCESSORY XXS",
       "template": "compact",
       "tokens": [
         {
-          "text": "men's",
-          "normalized": "men's",
+          "text": "WOMENS",
+          "normalized": "womens",
           "start": 0,
-          "end": 5,
+          "end": 6,
           "label": "B-gender"
         },
         {
-          "text": "Cove",
-          "normalized": "cove",
-          "start": 6,
-          "end": 10,
+          "text": "BLACK",
+          "normalized": "black",
+          "start": 7,
+          "end": 12,
           "label": "B-color"
         },
         {
-          "text": "Stripe",
-          "normalized": "stripe",
-          "start": 11,
-          "end": 17,
-          "label": "I-color"
-        },
-        {
-          "text": "Hickory",
-          "normalized": "hickory",
-          "start": 18,
-          "end": 25,
-          "label": "I-color"
-        },
-        {
-          "text": "t-shirt",
-          "normalized": "t-shirt",
-          "start": 26,
-          "end": 33,
-          "label": "B-category"
-        },
-        {
-          "text": "size",
-          "normalized": "size",
-          "start": 34,
-          "end": 38,
-          "label": "O"
-        },
-        {
-          "text": "3",
-          "normalized": "3",
-          "start": 39,
-          "end": 40,
-          "label": "B-size"
-        },
-        {
-          "text": "xl",
-          "normalized": "xl",
-          "start": 40,
-          "end": 42,
-          "label": "I-size"
-        },
-        {
-          "text": "please",
-          "normalized": "please",
-          "start": 43,
-          "end": 49,
-          "label": "O"
-        }
-      ]
-    },
-    {
-      "query": "men leggings size xxl at most £115 available",
-      "template": "compact",
-      "tokens": [
-        {
-          "text": "men",
-          "normalized": "men",
-          "start": 0,
-          "end": 3,
-          "label": "B-gender"
-        },
-        {
-          "text": "leggings",
-          "normalized": "leggings",
-          "start": 4,
-          "end": 12,
-          "label": "B-category"
-        },
-        {
-          "text": "size",
-          "normalized": "size",
+          "text": "MADE",
+          "normalized": "made",
           "start": 13,
           "end": 17,
           "label": "O"
         },
         {
-          "text": "xxl",
-          "normalized": "xxl",
+          "text": "OF",
+          "normalized": "of",
           "start": 18,
-          "end": 21,
-          "label": "B-size"
-        },
-        {
-          "text": "at",
-          "normalized": "at",
-          "start": 22,
-          "end": 24,
-          "label": "B-price"
-        },
-        {
-          "text": "most",
-          "normalized": "most",
-          "start": 25,
-          "end": 29,
-          "label": "I-price"
-        },
-        {
-          "text": "£",
-          "normalized": "£",
-          "start": 30,
-          "end": 31,
-          "label": "I-price"
-        },
-        {
-          "text": "115",
-          "normalized": "115",
-          "start": 31,
-          "end": 34,
-          "label": "I-price"
-        },
-        {
-          "text": "available",
-          "normalized": "available",
-          "start": 35,
-          "end": 44,
-          "label": "B-availability"
-        }
-      ]
-    }
-  ],
-  "validation": [
-    {
-      "query": "please show me men's tee size extra small in Velvet Violet Heather available",
-      "template": "please",
-      "tokens": [
-        {
-          "text": "please",
-          "normalized": "please",
-          "start": 0,
-          "end": 6,
-          "label": "O"
-        },
-        {
-          "text": "show",
-          "normalized": "show",
-          "start": 7,
-          "end": 11,
-          "label": "O"
-        },
-        {
-          "text": "me",
-          "normalized": "me",
-          "start": 12,
-          "end": 14,
-          "label": "O"
-        },
-        {
-          "text": "men's",
-          "normalized": "men's",
-          "start": 15,
           "end": 20,
-          "label": "B-gender"
+          "label": "O"
         },
         {
-          "text": "tee",
-          "normalized": "tee",
+          "text": "STAINLESS-STEEL",
+          "normalized": "stainless-steel",
           "start": 21,
-          "end": 24,
-          "label": "B-category"
+          "end": 36,
+          "label": "B-material"
         },
         {
-          "text": "size",
-          "normalized": "size",
-          "start": 25,
-          "end": 29,
-          "label": "O"
-        },
-        {
-          "text": "extra",
-          "normalized": "extra",
-          "start": 30,
-          "end": 35,
-          "label": "B-size"
-        },
-        {
-          "text": "small",
-          "normalized": "small",
-          "start": 36,
-          "end": 41,
-          "label": "I-size"
-        },
-        {
-          "text": "in",
-          "normalized": "in",
-          "start": 42,
-          "end": 44,
-          "label": "O"
-        },
-        {
-          "text": "Velvet",
-          "normalized": "velvet",
-          "start": 45,
-          "end": 51,
-          "label": "B-color"
-        },
-        {
-          "text": "Violet",
-          "normalized": "violet",
-          "start": 52,
-          "end": 58,
-          "label": "I-color"
-        },
-        {
-          "text": "Heather",
-          "normalized": "heather",
-          "start": 59,
-          "end": 66,
-          "label": "I-color"
-        },
-        {
-          "text": "available",
-          "normalized": "available",
-          "start": 67,
-          "end": 76,
-          "label": "B-availability"
-        }
-      ]
-    },
-    {
-      "query": "please show me shoe waterproof size extra large over €168 include sold out too",
-      "template": "please",
-      "tokens": [
-        {
-          "text": "please",
-          "normalized": "please",
-          "start": 0,
-          "end": 6,
-          "label": "O"
-        },
-        {
-          "text": "show",
-          "normalized": "show",
-          "start": 7,
-          "end": 11,
-          "label": "O"
-        },
-        {
-          "text": "me",
-          "normalized": "me",
-          "start": 12,
-          "end": 14,
-          "label": "O"
-        },
-        {
-          "text": "shoe",
-          "normalized": "shoe",
-          "start": 15,
-          "end": 19,
-          "label": "B-category"
-        },
-        {
-          "text": "waterproof",
-          "normalized": "waterproof",
-          "start": 20,
-          "end": 30,
-          "label": "B-feature"
-        },
-        {
-          "text": "size",
-          "normalized": "size",
-          "start": 31,
-          "end": 35,
-          "label": "O"
-        },
-        {
-          "text": "extra",
-          "normalized": "extra",
-          "start": 36,
-          "end": 41,
-          "label": "B-size"
-        },
-        {
-          "text": "large",
-          "normalized": "large",
-          "start": 42,
-          "end": 47,
-          "label": "I-size"
-        },
-        {
-          "text": "over",
-          "normalized": "over",
-          "start": 48,
-          "end": 52,
-          "label": "B-price"
-        },
-        {
-          "text": "€",
-          "normalized": "€",
-          "start": 53,
-          "end": 54,
-          "label": "I-price"
-        },
-        {
-          "text": "168",
-          "normalized": "168",
-          "start": 54,
-          "end": 57,
-          "label": "I-price"
-        },
-        {
-          "text": "include",
-          "normalized": "include",
-          "start": 58,
-          "end": 65,
-          "label": "B-availability"
-        },
-        {
-          "text": "sold",
-          "normalized": "sold",
-          "start": 66,
-          "end": 70,
-          "label": "I-availability"
-        },
-        {
-          "text": "out",
-          "normalized": "out",
-          "start": 71,
-          "end": 74,
-          "label": "I-availability"
-        },
-        {
-          "text": "too",
-          "normalized": "too",
-          "start": 75,
-          "end": 78,
-          "label": "I-availability"
-        }
-      ]
-    }
-  ],
-  "test": [
-    {
-      "query": "please i would like Bourbon quick-drying short size 28 for female at most €88",
-      "template": "would-like",
-      "tokens": [
-        {
-          "text": "please",
-          "normalized": "please",
-          "start": 0,
-          "end": 6,
-          "label": "O"
-        },
-        {
-          "text": "i",
-          "normalized": "i",
-          "start": 7,
-          "end": 8,
-          "label": "O"
-        },
-        {
-          "text": "would",
-          "normalized": "would",
-          "start": 9,
-          "end": 14,
-          "label": "O"
-        },
-        {
-          "text": "like",
-          "normalized": "like",
-          "start": 15,
-          "end": 19,
-          "label": "O"
-        },
-        {
-          "text": "Bourbon",
-          "normalized": "bourbon",
-          "start": 20,
-          "end": 27,
-          "label": "B-color"
-        },
-        {
-          "text": "quick-drying",
-          "normalized": "quick-drying",
-          "start": 28,
-          "end": 40,
-          "label": "B-feature"
-        },
-        {
-          "text": "short",
-          "normalized": "short",
-          "start": 41,
+          "text": "ACCESSORY",
+          "normalized": "accessory",
+          "start": 37,
           "end": 46,
           "label": "B-category"
         },
         {
-          "text": "size",
-          "normalized": "size",
+          "text": "XXS",
+          "normalized": "xxs",
           "start": 47,
-          "end": 51,
-          "label": "O"
-        },
-        {
-          "text": "28",
-          "normalized": "28",
-          "start": 52,
-          "end": 54,
+          "end": 50,
           "label": "B-size"
-        },
+        }
+      ],
+      "styleId": "s6-wordmark-mizu-water-bottle-black",
+      "expected": {
+        "categories": [
+          "accessory"
+        ],
+        "genders": [
+          "womens"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "black"
+          }
+        ],
+        "sizes": [
+          "XXS"
+        ],
+        "materials": [
+          "stainless-steel"
+        ]
+      },
+      "unsupported": false
+    },
+    {
+      "query": "hey can you find some WOMENS BLACK MADE OF STAINLESS-STEEL ACCESSORY , XXS , thanks.",
+      "template": "compact",
+      "tokens": [
         {
-          "text": "for",
-          "normalized": "for",
-          "start": 55,
-          "end": 58,
+          "text": "hey",
+          "normalized": "hey",
+          "start": 0,
+          "end": 3,
           "label": "O"
         },
         {
-          "text": "female",
-          "normalized": "female",
-          "start": 59,
-          "end": 65,
+          "text": "can",
+          "normalized": "can",
+          "start": 4,
+          "end": 7,
+          "label": "O"
+        },
+        {
+          "text": "you",
+          "normalized": "you",
+          "start": 8,
+          "end": 11,
+          "label": "O"
+        },
+        {
+          "text": "find",
+          "normalized": "find",
+          "start": 12,
+          "end": 16,
+          "label": "O"
+        },
+        {
+          "text": "some",
+          "normalized": "some",
+          "start": 17,
+          "end": 21,
+          "label": "O"
+        },
+        {
+          "text": "WOMENS",
+          "normalized": "womens",
+          "start": 22,
+          "end": 28,
           "label": "B-gender"
         },
         {
-          "text": "at",
-          "normalized": "at",
-          "start": 66,
+          "text": "BLACK",
+          "normalized": "black",
+          "start": 29,
+          "end": 34,
+          "label": "B-color"
+        },
+        {
+          "text": "MADE",
+          "normalized": "made",
+          "start": 35,
+          "end": 39,
+          "label": "O"
+        },
+        {
+          "text": "OF",
+          "normalized": "of",
+          "start": 40,
+          "end": 42,
+          "label": "O"
+        },
+        {
+          "text": "STAINLESS-STEEL",
+          "normalized": "stainless-steel",
+          "start": 43,
+          "end": 58,
+          "label": "B-material"
+        },
+        {
+          "text": "ACCESSORY",
+          "normalized": "accessory",
+          "start": 59,
           "end": 68,
+          "label": "B-category"
+        },
+        {
+          "text": ",",
+          "normalized": ",",
+          "start": 69,
+          "end": 70,
+          "label": "O"
+        },
+        {
+          "text": "XXS",
+          "normalized": "xxs",
+          "start": 71,
+          "end": 74,
+          "label": "B-size"
+        },
+        {
+          "text": ",",
+          "normalized": ",",
+          "start": 75,
+          "end": 76,
+          "label": "O"
+        },
+        {
+          "text": "thanks",
+          "normalized": "thanks",
+          "start": 77,
+          "end": 83,
+          "label": "O"
+        },
+        {
+          "text": ".",
+          "normalized": ".",
+          "start": 83,
+          "end": 84,
+          "label": "O"
+        }
+      ],
+      "styleId": "s6-wordmark-mizu-water-bottle-black",
+      "expected": {
+        "categories": [
+          "accessory"
+        ],
+        "genders": [
+          "womens"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "black"
+          }
+        ],
+        "sizes": [
+          "XXS"
+        ],
+        "materials": [
+          "stainless-steel"
+        ]
+      },
+      "unsupported": false
+    },
+    {
+      "query": "mens polypropylene and carbon fiber accessories size extra extra large up to $105.50",
+      "template": "compact",
+      "tokens": [
+        {
+          "text": "mens",
+          "normalized": "mens",
+          "start": 0,
+          "end": 4,
+          "label": "B-gender"
+        },
+        {
+          "text": "polypropylene",
+          "normalized": "polypropylene",
+          "start": 5,
+          "end": 18,
+          "label": "B-material"
+        },
+        {
+          "text": "and",
+          "normalized": "and",
+          "start": 19,
+          "end": 22,
+          "label": "O"
+        },
+        {
+          "text": "carbon",
+          "normalized": "carbon",
+          "start": 23,
+          "end": 29,
+          "label": "B-material"
+        },
+        {
+          "text": "fiber",
+          "normalized": "fiber",
+          "start": 30,
+          "end": 35,
+          "label": "I-material"
+        },
+        {
+          "text": "accessories",
+          "normalized": "accessories",
+          "start": 36,
+          "end": 47,
+          "label": "B-category"
+        },
+        {
+          "text": "size",
+          "normalized": "size",
+          "start": 48,
+          "end": 52,
+          "label": "O"
+        },
+        {
+          "text": "extra",
+          "normalized": "extra",
+          "start": 53,
+          "end": 58,
+          "label": "B-size"
+        },
+        {
+          "text": "extra",
+          "normalized": "extra",
+          "start": 59,
+          "end": 64,
+          "label": "I-size"
+        },
+        {
+          "text": "large",
+          "normalized": "large",
+          "start": 65,
+          "end": 70,
+          "label": "I-size"
+        },
+        {
+          "text": "up",
+          "normalized": "up",
+          "start": 71,
+          "end": 73,
           "label": "B-price"
         },
         {
-          "text": "most",
-          "normalized": "most",
-          "start": 69,
-          "end": 73,
-          "label": "I-price"
-        },
-        {
-          "text": "€",
-          "normalized": "€",
+          "text": "to",
+          "normalized": "to",
           "start": 74,
-          "end": 75,
+          "end": 76,
           "label": "I-price"
         },
         {
-          "text": "88",
-          "normalized": "88",
-          "start": 75,
-          "end": 77,
+          "text": "$",
+          "normalized": "$",
+          "start": 77,
+          "end": 78,
+          "label": "I-price"
+        },
+        {
+          "text": "105.50",
+          "normalized": "105.50",
+          "start": 78,
+          "end": 84,
           "label": "I-price"
         }
-      ]
-    },
+      ],
+      "styleId": "vuori-pickleball-paddle",
+      "expected": {
+        "categories": [
+          "accessory"
+        ],
+        "genders": [
+          "mens"
+        ],
+        "sizes": [
+          "XXL"
+        ],
+        "price": {
+          "currency": "USD",
+          "max": {
+            "amountMinor": 10550,
+            "inclusive": true
+          }
+        },
+        "materials": [
+          "polypropylene",
+          "carbon-fiber"
+        ]
+      },
+      "unsupported": false
+    }
+  ],
+  "validation": [
     {
-      "query": "i would like Ink Heather caps",
-      "template": "would-like",
+      "query": "i want jackets polyester between $30 and $141",
+      "template": "please",
       "tokens": [
         {
           "text": "i",
@@ -473,41 +359,606 @@
           "label": "O"
         },
         {
-          "text": "would",
-          "normalized": "would",
+          "text": "want",
+          "normalized": "want",
           "start": 2,
-          "end": 7,
+          "end": 6,
           "label": "O"
         },
         {
-          "text": "like",
-          "normalized": "like",
-          "start": 8,
+          "text": "jackets",
+          "normalized": "jackets",
+          "start": 7,
+          "end": 14,
+          "label": "B-category"
+        },
+        {
+          "text": "polyester",
+          "normalized": "polyester",
+          "start": 15,
+          "end": 24,
+          "label": "B-material"
+        },
+        {
+          "text": "between",
+          "normalized": "between",
+          "start": 25,
+          "end": 32,
+          "label": "B-price"
+        },
+        {
+          "text": "$",
+          "normalized": "$",
+          "start": 33,
+          "end": 34,
+          "label": "I-price"
+        },
+        {
+          "text": "30",
+          "normalized": "30",
+          "start": 34,
+          "end": 36,
+          "label": "I-price"
+        },
+        {
+          "text": "and",
+          "normalized": "and",
+          "start": 37,
+          "end": 40,
+          "label": "I-price"
+        },
+        {
+          "text": "$",
+          "normalized": "$",
+          "start": 41,
+          "end": 42,
+          "label": "I-price"
+        },
+        {
+          "text": "141",
+          "normalized": "141",
+          "start": 42,
+          "end": 45,
+          "label": "I-price"
+        }
+      ],
+      "styleId": "aspen-full-zip-jacket",
+      "expected": {
+        "categories": [
+          "jacket"
+        ],
+        "price": {
+          "currency": "USD",
+          "min": {
+            "amountMinor": 3000,
+            "inclusive": true
+          },
+          "max": {
+            "amountMinor": 14100,
+            "inclusive": true
+          }
+        },
+        "materials": [
+          "polyester"
+        ]
+      },
+      "unsupported": false
+    },
+    {
+      "query": "please find me i want jackets polyester between 30 USD and 141 USD ?",
+      "template": "please",
+      "tokens": [
+        {
+          "text": "please",
+          "normalized": "please",
+          "start": 0,
+          "end": 6,
+          "label": "O"
+        },
+        {
+          "text": "find",
+          "normalized": "find",
+          "start": 7,
+          "end": 11,
+          "label": "O"
+        },
+        {
+          "text": "me",
+          "normalized": "me",
+          "start": 12,
+          "end": 14,
+          "label": "O"
+        },
+        {
+          "text": "i",
+          "normalized": "i",
+          "start": 15,
+          "end": 16,
+          "label": "O"
+        },
+        {
+          "text": "want",
+          "normalized": "want",
+          "start": 17,
+          "end": 21,
+          "label": "O"
+        },
+        {
+          "text": "jackets",
+          "normalized": "jackets",
+          "start": 22,
+          "end": 29,
+          "label": "B-category"
+        },
+        {
+          "text": "polyester",
+          "normalized": "polyester",
+          "start": 30,
+          "end": 39,
+          "label": "B-material"
+        },
+        {
+          "text": "between",
+          "normalized": "between",
+          "start": 40,
+          "end": 47,
+          "label": "B-price"
+        },
+        {
+          "text": "30",
+          "normalized": "30",
+          "start": 48,
+          "end": 50,
+          "label": "I-price"
+        },
+        {
+          "text": "USD",
+          "normalized": "usd",
+          "start": 51,
+          "end": 54,
+          "label": "I-price"
+        },
+        {
+          "text": "and",
+          "normalized": "and",
+          "start": 55,
+          "end": 58,
+          "label": "I-price"
+        },
+        {
+          "text": "141",
+          "normalized": "141",
+          "start": 59,
+          "end": 62,
+          "label": "I-price"
+        },
+        {
+          "text": "USD",
+          "normalized": "usd",
+          "start": 63,
+          "end": 66,
+          "label": "I-price"
+        },
+        {
+          "text": "?",
+          "normalized": "?",
+          "start": 67,
+          "end": 68,
+          "label": "O"
+        }
+      ],
+      "styleId": "aspen-full-zip-jacket",
+      "expected": {
+        "categories": [
+          "jacket"
+        ],
+        "price": {
+          "currency": "USD",
+          "min": {
+            "amountMinor": 3000,
+            "inclusive": true
+          },
+          "max": {
+            "amountMinor": 14100,
+            "inclusive": true
+          }
+        },
+        "materials": [
+          "polyester"
+        ]
+      },
+      "unsupported": false
+    },
+    {
+      "query": "i want button-down polyester extra extra small under £76",
+      "template": "please",
+      "tokens": [
+        {
+          "text": "i",
+          "normalized": "i",
+          "start": 0,
+          "end": 1,
+          "label": "O"
+        },
+        {
+          "text": "want",
+          "normalized": "want",
+          "start": 2,
+          "end": 6,
+          "label": "O"
+        },
+        {
+          "text": "button-down",
+          "normalized": "button-down",
+          "start": 7,
+          "end": 18,
+          "label": "B-category"
+        },
+        {
+          "text": "polyester",
+          "normalized": "polyester",
+          "start": 19,
+          "end": 28,
+          "label": "B-material"
+        },
+        {
+          "text": "extra",
+          "normalized": "extra",
+          "start": 29,
+          "end": 34,
+          "label": "B-size"
+        },
+        {
+          "text": "extra",
+          "normalized": "extra",
+          "start": 35,
+          "end": 40,
+          "label": "I-size"
+        },
+        {
+          "text": "small",
+          "normalized": "small",
+          "start": 41,
+          "end": 46,
+          "label": "I-size"
+        },
+        {
+          "text": "under",
+          "normalized": "under",
+          "start": 47,
+          "end": 52,
+          "label": "B-price"
+        },
+        {
+          "text": "£",
+          "normalized": "£",
+          "start": 53,
+          "end": 54,
+          "label": "I-price"
+        },
+        {
+          "text": "76",
+          "normalized": "76",
+          "start": 54,
+          "end": 56,
+          "label": "I-price"
+        }
+      ],
+      "styleId": "short-sleeve-plaid-button-down",
+      "expected": {
+        "categories": [
+          "shirt"
+        ],
+        "sizes": [
+          "XXS"
+        ],
+        "price": {
+          "currency": "GBP",
+          "max": {
+            "amountMinor": 7600,
+            "inclusive": false
+          }
+        },
+        "materials": [
+          "polyester"
+        ]
+      },
+      "unsupported": false
+    }
+  ],
+  "test": [
+    {
+      "query": "GIFT IDEAS BOARDSHORTS WOMEN'S UNDER £222 RECYCLED CONTENT",
+      "template": "would-like",
+      "tokens": [
+        {
+          "text": "GIFT",
+          "normalized": "gift",
+          "start": 0,
+          "end": 4,
+          "label": "B-gift"
+        },
+        {
+          "text": "IDEAS",
+          "normalized": "ideas",
+          "start": 5,
+          "end": 10,
+          "label": "I-gift"
+        },
+        {
+          "text": "BOARDSHORTS",
+          "normalized": "boardshorts",
+          "start": 11,
+          "end": 22,
+          "label": "B-category"
+        },
+        {
+          "text": "WOMEN'S",
+          "normalized": "women's",
+          "start": 23,
+          "end": 30,
+          "label": "B-gender"
+        },
+        {
+          "text": "UNDER",
+          "normalized": "under",
+          "start": 31,
+          "end": 36,
+          "label": "B-price"
+        },
+        {
+          "text": "£",
+          "normalized": "£",
+          "start": 37,
+          "end": 38,
+          "label": "I-price"
+        },
+        {
+          "text": "222",
+          "normalized": "222",
+          "start": 38,
+          "end": 41,
+          "label": "I-price"
+        },
+        {
+          "text": "RECYCLED",
+          "normalized": "recycled",
+          "start": 42,
+          "end": 50,
+          "label": "B-feature"
+        },
+        {
+          "text": "CONTENT",
+          "normalized": "content",
+          "start": 51,
+          "end": 58,
+          "label": "I-feature"
+        }
+      ],
+      "styleId": "cruise-boardshort",
+      "expected": {
+        "categories": [
+          "boardshorts"
+        ],
+        "genders": [
+          "womens"
+        ],
+        "price": {
+          "currency": "GBP",
+          "max": {
+            "amountMinor": 22200,
+            "inclusive": false
+          }
+        },
+        "gift": true,
+        "features": [
+          "recycled-content"
+        ]
+      },
+      "unsupported": false
+    },
+    {
+      "query": "I need a few GIFT IDEAS BOARDSHORTS WOMEN'S UNDER 222 £ RECYCLED CONTENT ?",
+      "template": "would-like",
+      "tokens": [
+        {
+          "text": "I",
+          "normalized": "i",
+          "start": 0,
+          "end": 1,
+          "label": "O"
+        },
+        {
+          "text": "need",
+          "normalized": "need",
+          "start": 2,
+          "end": 6,
+          "label": "O"
+        },
+        {
+          "text": "a",
+          "normalized": "a",
+          "start": 7,
+          "end": 8,
+          "label": "O"
+        },
+        {
+          "text": "few",
+          "normalized": "few",
+          "start": 9,
           "end": 12,
           "label": "O"
         },
         {
-          "text": "Ink",
-          "normalized": "ink",
+          "text": "GIFT",
+          "normalized": "gift",
           "start": 13,
-          "end": 16,
-          "label": "B-color"
+          "end": 17,
+          "label": "B-gift"
         },
         {
-          "text": "Heather",
-          "normalized": "heather",
-          "start": 17,
+          "text": "IDEAS",
+          "normalized": "ideas",
+          "start": 18,
+          "end": 23,
+          "label": "I-gift"
+        },
+        {
+          "text": "BOARDSHORTS",
+          "normalized": "boardshorts",
+          "start": 24,
+          "end": 35,
+          "label": "B-category"
+        },
+        {
+          "text": "WOMEN'S",
+          "normalized": "women's",
+          "start": 36,
+          "end": 43,
+          "label": "B-gender"
+        },
+        {
+          "text": "UNDER",
+          "normalized": "under",
+          "start": 44,
+          "end": 49,
+          "label": "B-price"
+        },
+        {
+          "text": "222",
+          "normalized": "222",
+          "start": 50,
+          "end": 53,
+          "label": "I-price"
+        },
+        {
+          "text": "£",
+          "normalized": "£",
+          "start": 54,
+          "end": 55,
+          "label": "I-price"
+        },
+        {
+          "text": "RECYCLED",
+          "normalized": "recycled",
+          "start": 56,
+          "end": 64,
+          "label": "B-feature"
+        },
+        {
+          "text": "CONTENT",
+          "normalized": "content",
+          "start": 65,
+          "end": 72,
+          "label": "I-feature"
+        },
+        {
+          "text": "?",
+          "normalized": "?",
+          "start": 73,
+          "end": 74,
+          "label": "O"
+        }
+      ],
+      "styleId": "cruise-boardshort",
+      "expected": {
+        "categories": [
+          "boardshorts"
+        ],
+        "genders": [
+          "womens"
+        ],
+        "price": {
+          "currency": "GBP",
+          "max": {
+            "amountMinor": 22200,
+            "inclusive": false
+          }
+        },
+        "gift": true,
+        "features": [
+          "recycled-content"
+        ]
+      },
+      "unsupported": false
+    },
+    {
+      "query": "MADE FROM ELASTANE SHIRT SIZE 3XL MEN",
+      "template": "would-like",
+      "tokens": [
+        {
+          "text": "MADE",
+          "normalized": "made",
+          "start": 0,
+          "end": 4,
+          "label": "O"
+        },
+        {
+          "text": "FROM",
+          "normalized": "from",
+          "start": 5,
+          "end": 9,
+          "label": "O"
+        },
+        {
+          "text": "ELASTANE",
+          "normalized": "elastane",
+          "start": 10,
+          "end": 18,
+          "label": "B-material"
+        },
+        {
+          "text": "SHIRT",
+          "normalized": "shirt",
+          "start": 19,
           "end": 24,
-          "label": "I-color"
+          "label": "B-category"
         },
         {
-          "text": "caps",
-          "normalized": "caps",
+          "text": "SIZE",
+          "normalized": "size",
           "start": 25,
           "end": 29,
-          "label": "B-category"
+          "label": "O"
+        },
+        {
+          "text": "3",
+          "normalized": "3",
+          "start": 30,
+          "end": 31,
+          "label": "B-size"
+        },
+        {
+          "text": "XL",
+          "normalized": "xl",
+          "start": 31,
+          "end": 33,
+          "label": "I-size"
+        },
+        {
+          "text": "MEN",
+          "normalized": "men",
+          "start": 34,
+          "end": 37,
+          "label": "B-gender"
         }
-      ]
+      ],
+      "styleId": "short-sleeve-bridge-button-down",
+      "expected": {
+        "categories": [
+          "shirt"
+        ],
+        "genders": [
+          "mens"
+        ],
+        "sizes": [
+          "3XL"
+        ],
+        "materials": [
+          "elastane"
+        ]
+      },
+      "unsupported": false
     }
   ]
 }
