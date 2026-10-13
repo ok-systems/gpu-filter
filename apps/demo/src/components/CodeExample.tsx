@@ -50,7 +50,7 @@ export function CodeExample({
   }
   return (
     <section className="code-section narrow" aria-labelledby="use-title">
-      <h2 id="use-title">Use It in Your Code</h2>
+      <h2 id="use-title">Avalialbe as a React Hook</h2>
       <p className="section-copy">
         Pass a phrase and choose a backend. Get structured filters,
         <br className="desktop-break" /> source spans, and diagnostics back.
