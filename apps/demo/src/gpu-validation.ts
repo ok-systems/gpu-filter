@@ -9,6 +9,8 @@ interface Data {
   parity: { query: string; tokenIds: number[]; logits: number[][]; labelIds: number[] }[];
   queries: { id: string; query: string; expected: ParseResult }[];
   colors: string[];
+  priceQueries: { id: string; query: string; shouldAccept: boolean; expectedFilters?: unknown }[];
+  phrasingQueries: { id: string; query: string; shouldAccept: boolean; expectedFilters?: unknown }[];
   listQueries: { id: string; query: string; shouldAccept: boolean; expectedFilters?: unknown }[];
   conversationQueries: { id: string; query: string; shouldAccept: boolean; expectedFilters?: unknown }[];
   tagQueries: { id: string; query: string; shouldAccept: boolean; expectedFilters?: unknown }[];
@@ -126,6 +128,26 @@ button.addEventListener("click", async () => {
         require(same({status:actual.status,filters:actual.filters,diagnostics:actual.diagnostics,spans:actual.spans},{status:reference.status,filters:reference.filters,diagnostics:reference.diagnostics,spans:reference.spans}), "Long list CPU/GPU disagreement");
       }
     });
+    let phrasingExact = 0, phrasingBlocked = 0;
+    await check("Frozen v5 phrasing queries: neutral words, punctuation, currency wording and rejection", async () => {
+      for (const fixture of data.phrasingQueries) {
+        const [actual, reference] = await Promise.all([parse(fixture.query,{backend:"webgpu"}),parse(fixture.query,{backend:"cpu"})]);
+        require(actual.backend === "webgpu", "Phrasing query did not run on GPU");
+        require(same({status:actual.status,filters:actual.filters,diagnostics:actual.diagnostics,spans:actual.spans},{status:reference.status,filters:reference.filters,diagnostics:reference.diagnostics,spans:reference.spans}), `Phrasing GPU/CPU disagreement: ${fixture.query}`);
+        if (fixture.shouldAccept) {require(actual.status === "ok" && same(actual.filters,fixture.expectedFilters),`Phrasing filters: ${fixture.query}`); phrasingExact++;}
+        else {require(actual.status === "needs-clarification", `Phrasing safety: ${fixture.query}`); phrasingBlocked++;}
+      }
+    });
+    let priceExact = 0, priceBlocked = 0;
+    await check("Price suites: two-sided bounds, paraphrases, packed ranges and guarded OR/negation", async () => {
+      for (const fixture of data.priceQueries) {
+        const [actual,reference]=await Promise.all([parse(fixture.query,{backend:"webgpu"}),parse(fixture.query,{backend:"cpu"})]);
+        require(actual.backend === "webgpu", "Price query did not run on GPU");
+        require(same({status:actual.status,filters:actual.filters,diagnostics:actual.diagnostics,spans:actual.spans},{status:reference.status,filters:reference.filters,diagnostics:reference.diagnostics,spans:reference.spans}), `Price GPU/CPU disagreement: ${fixture.query}`);
+        if(fixture.shouldAccept){require(actual.status === "ok" && same(actual.filters,fixture.expectedFilters),`Price filters: ${fixture.query}`);priceExact++;}
+        else{require(actual.status === "needs-clarification",`Unsafe price accepted: ${fixture.query}`);priceBlocked++;}
+      }
+    });
     await check("Empty/oversized queries are rejected before GPU initialization/inference", async () => {
       for (const query of ["", Array(129).fill("black").join(" ")]) {
         const result = await parse(query, { backend: "webgpu" });
@@ -150,10 +172,12 @@ button.addEventListener("click", async () => {
       conversationalQueries: {total:data.conversationQueries.length, gpuCpuOutputMatches:data.conversationQueries.length, exactAccepted:conversationExact, unsupportedBlocked:conversationBlocked, incorrectAccepted:0},
       facetListQueries: {total:data.listQueries.length, gpuCpuOutputMatches:data.listQueries.length, exactAccepted:listExact, unsupportedBlocked:listBlocked, incorrectAccepted:0},
       extendedLists: {total:3, gpuCpuOutputMatches:3, allExact:true},
+      phrasingQueries: {total:data.phrasingQueries.length,gpuCpuOutputMatches:data.phrasingQueries.length,exactAccepted:phrasingExact,unsupportedBlocked:phrasingBlocked,incorrectAccepted:0},
+      priceQueries:{total:data.priceQueries.length,gpuCpuOutputMatches:data.priceQueries.length,exactAccepted:priceExact,unsupportedBlocked:priceBlocked,incorrectAccepted:0},
       limitations: ["Single browser/adapter validation; not a portability or performance benchmark.", "Synthetic training coverage gaps remain; GPU does not improve model accuracy.", "Device recreation tested with explicit disposal, not a real driver failure."],
     };
     reportElement.textContent = JSON.stringify(report, null, 2);
-    status.textContent = `Passed ${checks.length} checks. GPU/CPU outputs agree on all ${data.queries.length + data.tagQueries.length + data.conversationQueries.length + data.listQueries.length} development queries.`;
+    status.textContent = `Passed ${checks.length} checks. GPU/CPU outputs agree on all ${data.queries.length + data.tagQueries.length + data.conversationQueries.length + data.listQueries.length + data.phrasingQueries.length + data.priceQueries.length} development queries.`;
   } catch (error) {
     status.textContent = "Validation did not pass.";
     reportElement.textContent = JSON.stringify({ passed: false, error: error instanceof Error ? error.message : String(error) }, null, 2);

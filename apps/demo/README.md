@@ -13,8 +13,8 @@ Open `http://127.0.0.1:5173/`. `npm run build:demo` produces the static site in
 ## Boundaries
 
 The active demo uses the 753-style expanded source capture and joins the derived
-gift/material labels at build time. Default query: `Red, white or grey pants under $200`,
-running v0.4.0 on WebGPU. Material presence includes blends/components; qualifiers
+gift/material labels at build time. Default query: `Please find grey pants over $50 but under $200, thanks.`,
+running v0.6.1 on WebGPU. Material presence includes blends/components; qualifiers
 such as exact percentages or mandatory blends require clarification.
 
 - `src/main.ts`: DOM rendering, local submission, cards, examples, pagination,
@@ -51,3 +51,9 @@ blending sizes across colors. Twelve cards render initially; "Show more" reveals
 the next twelve.
 
 Conversational grammar and current evaluation: `docs/facet-lists.md`.
+
+V5 neutral-word/punctuation/currency training: `training/v5.md`. The validation
+page also checks the frozen 60-query phrasing suite.
+
+Explicit price grammar and bounds: `training/v6.md`. GPU validation includes both
+price suites, with independent and regression provenance in the benchmark area.

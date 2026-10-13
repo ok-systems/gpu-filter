@@ -15,7 +15,7 @@ data/vuori-catalogue/expanded/ Expanded source capture and derived gift/material
 data/training/              Synthetic dataset manifest and labeled samples
 training/                   Dataset generator and offline PyTorch trainer
 models/tiny-filter-v1/      Learned weights, tensor contract, parity, and report
-models/tiny-filter-v4/      Active facet-list model; v1/v2/v3 retained for comparison
+models/tiny-filter-v6.1/    Active price model; earlier versions retained for comparison
 packages/core/src/          Shared filter types, validation, and pure matcher
 packages/catalog-vuori/src/ Source-specific catalog adapter and field mappings
 packages/tokenizer/src/     Text tokens, normalization, and original offsets
@@ -144,3 +144,13 @@ Fresh query evaluation: `npm run benchmark:queries`. See
 [benchmark findings](benchmarks/query-understanding/analysis.md) and
 [directory boundaries](benchmarks/README.md). Training targets, app code and
 benchmark targets/results stay in separate areas.
+
+V5 phrasing improvements: [training notes](training/v5.md) and
+[regression/fresh evaluation](benchmarks/query-understanding/v5-analysis.md).
+For the active candidate use `npm run benchmark:queries -- --candidate=0.5.0`;
+for the untouched phrasing suite use `npm run benchmark:queries -- --suite=phrasing-v2`.
+
+Explicit price comparisons and ranges: [training/grammar](training/v6.md),
+[regression and untouched evaluation](benchmarks/query-understanding/v6-analysis.md).
+Active regression command: `npm run benchmark:queries -- --candidate=0.6.1`.
+Untouched price check: `npm run benchmark:queries -- --suite=prices-v2`.

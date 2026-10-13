@@ -50,8 +50,9 @@ identical facets are deduplicated. Adjacent colors/categories joined with OR or 
 use `materialsAny` for alternatives and `materials` for required values. Other repeated facets
 require clarification. Multiple features and materials are supported as AND.
 
-Different price clauses such as “over $50 under $100” currently produce a
-conflict; use “between $50 and $100” for a range. The parser does not interpret
+Unconnected price clauses such as “over $50 under $100” produce a conflict.
+Complementary bounds joined with AND/BUT and explicit price paraphrases are
+supported; see `training/v6.md`. The parser does not interpret
 product names, fuzzy spelling, arbitrary synonyms, ratings, activities, shoe
 size systems, or every possible natural-language operator. The lexicon can be
 extended independently of the matcher.

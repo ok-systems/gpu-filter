@@ -36,3 +36,15 @@ test("exact-colour supplement is frozen separately with valid targets",()=>{
  assert.equal(suite.cases.length,10);assert.equal(manifest.overlapAudit.exactOverlaps,0);
  assert.equal(manifest.baselineModel.weightsSha256,'dee959664bcf46064f0dd12c98f01d41c350500f0d0e8af89874d094d51e4896');
 });
+test('new phrasing targets are frozen separately before candidate inference',()=>{
+ const text=readFileSync(new URL('./suites/phrasing-v2.json',import.meta.url),'utf8');
+ const manifest=JSON.parse(readFileSync(new URL('./suites/phrasing-v2.manifest.json',import.meta.url),'utf8'));
+ assert.equal(sha(text),manifest.sha256);assert.equal(validateSuite(JSON.parse(text)).cases.length,60);
+ assert.equal(manifest.overlapAudit.exactOverlaps,0);assert.equal(manifest.baselineModel.version,'0.5.0');
+});
+test('price suites preserve separate first-candidate and corrected-model freeze records',()=>{
+ for(const [id,version,count] of [['prices-v1','0.6.0',60],['prices-v2','0.6.1',30]] as const){
+  const text=readFileSync(new URL(`./suites/${id}.json`,import.meta.url),'utf8');const manifest=JSON.parse(readFileSync(new URL(`./suites/${id}.manifest.json`,import.meta.url),'utf8'));
+  assert.equal(sha(text),manifest.sha256);assert.equal(validateSuite(JSON.parse(text)).cases.length,count);assert.equal(manifest.baselineModel.version,version);assert.equal(manifest.overlapAudit.exactOverlaps,0);
+ }
+});

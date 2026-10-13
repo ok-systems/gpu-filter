@@ -1,0 +1,215 @@
+{
+  "suite": "50 handwritten development queries; excluded from training; decoder validation suite, not a blind generalization claim",
+  "model": {
+    "id": "tiny-filter",
+    "version": "0.6.1",
+    "weightsSha256": "abf9e74bf86b87e67d763263ed42e80341647e4b68cc40fa2284f0bdfa2f8297"
+  },
+  "confidenceThreshold": 0.8,
+  "total": 50,
+  "supported": 41,
+  "unsupported": 9,
+  "supportedAcceptedWithExactFilters": 40,
+  "supportedBlocked": 1,
+  "supportedWrongAccepted": 0,
+  "unsupportedBlocked": 9,
+  "unsupportedAccepted": 0,
+  "exactFiltersAndDiagnosticCodes": 44,
+  "maxAbsoluteLogitError": 0.000030517578125,
+  "limitations": [
+    "Confidence threshold is a conservative heuristic; model probabilities are not calibrated.",
+    "Some rules-supported expressions were absent from model training and are rejected.",
+    "Deterministic guards reject unsupported logic and resolve only predicted semantic spans; no rules parser fallback.",
+    "Rejection spans/codes can differ from the rules baseline, particularly unknown terms and unsupported clause scope."
+  ],
+  "failures": [
+    {
+      "id": "query-36",
+      "query": "women's insulated vests",
+      "expectedAccepted": false,
+      "status": "needs-clarification",
+      "filterMatch": true,
+      "issueCodesMatch": false,
+      "expected": {
+        "filters": {
+          "categories": [
+            "vest"
+          ],
+          "genders": [
+            "womens"
+          ]
+        },
+        "issues": [
+          {
+            "code": "unknown-term",
+            "phrase": "insulated"
+          }
+        ]
+      },
+      "actual": {
+        "filters": {
+          "genders": [
+            "womens"
+          ],
+          "categories": [
+            "vest"
+          ]
+        },
+        "diagnosticCodes": [
+          "uncertain-model"
+        ]
+      }
+    },
+    {
+      "id": "query-38",
+      "query": "show sold-out black shorts too",
+      "expectedAccepted": true,
+      "status": "needs-clarification",
+      "filterMatch": false,
+      "issueCodesMatch": false,
+      "expected": {
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ],
+          "availableOnly": false
+        },
+        "issues": []
+      },
+      "actual": {
+        "filters": {
+          "colors": [
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ],
+          "categories": [
+            "shorts"
+          ]
+        },
+        "diagnosticCodes": [
+          "unknown-term"
+        ]
+      }
+    },
+    {
+      "id": "query-43",
+      "query": "jackets that aren't black",
+      "expectedAccepted": false,
+      "status": "needs-clarification",
+      "filterMatch": false,
+      "issueCodesMatch": true,
+      "expected": {
+        "filters": {
+          "categories": [
+            "jacket"
+          ]
+        },
+        "issues": [
+          {
+            "code": "unsupported-negation",
+            "phrase": "aren't black"
+          }
+        ]
+      },
+      "actual": {
+        "filters": {},
+        "diagnosticCodes": [
+          "unsupported-negation"
+        ]
+      }
+    },
+    {
+      "id": "query-44",
+      "query": "leggings without pockets",
+      "expectedAccepted": false,
+      "status": "needs-clarification",
+      "filterMatch": false,
+      "issueCodesMatch": true,
+      "expected": {
+        "filters": {
+          "categories": [
+            "leggings"
+          ]
+        },
+        "issues": [
+          {
+            "code": "unsupported-negation",
+            "phrase": "without pockets"
+          }
+        ]
+      },
+      "actual": {
+        "filters": {},
+        "diagnosticCodes": [
+          "unsupported-negation"
+        ]
+      }
+    },
+    {
+      "id": "query-47",
+      "query": "convert jacket prices to euros",
+      "expectedAccepted": false,
+      "status": "needs-clarification",
+      "filterMatch": false,
+      "issueCodesMatch": true,
+      "expected": {
+        "filters": {
+          "categories": [
+            "jacket"
+          ]
+        },
+        "issues": [
+          {
+            "code": "unsupported-currency-conversion",
+            "phrase": "convert jacket prices to euros"
+          }
+        ]
+      },
+      "actual": {
+        "filters": {},
+        "diagnosticCodes": [
+          "unsupported-currency-conversion"
+        ]
+      }
+    },
+    {
+      "id": "query-49",
+      "query": "Nike jackets",
+      "expectedAccepted": false,
+      "status": "needs-clarification",
+      "filterMatch": true,
+      "issueCodesMatch": false,
+      "expected": {
+        "filters": {
+          "categories": [
+            "jacket"
+          ]
+        },
+        "issues": [
+          {
+            "code": "unknown-term",
+            "phrase": "Nike"
+          }
+        ]
+      },
+      "actual": {
+        "filters": {
+          "categories": [
+            "jacket"
+          ]
+        },
+        "diagnosticCodes": [
+          "uncertain-model"
+        ]
+      }
+    }
+  ]
+}

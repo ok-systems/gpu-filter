@@ -74,3 +74,20 @@ search and is a real issue. The report flags preflight controls separately.
 
 CPU quality results do not establish WebGPU speed or device compatibility. Those
 belong in `benchmarks/performance/`.
+
+## V5 candidate and fresh suite
+
+Use `--candidate=0.5.0` to run shopping-v1 or catalog-colors-v1 as explicit
+regression checks against the active v5 model. Results write to versioned v0.5.0
+folders and cannot overwrite frozen v4 results. `--suite=phrasing-v2` needs no
+candidate override: it was frozen against v5 before inference. See
+[v5-analysis.md](v5-analysis.md). The freeze tool accepts `--model=5` and audits
+v1-v5 generated data; `--audit-only` checks overlap without freezing.
+
+## Price candidates
+
+`--candidate=0.6.1` evaluates older suites as explicit regressions. `--suite=prices-v2`
+selects the untouched corrected-model check without a candidate override. The first
+v6 weights/results and all v5 results remain preserved. The freeze tool accepts
+`--model=6.1` and audits all recorded generated versions through v6.1. See
+[v6-analysis.md](v6-analysis.md).

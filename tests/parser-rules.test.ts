@@ -53,7 +53,7 @@ test("unknown terms are reported in original spelling and position", () => {
 });
 test("repeated bounds and unsupported operators cannot silently overwrite constraints", () => {
   assert.ok(parser.parse("jackets under $100 over $50").issues.some(i => i.code === "conflicting-filters"));
-  assert.ok(parser.parse("jackets less than $100").issues.length > 0);
+  assert.deepEqual(parser.parse("jackets less than $100").filters.price,{currency:"USD",max:{amountMinor:10000,inclusive:false}});
 });
 test("negation masks affected facets; named color alternatives stay exact", () => {
   assert.equal(parser.parse("not waterproof jackets").filters.features, undefined);

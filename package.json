@@ -37,7 +37,13 @@
     "train:model:v4": ".venv/bin/python training/train.py --dataset-dir data/training/v4 --output-dir models/tiny-filter-v4 --version 0.4.0 --epochs 32",
     "evaluate:lists": "node scripts/evaluate-lists.ts",
     "benchmark:queries": "node benchmarks/query-understanding/run.ts",
-    "test:benchmarks": "node --test benchmarks/query-understanding/*.test.ts"
+    "test:benchmarks": "node --test benchmarks/query-understanding/*.test.ts",
+    "generate:training:v5": "node training/generate-v5.ts",
+    "train:model:v5": ".venv/bin/python training/train.py --dataset-dir data/training/v5 --output-dir models/tiny-filter-v5 --version 0.5.0 --epochs 32",
+    "generate:training:v6": "node training/generate-v6.ts",
+    "train:model:v6": ".venv/bin/python training/train.py --dataset-dir data/training/v6 --output-dir models/tiny-filter-v6 --version 0.6.0 --epochs 32",
+    "generate:training:v61": "node training/generate-v61.ts",
+    "train:model:v61": ".venv/bin/python training/train.py --dataset-dir data/training/v6.1 --output-dir models/tiny-filter-v6.1 --version 0.6.1 --epochs 32"
   },
   "devDependencies": {
     "@types/node": "^26.0.0",

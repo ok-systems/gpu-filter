@@ -11,5 +11,5 @@ for (const fixture of fixtures) {
 const report = { suite: "Handwritten gift/material development suite, excluded from training; not a blind generalization study", total: rows.length, supported: rows.filter(r => r.shouldAccept).length,
   supportedExactAccepted: rows.filter(r => r.exactAccepted).length, unsupportedBlocked: rows.filter(r => !r.shouldAccept && r.actual.status !== "ok").length,
   incorrectAccepted: rows.filter(r => r.incorrectAccepted).length, failures: rows.filter(r => r.shouldAccept && !r.exactAccepted || r.incorrectAccepted) };
-if (process.argv.includes("--write")) await writeFile(new URL("../models/tiny-filter-v4/tag-evaluation.json", import.meta.url), JSON.stringify(report, null, 2) + "\n");
+if (process.argv.includes("--write")) await writeFile(new URL("../models/tiny-filter-v6.1/tag-evaluation.json", import.meta.url), JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report, null, 2)); if (report.incorrectAccepted) process.exitCode = 1;

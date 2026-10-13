@@ -1,0 +1,1007 @@
+{
+  "id": "phrasing-v2",
+  "version": 2,
+  "authorship": "Assistant-authored prospective phrasing targets before v5 inference; separate from shopping-v1 findings, not human-labelled real-user traffic",
+  "cases": [
+    {
+      "id": "phrasing-01",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Thanks, please find a few red skirts!",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "red"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-02",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Some grey hoodies, please, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hoodie"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-03",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Can you find any purple socks, please?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "purple"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-04",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Please, I need a few white caps.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hat"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-05",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Hey, some brown trousers please!",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "brown"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-06",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "I would like any blue polo shirts, thanks!",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "polo"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-07",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Find green tanks for me, please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "tank"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "green"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-08",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Could you show a few black skirts, thanks?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "black"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-09",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Any orange shorts, please?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "orange"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-10",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "A few pink tees, please!",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "pink"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-11",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Thanks, some socks below 23.35 dollars please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 2335,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phrasing-12",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Please find coats up to USD 184.75, thanks!",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 18475,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phrasing-13",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Can you show trousers under 146.20 EUR?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "price": {
+            "currency": "EUR",
+            "max": {
+              "amountMinor": 14620,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phrasing-14",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "A few tees below GBP 67.30 please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "price": {
+            "currency": "GBP",
+            "max": {
+              "amountMinor": 6730,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phrasing-15",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "I want socks at most 22.40 pounds, please!",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "price": {
+            "currency": "GBP",
+            "max": {
+              "amountMinor": 2240,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phrasing-16",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Please find some dresses below 136.65 euros.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "dress"
+          ],
+          "price": {
+            "currency": "EUR",
+            "max": {
+              "amountMinor": 13665,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phrasing-17",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Hoodies under USD 121.70, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hoodie"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 12170,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phrasing-18",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Some hats below $34.25, please?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hat"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 3425,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phrasing-19",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Find shorts under 85.15 euro, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shorts"
+          ],
+          "price": {
+            "currency": "EUR",
+            "max": {
+              "amountMinor": 8515,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phrasing-20",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Can I get tees at most 62.80 dollar?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 6280,
+              "inclusive": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phrasing-21",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Thanks, can you find any cotton tees?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "materials": [
+            "cotton"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-22",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Please, I need some wool tops.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "materials": [
+            "wool"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-23",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "A few nylon bags please, thanks!",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "bag"
+          ],
+          "materials": [
+            "nylon"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-24",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Some pants made from linen, please?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "materials": [
+            "linen"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-25",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Please show modal skirts, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "skirt"
+          ],
+          "materials": [
+            "modal"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-26",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "I would like cotton or wool hoodies, please!",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hoodie"
+          ],
+          "materialsAny": [
+            "cotton",
+            "wool"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-27",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Can you find linen, cotton or nylon tops, thanks?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "materialsAny": [
+            "linen",
+            "cotton",
+            "nylon"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-28",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "A few polyester and elastane leggings, please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "leggings"
+          ],
+          "materials": [
+            "polyester",
+            "elastane"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-29",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Some socks with cotton and wool, thanks!",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "materials": [
+            "cotton",
+            "wool"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-30",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Could you find lyocell tops in grey, please?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ],
+          "materials": [
+            "lyocell"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-31",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Some black or white socks, thanks!",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "black"
+            },
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-32",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Please, I need pink, red or purple tanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "tank"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "pink"
+            },
+            {
+              "kind": "group",
+              "value": "red"
+            },
+            {
+              "kind": "group",
+              "value": "purple"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-33",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Thanks, could you find hats or bags below USD 76.45?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "hat",
+            "bag"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 7645,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phrasing-34",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "A few grey jackets for women please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ],
+          "genders": [
+            "womens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-35",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Some men’s blue shirts, thanks!",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ],
+          "genders": [
+            "mens"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-36",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "White socks in size L, please, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "socks"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ],
+          "sizes": [
+            "L"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-37",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Please find size 30 trousers under 149.15 dollars!",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "sizes": [
+            "30"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 14915,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phrasing-38",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Some quick drying tops, please?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "top"
+          ],
+          "features": [
+            "quick-drying"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-39",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "A few waterproof jackets in brown, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "jacket"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "brown"
+            }
+          ],
+          "features": [
+            "waterproof"
+          ]
+        }
+      }
+    },
+    {
+      "id": "phrasing-40",
+      "cohort": "contract",
+      "theme": "neutral-phrasing",
+      "query": "Could you show cotton gifts below 59.35 USD, please?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "gift": true,
+          "materials": [
+            "cotton"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 5935,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "phrasing-41",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Thanks, please show me a few.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-42",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Any products, thanks!",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-43",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Just some, please.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-44",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Please find socks, but not in purple.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-45",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "A few tops without linen, thanks.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-46",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Thanks, show red shirts or white skirts.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-47",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Cotton or silk and wool tops, please!",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-48",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "A few socks below USD 12.345, thanks.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-49",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Please find shorts between 90 euros and 50 euros.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-50",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Some wool-free tops, please.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-51",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Thanks, any organic cotton tops?",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-52",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "A few socks that have exactly 60% wool.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-53",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Some pants below USD 75 or above USD 145.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-54",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Please show shirts rated five stars, thanks.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-55",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Find socks under $20 EUR, please.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-56",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "A few green and red jackets, thanks.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-57",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Please find tops with cotton or inventedfiber.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-58",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Thanks, show only sold-out trousers.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-59",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "Any cheap wool tops, please?",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "phrasing-60",
+      "cohort": "clarify",
+      "theme": "constraint-preservation",
+      "query": "I need purple tops in size M and L, thanks.",
+      "expectation": {
+        "action": "clarify"
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
+import {decodePrice} from "../../parser-price/src/index.ts";
 import { validateFilter } from "../../core/src/schema.ts";
-import type { Category, ColorFilter, EcommerceFilter, Feature, Material, Gender, PriceFilter, QueryIssue } from "../../core/src/types.ts";
+import type { Category, ColorFilter, EcommerceFilter, Feature, Material, Gender, QueryIssue } from "../../core/src/types.ts";
 import type { Prediction } from "../../model-shared/src/index.ts";
 import type { QueryAnalysis, RulesOptions, TokenRole } from "../../parser-rules/src/index.ts";
 import { categoryAliases, colorGroupAliases, featureAliases, giftAliases, materialAliases, filler, genderAliases, sizeAliases } from "../../parser-rules/src/lexicon.ts";
@@ -7,48 +8,10 @@ import { facetLists } from "../../parser-rules/src/facet-lists.ts";
 import { tokenize } from "../../tokenizer/src/index.ts";
 
 const key = (value: string) => tokenize(value).map(t => t.normalized).join(" ");
-const currencies: Record<string, string> = { "$": "USD", usd: "USD", dollars: "USD", dollar: "USD", "€": "EUR", eur: "EUR", euros: "EUR", euro: "EUR", "£": "GBP", gbp: "GBP", pounds: "GBP", pound: "GBP" };
 const noise = new Set([...filler, "hey", "can", "you", "thanks", "products", "items", "options", "made", "from"]);
 const threshold = .8;
 
-/** Exact value interpretation within a model-predicted price span. */
-export function decodePrice(words: readonly string[], defaultCurrency: string): PriceFilter | undefined {
-  let position = 0;
-  function money(): { amountMinor: number; currency?: string } | undefined {
-    let currency = currencies[words[position] ?? ""];
-    if (currency) position++;
-    const number = words[position++];
-    if (!number || !/^\d+(?:,\d{3})*(?:\.\d{1,2})?$/.test(number)) return;
-    const [whole, fraction = ""] = number.replaceAll(",", "").split(".");
-    const amountMinor = Number(whole) * 100 + Number(fraction.padEnd(2, "0"));
-    if (!Number.isSafeInteger(amountMinor)) return;
-    const suffix = currencies[words[position] ?? ""];
-    if (suffix) { position++; if (currency && currency !== suffix) return; currency = suffix; }
-    return { amountMinor, currency };
-  }
-  if (words[0] === "between") {
-    position = 1;
-    const min = money();
-    if (words[position++] !== "and") return;
-    const max = money();
-    if (!min || !max || position !== words.length || min.amountMinor > max.amountMinor || (min.currency && max.currency && min.currency !== max.currency)) return;
-    return { currency: min.currency ?? max.currency ?? defaultCurrency,
-      min: { amountMinor: min.amountMinor, inclusive: true }, max: { amountMinor: max.amountMinor, inclusive: true } };
-  }
-  const operators: [string, "min" | "max" | "exact", boolean][] = [
-    ["under", "max", false], ["below", "max", false], ["over", "min", false], ["above", "min", false],
-    ["at most", "max", true], ["up to", "max", true], ["at least", "min", true], ["exactly", "exact", true],
-  ];
-  const operator = operators.find(([phrase]) => phrase.split(" ").every((w, i) => words[i] === w));
-  if (!operator) return;
-  position = operator[0].split(" ").length;
-  const amount = money();
-  if (!amount || position !== words.length) return;
-  const bound = { amountMinor: amount.amountMinor, inclusive: operator[2] };
-  return { currency: amount.currency ?? defaultCurrency,
-    ...(operator[1] !== "max" ? { min: bound } : {}), ...(operator[1] !== "min" ? { max: bound } : {}) };
-}
-
+export {decodePrice} from "../../parser-price/src/index.ts";
 /** Model labels select spans; this module only resolves/validates those spans. No rules-parser call. */
 export function decodePredictions(query: string, predictions: readonly Prediction[], options: RulesOptions = {}): QueryAnalysis {
   const source = tokenize(query);
@@ -84,11 +47,13 @@ export function decodePredictions(query: string, predictions: readonly Predictio
   for (const group of lists) {
     if (group.mixed || (group.mode === "any" && predictedSpans.filter(s => s.role === group.spans[0]!.role).length !== group.spans.length)) issue("conflicting-filters", group.spans[0]!.start, group.spans.at(-1)!.end);
   }
+  const validPrices=predictedSpans.filter(s=>s.role==="price" && predictions.slice(s.start,s.end).every(p=>p.tokenId!==1&&Number.isFinite(p.confidence)&&p.confidence>=threshold) && decodePrice(predictions.slice(s.start,s.end).map(p=>p.normalized),defaultCurrency));
+  const priceToken=(i:number)=>validPrices.some(s=>s.start<=i&&i<s.end);
   // Unsupported operators are explicit global guards, independent of model confidence/labels.
   let globalRejection = false;
   tokens.forEach((t, i) => {
-    if (["not", "without", "aren't", "isn't", "no", "excluding", "except"].includes(t.normalized)) { issue("unsupported-negation", i, tokens.length); globalRejection = true; }
-    if (t.normalized === "or" && !allowedOr.has(i)) { issue("unsupported-or", Math.max(0, i - 1), tokens.length); globalRejection = true; }
+    if (["not", "without", "aren't", "isn't", "no", "excluding", "except"].includes(t.normalized) && !priceToken(i)) { issue("unsupported-negation", i, tokens.length); globalRejection = true; }
+    if (t.normalized === "or" && !allowedOr.has(i) && !priceToken(i)) { issue("unsupported-or", Math.max(0, i - 1), tokens.length); globalRejection = true; }
     if (t.normalized === "convert") { issue("unsupported-currency-conversion", i, tokens.length); globalRejection = true; }
     if (["cheap", "affordable", "budget", "expensive", "medium-priced"].includes(t.normalized)) issue("subjective-price", i, i + 1);
   });
@@ -107,6 +72,7 @@ export function decodePredictions(query: string, predictions: readonly Predictio
     if (previous?.some(v => JSON.stringify(v) !== JSON.stringify(value))) { issue("conflicting-filters", start, end); return previous; }
     return previous ?? [value];
   };
+  let priceStart:number|undefined,priceEnd=0;
   for (let i = 0; i < predictions.length;) {
     const prediction = predictions[i]!;
     if (problems.some(p => p.start <= prediction.start && p.end >= prediction.end)) { i++; continue; }
@@ -135,8 +101,11 @@ export function decodePredictions(query: string, predictions: readonly Predictio
     } else if (role === "price") {
       const price = decodePrice(words, defaultCurrency);
       if (!price) issue("invalid-price", i, end);
-      else if (f.price) issue("conflicting-filters", i, end);
-      else f.price = price;
+      else if (f.price) {
+        const gap=predictions.slice(priceEnd,i).map(p=>p.normalized).join(" ");
+        const combined=priceStart!==undefined&&["and","but"].includes(gap)?decodePrice(predictions.slice(priceStart,end).map(p=>p.normalized),defaultCurrency):undefined;
+        if(combined){f.price=combined;priceEnd=end;}else issue("conflicting-filters",i,end);
+      } else {f.price=price;priceStart=i;priceEnd=end;}
     } else if (role === "availability") {
       const value = ["available", "in stock"].includes(phraseKey) ? true : ["include sold out too", "include sold-out", "include sold out"].includes(phraseKey) || (["sold-out", "sold out"].includes(phraseKey) && predictions.some(p => ["too", "include", "including"].includes(p.normalized))) ? false : undefined;
       if (value === undefined) issue("unknown-term", i, end);

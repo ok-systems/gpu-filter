@@ -95,5 +95,13 @@ stays independent of the selected parser and its inference runtime.
 The v0.3.0 model added conversational phrasing, socks and adjacent color
 alternatives. See [conversational filters](conversational-filters.md).
 
-The active v0.4.0 model adds lists of colors/categories/materials and the
+The v0.4.0 model added lists of colors/categories/materials and the
 `materialsAny` field for alternatives. See [facet lists](facet-lists.md).
+
+The v0.5.0 model broadened neutral words, punctuation and known currency
+wording. Filler-only rules/auto searches now require clarification. Explicit
+structured empty filters remain valid. See `training/v5.md`.
+
+The active v0.6.1 model supports explicit price paraphrases and complementary
+bounds joined by AND/BUT. Inclusive/exclusive semantics and currency/precision
+checks are documented in `training/v6.md`. Price OR across clauses remains unsupported.
