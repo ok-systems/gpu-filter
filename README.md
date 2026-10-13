@@ -45,3 +45,31 @@ console.log(result.diagnostics);
 console.log(result.spans);
 console.log(result.backend);
 ```
+
+
+```mermaid
+flowchart TD
+    A["Vuori sitemap and product pages"] --> B["Capture data<br/>npm run catalogue:expand"]
+    B --> C["Cached raw data<br/>raw/*.json.gz"]
+    C --> D["Normalize product data<br/>products.json · facets.json"]
+
+    D --> E["Extract gift and material tags<br/>npm run catalogue:tag"]
+    E --> F["Tagged product corpus and evidence<br/>tags.json · training-products.jsonl"]
+    E --> G["Validate tagging rules<br/>npm run test:catalogue-tags"]
+
+    F --> H["Generate synthetic search queries<br/>npm run generate:training"]
+    I["Reserved benchmark query hashes"] --> H
+    H --> J["Annotate token roles and split examples<br/>train · validation · test"]
+    J --> K["Build vocabulary and record hashes<br/>contract.json · manifest.json · JSONL"]
+
+    K --> L["Train PyTorch token classifier<br/>npm run train:model"]
+    L --> M["Select checkpoint by validation score<br/>then evaluate the test split"]
+    M --> N["Export model<br/>weights.bin · manifest.json<br/>parity.json · training-report.json"]
+
+    N --> O["Validate export and runtime<br/>npm run test:model<br/>npm run check"]
+    O --> P["Build API and demo<br/>npm run build"]
+    D --> P
+    F --> P
+    P --> Q["Browser demo<br/>apps/demo/dist/"]
+    Q --> R["JavaScript tokenizes queries<br/>CPU or WebGPU runs the model"]
+```

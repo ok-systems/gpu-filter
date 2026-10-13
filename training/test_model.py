@@ -52,7 +52,10 @@ class ModelTests(unittest.TestCase):
                     padded = np.pad(x, ((1, 1), (0, 0)))
                     x = np.stack([np.maximum(0, bias + np.einsum("oik,ki->o", weights, padded[i:i + 3])) for i in range(len(x))])
                 expected = x @ state["classifier.weight"].numpy().T + state["classifier.bias"].numpy()
-                np.testing.assert_allclose(logits.numpy(), expected, rtol=1e-5, atol=1e-5)
+                # Independent float32 kernels accumulate in different orders.
+                # Match the CPU/browser parity tolerance; export round-trip above stays exact.
+                np.testing.assert_allclose(logits.numpy(), expected, rtol=1e-5, atol=5e-5)
+                np.testing.assert_array_equal(expected.argmax(-1), fixture["labelIds"])
 
 
 if __name__ == "__main__":

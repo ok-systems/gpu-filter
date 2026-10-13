@@ -14,9 +14,9 @@
   },
   "dtype": "float32",
   "byteOrder": "little-endian",
-  "parameters": 18085,
-  "weightsBytes": 72340,
-  "weightsSha256": "abf9e74bf86b87e67d763263ed42e80341647e4b68cc40fa2284f0bdfa2f8297",
+  "parameters": 18109,
+  "weightsBytes": 72436,
+  "weightsSha256": "3708ee13cfd5135c3f31c74571002ec6a0e331ff577fd19bcec7fc8d33cd19be",
   "contract": {
     "version": 2,
     "tokenizer": "gpu-filter-tokenizer-v1",
@@ -97,8 +97,8 @@
       "biscotti",
       "black",
       "bleached",
-      "block",
       "bloom",
+      "bloomblur",
       "blue",
       "bluebell",
       "bluegrass",
@@ -107,7 +107,6 @@
       "boardshorts",
       "bondi",
       "bone",
-      "boulder",
       "bourbon",
       "boxer",
       "boysenberry",
@@ -145,7 +144,6 @@
       "coats",
       "cobblestone",
       "cocoa",
-      "color",
       "concrete",
       "content",
       "cork",
@@ -170,9 +168,9 @@
       "dragonfruit",
       "dress",
       "dresses",
+      "driftwood",
       "drying",
       "duck",
-      "dune",
       "dusk",
       "dusty",
       "dye",
@@ -259,6 +257,7 @@
       "inclusive",
       "indigo",
       "ink",
+      "iris",
       "is",
       "isle",
       "ivory",
@@ -271,7 +270,6 @@
       "kale",
       "khaki",
       "l",
-      "lagoon",
       "large",
       "lavender",
       "least",
@@ -333,6 +331,7 @@
       "noir",
       "non",
       "not",
+      "nutmeg",
       "nylon",
       "oasis",
       "oatmeal",
@@ -352,6 +351,7 @@
       "pant",
       "pants",
       "paper",
+      "pea",
       "peppercorn",
       "pewter",
       "pinecone",
@@ -430,6 +430,7 @@
       "slate",
       "slub",
       "small",
+      "smoke",
       "smoked",
       "smokey",
       "sneakers",
@@ -453,7 +454,6 @@
       "stock",
       "stone",
       "storm",
-      "stormy",
       "strawberry",
       "stretch",
       "stripe",
@@ -462,10 +462,11 @@
       "sungold",
       "sunlight",
       "sunset",
-      "surge",
+      "surf",
       "sweatpants",
       "sweatshirt",
       "sweatshirts",
+      "sweet",
       "t",
       "t-shirt",
       "t-shirts",
@@ -552,11 +553,11 @@
     {
       "name": "embedding.weight",
       "shape": [
-        498,
+        499,
         24
       ],
       "byteOffset": 0,
-      "byteLength": 47808
+      "byteLength": 47904
     },
     {
       "name": "conv1.weight",
@@ -565,7 +566,7 @@
         24,
         3
       ],
-      "byteOffset": 47808,
+      "byteOffset": 47904,
       "byteLength": 9216
     },
     {
@@ -573,7 +574,7 @@
       "shape": [
         32
       ],
-      "byteOffset": 57024,
+      "byteOffset": 57120,
       "byteLength": 128
     },
     {
@@ -583,7 +584,7 @@
         32,
         3
       ],
-      "byteOffset": 57152,
+      "byteOffset": 57248,
       "byteLength": 12288
     },
     {
@@ -591,7 +592,7 @@
       "shape": [
         32
       ],
-      "byteOffset": 69440,
+      "byteOffset": 69536,
       "byteLength": 128
     },
     {
@@ -600,7 +601,7 @@
         21,
         32
       ],
-      "byteOffset": 69568,
+      "byteOffset": 69664,
       "byteLength": 2688
     },
     {
@@ -608,7 +609,7 @@
       "shape": [
         21
       ],
-      "byteOffset": 72256,
+      "byteOffset": 72352,
       "byteLength": 84
     }
   ],
