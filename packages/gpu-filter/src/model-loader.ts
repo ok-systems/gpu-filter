@@ -1,106 +1,58 @@
 import { createCpuModel } from "../../model-cpu/src/index.ts";
-import { validateManifest } from "../../model-shared/src/index.ts";
-import type { ModelManifest } from "../../model-shared/src/index.ts";
 import type { CpuModel } from "../../model-cpu/src/index.ts";
 import { availableGpu, createWebGpuModel, WebGpuError } from "../../model-webgpu/src/index.ts";
 import type { WebGpuModel } from "../../model-webgpu/src/index.ts";
+import { loadModelAssets } from "./model-assets.ts";
 
-/** Read a model asset from disk in Node or fetch it in the browser. */
-async function readAsset(url: URL): Promise<Uint8Array> {
-  if (url.protocol === "file:") {
-    // Only native Node source execution uses this branch; browser builds have URL assets.
-    const nodeModule = "node:fs/promises";
-    const fs = (await import(/* @vite-ignore */ nodeModule)) as typeof import("node:fs/promises");
-    return new Uint8Array(await fs.readFile(url));
-  }
+// Preserve existing internal imports used by validation tools.
+export { loadModelAssets } from "./model-assets.ts";
 
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`Model asset request failed (${response.status})`);
-  }
-
-  return new Uint8Array(await response.arrayBuffer());
+interface LoadedModel<Model> {
+  model: Model;
+  downloadBytes: number;
 }
 
-let assets:
-  Promise<{ manifest: ModelManifest; bytes: Uint8Array; downloadBytes: number }> | undefined;
+export type LoadedModelRuntime = LoadedModel<CpuModel | WebGpuModel>;
 
-/** Load and verify the shared model assets once, retrying after a failure. */
-export function loadModelAssets() {
-  if (!assets) {
-    assets = (async () => {
-      // Vite rewrites these known assets for the demo and embeds them in the standalone ESM build.
-      const manifestBytes = await readAsset(
-        new URL("../../../models/tiny-filter/manifest.json", import.meta.url),
-      );
-      const manifest = validateManifest(JSON.parse(new TextDecoder().decode(manifestBytes)));
-      const bytes = await readAsset(
-        new URL("../../../models/tiny-filter/weights.bin", import.meta.url),
-      );
-      const hash = [
-        ...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes as Uint8Array<ArrayBuffer>)),
-      ]
-        .map((v) => v.toString(16).padStart(2, "0"))
-        .join("");
-      if (hash !== manifest.weightsSha256) {
-        throw new Error("Model weight integrity check failed");
-      }
-      return { manifest, bytes, downloadBytes: manifestBytes.length + bytes.length };
-    })().catch((error) => {
-      assets = undefined;
+let cpuRuntimePromise: Promise<LoadedModel<CpuModel>> | undefined;
+let gpuRuntimePromise: Promise<LoadedModel<WebGpuModel>> | undefined;
+let activeGpuRuntime: WebGpuModel | undefined;
+
+/** CPU weights are initialized once; a failed initialization can be retried. */
+export function loadCpuModel(): Promise<LoadedModel<CpuModel>> {
+  if (!cpuRuntimePromise) {
+    cpuRuntimePromise = loadModelAssets().then(({ manifest, bytes, downloadBytes }) => ({
+      model: createCpuModel(manifest, bytes), downloadBytes,
+    })).catch(error => {
+      cpuRuntimePromise = undefined;
       throw error;
     });
   }
-  return assets;
+  return cpuRuntimePromise;
 }
 
-let cached: Promise<{ model: CpuModel; downloadBytes: number }> | undefined;
-
-/** Reuse the CPU model or create it from the verified assets. */
-export function loadCpuModel() {
-  if (!cached) {
-    cached = loadModelAssets()
-      .then(({ manifest, bytes, downloadBytes }) => ({
-        model: createCpuModel(manifest, bytes),
-        downloadBytes,
-      }))
-      .catch((error) => {
-        cached = undefined;
-        throw error;
-      });
-  }
-  return cached;
-}
-
-let gpuCached: Promise<{ model: WebGpuModel; downloadBytes: number }> | undefined;
-let gpuModel: WebGpuModel | undefined;
-
-/** Reuse a healthy GPU runtime or create a new one after failure or disposal. */
-export function loadWebGpuModel() {
+/** Reuse a healthy GPU instance or release and replace a lost/disposed one. */
+export function loadWebGpuModel(): Promise<LoadedModel<WebGpuModel>> {
   if (!availableGpu()) {
-    return Promise.reject(
-      new WebGpuError(
-        "backend-unavailable",
-        "WebGPU is not exposed in this environment. Use a supporting browser on HTTPS or localhost.",
-      ),
-    );
+    return Promise.reject(new WebGpuError(
+      "backend-unavailable",
+      "WebGPU is not exposed in this environment. Use a supporting browser on HTTPS or localhost.",
+    ));
   }
-  if (gpuModel && !gpuModel.usable) {
-    gpuModel.dispose();
-    gpuModel = undefined;
-    gpuCached = undefined;
+  if (activeGpuRuntime && !activeGpuRuntime.usable) {
+    activeGpuRuntime.dispose();
+    activeGpuRuntime = undefined;
+    gpuRuntimePromise = undefined;
   }
-  if (!gpuCached) {
-    gpuCached = loadModelAssets()
-      .then(async ({ manifest, bytes, downloadBytes }) => {
-        const model = await createWebGpuModel(manifest, bytes);
-        gpuModel = model;
-        return { model, downloadBytes };
-      })
-      .catch((error) => {
-        gpuCached = undefined;
-        throw error;
-      });
+  if (!gpuRuntimePromise) {
+    gpuRuntimePromise = loadModelAssets().then(async ({ manifest, bytes, downloadBytes }) => {
+      const model = await createWebGpuModel(manifest, bytes);
+      activeGpuRuntime = model;
+      return { model, downloadBytes };
+    }).catch(error => {
+      gpuRuntimePromise = undefined;
+      throw error;
+    });
   }
-  return gpuCached;
+  return gpuRuntimePromise;
 }

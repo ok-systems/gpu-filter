@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "recordedDate": "2026-10-13",
+  "provenance": "Assistant-recorded regression/equivalence validation after refactoring the public API package. Existing predominantly assistant-authored fixtures; no new independent accuracy claim.",
+  "apiRegression": {
+    "responses": 220,
+    "sourceMatches": 220,
+    "builtLibraryMatches": 220,
+    "timingFieldPresenceMatches": true,
+    "durationValuesExcluded": true,
+    "backends": [
+      "rules",
+      "auto",
+      "cpu",
+      "webgpu"
+    ],
+    "nodeWebGpuResults": "Explicit unavailable responses; no GPU inference in Node.",
+    "baselineResponsesSha256": "9fa7b5df371e4bf4fa2f6a752a2208d63668caf321600f8ea2db224e950f2138"
+  },
+  "browserRegression": {
+    "build": "production static demo",
+    "environment": "Chrome/154.0.0.0 on macOS",
+    "adapter": {
+      "vendor": "apple",
+      "architecture": "metal-3",
+      "isFallbackAdapter": false
+    },
+    "passedChecks": 13,
+    "queryOutputComparisons": 286,
+    "gpuCpuOutputMatches": 286,
+    "maxGpuCpuAbsoluteLogitError": 4.57763671875e-05,
+    "maxGpuPytorchAbsoluteLogitError": 3.0517578125e-05,
+    "checksInclude": [
+      "PyTorch fixture logits and labels",
+      "CPU parity across sequence lengths",
+      "Concurrent requests and mutable queued inputs",
+      "Invalid input recovery",
+      "Complete parser output agreement",
+      "Disposal and device recreation"
+    ]
+  },
+  "modelVersion": "0.6.1",
+  "weightsSha256": "3708ee13cfd5135c3f31c74571002ec6a0e331ff577fd19bcec7fc8d33cd19be",
+  "shaderSha256": "036ff1b71db0c09897d3dc8d6c49fc7773a917f55ea71d5c27217c9af0d1dbbf",
+  "checks": {
+    "runtimeTests": 127,
+    "benchmarkIntegrityTests": 7,
+    "buildPassed": true
+  },
+  "limitations": [
+    "Single browser/adapter, not a portability or speed benchmark.",
+    "Device recreation tested through disposal, not a real driver failure."
+  ],
+  "sourceSha256": {
+    "packages/gpu-filter/src/backends.ts": "d4bece17301c2f906057ec47a1ec1661fce436cf3c6ef1dcefd642b5f442d041",
+    "packages/gpu-filter/src/diagnostics.ts": "fdbd2fae1d14ce6cc941ed3fe86e86600b49c4138c12ff36e6e7c9b71bdd5858",
+    "packages/gpu-filter/src/index.ts": "7a20a6f77e7f500999eb98f39978e08141a25c280862aa59ec52b255b9db26e3",
+    "packages/gpu-filter/src/model-assets.ts": "666c4deace1fcc42a04795c7de14c5563ed6d6c2625b1a6e730e9dbd4c973e06",
+    "packages/gpu-filter/src/model-loader.ts": "3d0cf39d06519109f4d3caf796bd3262396ac824ff50eaf7cf12eaf28e8e02a8",
+    "packages/gpu-filter/src/output.ts": "42852da11e8bcd2a82defb7d0ecf2029fdccf277f48743c52d86b68a93edd503",
+    "packages/gpu-filter/src/parse.ts": "8923ca6310b12a10cccf8430b4b51aaa2cb1195314c891a0c3f519b111024985",
+    "packages/gpu-filter/src/request.ts": "4c2a1b332b66752e49684f215affb2c5b4fd81cddecec3b0d5ce2f41858a7a56",
+    "packages/gpu-filter/src/source-spans.ts": "06a5915a66e1bcf96693f113831c19fe325384ad61507b1e5f9ad839a02ab15a",
+    "packages/gpu-filter/src/types.ts": "9dc82f6c694bec2f309ec4c1a720c1e0e7ea6a89f9aafdc23c94dd84771047fc"
+  }
+}
