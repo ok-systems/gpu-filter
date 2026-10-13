@@ -8,6 +8,7 @@ interface Data {
   parity: { query: string; tokenIds: number[]; logits: number[][]; labelIds: number[] }[];
   queries: { id: string; query: string; expected: ParseResult }[];
   colors: string[];
+  tagQueries: { id: string; query: string; shouldAccept: boolean; expectedFilters?: unknown }[];
 }
 const button = document.querySelector<HTMLButtonElement>("#run")!;
 const status = document.querySelector<HTMLElement>("#status")!;
@@ -80,6 +81,16 @@ button.addEventListener("click", async () => {
         else supportedBlocked++;
       }
     });
+    let tagExact = 0, tagBlocked = 0;
+    await check("Gift/material development queries: CPU/GPU agreement and exact accepted filters", async () => {
+      for (const fixture of data.tagQueries) {
+        const [gpuResult, cpuResult] = await Promise.all([parse(fixture.query, { backend: "webgpu", namedColors: data.colors }), parse(fixture.query, { backend: "cpu", namedColors: data.colors })]);
+        require(gpuResult.backend === "webgpu", "Tag query did not run on GPU");
+        require(same({ status: gpuResult.status, filters: gpuResult.filters, diagnostics: gpuResult.diagnostics, spans: gpuResult.spans }, { status: cpuResult.status, filters: cpuResult.filters, diagnostics: cpuResult.diagnostics, spans: cpuResult.spans }), `Tag parser mismatch: ${fixture.query}`);
+        if (gpuResult.status === "ok") { require(fixture.shouldAccept && same(gpuResult.filters, fixture.expectedFilters), `Wrong accepted tag filters: ${fixture.query}`); tagExact++; }
+        else tagBlocked++;
+      }
+    });
     await check("Empty/oversized queries are rejected before GPU initialization/inference", async () => {
       for (const query of ["", Array(129).fill("black").join(" ")]) {
         const result = await parse(query, { backend: "webgpu" });
@@ -100,6 +111,7 @@ button.addEventListener("click", async () => {
       model: { id: cpu.manifest.id, version: cpu.manifest.version, weightsSha256: cpu.manifest.weightsSha256 },
       checks, maxGpuCpuAbsoluteLogitError: maxGpuCpuError, maxGpuPytorchAbsoluteLogitError: maxGpuPytorchError,
       handwritten: { total: data.queries.length, gpuCpuOutputMatches: data.queries.length, supportedAcceptedWithExactFilters: supportedExact, supportedBlocked, unsupportedBlocked, incorrectAccepted: 0 },
+      giftMaterialQueries: { total: data.tagQueries.length, gpuCpuOutputMatches: data.tagQueries.length, acceptedWithExactFilters: tagExact, blocked: tagBlocked, incorrectAccepted: 0 },
       limitations: ["Single browser/adapter validation; not a portability or performance benchmark.", "Synthetic training coverage gaps remain; GPU does not improve model accuracy.", "Device recreation tested with explicit disposal, not a real driver failure."],
     };
     reportElement.textContent = JSON.stringify(report, null, 2);

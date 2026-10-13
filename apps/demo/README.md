@@ -12,6 +12,11 @@ Open `http://127.0.0.1:5173/`. `npm run build:demo` produces the static site in
 
 ## Boundaries
 
+The active demo uses the 753-style expanded source capture and joins the derived
+gift/material labels at build time. Default query: `cotton gifts under $100`,
+running v0.2.0 on WebGPU. Material presence includes blends/components; qualifiers
+such as exact percentages or mandatory blends require clarification.
+
 - `src/main.ts`: DOM rendering, local submission, cards, examples, pagination,
   and inspection panels. Imports `parse` from `gpu-filter`.
 - `src/style.css`: visual styling and responsive layouts.

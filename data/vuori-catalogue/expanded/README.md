@@ -70,9 +70,11 @@ filtered; this is a conservative rule-based extraction, not human-certified
 composition or an exhaustive language parser. A product may contain several
 materials, including different components such as an accessory cover.
 
-These labels prepare new training input. The currently shipped model/decoder
-does not yet support gift or material filters; schema/query generation and
-retraining are subsequent work. No labels are presented as original Vuori tags.
+These labels now feed the v0.2.0 query model and material/gift matcher. See
+`docs/gift-material-training.md` for the versioned training pipeline and filter
+semantics. The capture/tagging manifest's `modelRetrained: false` records that
+tag extraction itself did not train a model; training artifacts live separately
+in `models/tiny-filter-v2`. No labels are presented as original Vuori tags.
 
 ## Reproduce
 

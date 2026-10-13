@@ -1,10 +1,10 @@
 import { validateFilter } from "../../core/src/schema.ts";
-import type { Category, ColorFilter, EcommerceFilter, Feature, Gender, ParseResult, PriceBound, QueryIssue } from "../../core/src/types.ts";
+import type { Category, ColorFilter, EcommerceFilter, Feature, Material, Gender, ParseResult, PriceBound, QueryIssue } from "../../core/src/types.ts";
 import { tokenize } from "../../tokenizer/src/index.ts";
 import type { Token } from "../../tokenizer/src/index.ts";
-import { categoryAliases, colorGroupAliases, featureAliases, filler, genderAliases, sizeAliases } from "./lexicon.ts";
+import { categoryAliases, colorGroupAliases, featureAliases, giftAliases, materialAliases, filler, genderAliases, sizeAliases } from "./lexicon.ts";
 
-export type TokenRole = "category" | "gender" | "color" | "feature" | "size" | "price" | "availability" | "ignored" | "issue" | "unknown";
+export type TokenRole = "gift" | "material" | "category" | "gender" | "color" | "feature" | "size" | "price" | "availability" | "ignored" | "issue" | "unknown";
 export interface AnalyzedToken extends Token { role: TokenRole }
 export interface QueryAnalysis extends ParseResult { tokens: AnalyzedToken[]; issueSpans: { start: number; end: number }[] }
 export interface RulesOptions {
@@ -12,7 +12,7 @@ export interface RulesOptions {
   /** Inject catalog vocabulary; no product data or source-specific imports here. */
   namedColors?: readonly string[];
 }
-interface Entry { words: string[]; role: "category" | "gender" | "color" | "feature" | "size"; value: string | ColorFilter }
+interface Entry { words: string[]; role: "gift" | "material" | "category" | "gender" | "color" | "feature" | "size"; value: string | ColorFilter }
 interface Money { end: number; amountMinor: number; currency?: string }
 const currencies: Record<string, string> = { "$": "USD", usd: "USD", dollars: "USD", dollar: "USD", "€": "EUR", eur: "EUR", euros: "EUR", euro: "EUR", "£": "GBP", gbp: "GBP", pounds: "GBP", pound: "GBP" };
 const unique = <T>(values: T[]): T[] => [...new Set(values)];
@@ -24,6 +24,8 @@ export function createRulesParser(options: RulesOptions = {}) {
   function add(role: Entry["role"], value: Entry["value"], aliases: readonly string[]) {
     for (const alias of aliases) lexicon.push({ role, value, words: tokenize(alias).map(t => t.normalized) });
   }
+  add("gift", "gift", giftAliases);
+  for (const [v, aliases] of materialAliases) add("material", v, aliases);
   for (const [v, aliases] of categoryAliases) add("category", v, aliases);
   for (const [v, aliases] of genderAliases) add("gender", v, aliases);
   for (const [v, aliases] of featureAliases) add("feature", v, aliases);
@@ -153,6 +155,8 @@ export function createRulesParser(options: RulesOptions = {}) {
         if (previous?.some(v => v !== e.value) || (e.role === "color" && f.colors?.some(c => JSON.stringify(c) !== JSON.stringify(e.value)))) {
           issue("conflicting-filters", i, i + e.words.length); continue;
         }
+        if (e.role === "gift") f.gift = true;
+        if (e.role === "material") f.materials = unique([...(f.materials ?? []), e.value as Material]);
         if (e.role === "category") f.categories = unique([...(f.categories ?? []), e.value as Category]);
         if (e.role === "gender") f.genders = unique([...(f.genders ?? []), e.value as Gender]);
         if (e.role === "feature") f.features = unique([...(f.features ?? []), e.value as Feature]);

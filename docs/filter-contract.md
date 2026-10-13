@@ -26,6 +26,13 @@ variant. A black size S and a blue size M cannot satisfy a black size M query.
 
 ## Facets
 
+- `gift: true`: only explicitly accessory colorways with a labeled gift variant
+  in USD strictly below $100. Price, accessory classification and stock are
+  rechecked on the actual matching colorway/variant. False/negation unsupported.
+- `materials`: all requested source-evidenced materials must be present on the
+  same colorway. Blends/components may qualify; percentages and mandatory
+  blend/organic/recycled qualifiers require clarification.
+
 - Categories: jacket, hoodie, vest, sweatshirt, joggers, pants, shorts,
   boardshorts, leggings, shirt, t-shirt, polo, tank, bra, dress, skirt, shoes,
   hat, bag, underwear, accessory, top.

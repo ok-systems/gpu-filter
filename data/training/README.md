@@ -3,7 +3,8 @@
 The larger product corpus and gift/material labels are stored separately in
 `data/vuori-catalogue/expanded/derived/training-products.jsonl`. It includes
 source evidence and per-variant gift eligibility. See that capture's README.
-This existing generator/model does not yet use those new concepts.
+This legacy v1 generator/model does not use those new concepts. The separate
+`v2/` pipeline uses the new corpus; see `docs/gift-material-training.md`.
 Future query generation should split by style ID before expanding colorways or
 templates, so copies of one style's description do not leak across training and
 evaluation. The handwritten parser fixtures remain excluded from training.

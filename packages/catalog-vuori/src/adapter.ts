@@ -76,6 +76,7 @@ export function adaptVuoriCatalogue(input: unknown): CatalogProduct[] {
         const taxonomy = record(c.taxonomy, "colorway.taxonomy");
         if (taxonomy.tier3 === "Tops") categories.push("top");
         return {
+          accessory: taxonomy.tier1 === "Accessories" || taxonomy.tier3 === "Accessories" || ["Accessories", "Bags", "Headwear", "Shoes"].includes(c.category),
           id, name, color: string(c.color, "colorway.color"),
           colorGroups: strings(c.colorGroups, "colorway.colorGroups"),
           categories,

@@ -81,7 +81,8 @@ test("public CPU parser executes the model, supplies metadata/spans, and matches
   const result = await parse(query, { backend: "cpu", namedColors: colors });
   assert.equal(result.backend, "cpu");
   assert.equal(result.status, "ok", JSON.stringify(result.diagnostics));
-  assert.equal(result.model?.parameters, 13225);
+  assert.equal(result.model?.version, "0.2.0");
+  assert.ok(result.model!.parameters > 13225);
   assert.ok(result.model!.downloadBytes > 52900);
   assert.ok(result.timing.inferenceMs! >= 0);
   assert.deepEqual(result.filters, { genders: ["mens"], colors: [{ kind: "group", value: "black" }], categories: ["joggers"], price: { currency: "USD", max: { amountMinor: 12000, inclusive: false } } });

@@ -46,7 +46,7 @@ export interface ParseOutput {
 }
 
 const fields: Partial<Record<TokenRole, keyof EcommerceFilter>> = {
-  category: "categories", gender: "genders", color: "colors", feature: "features", size: "sizes", price: "price", availability: "availableOnly",
+  gift: "gift", material: "materials", category: "categories", gender: "genders", color: "colors", feature: "features", size: "sizes", price: "price", availability: "availableOnly",
 };
 const messages: Record<string, string> = {
   "unsupported-negation": "Negation is not supported yet.", "unsupported-or": "Choose one value instead of an OR expression.",

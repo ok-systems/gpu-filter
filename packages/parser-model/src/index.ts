@@ -1,13 +1,13 @@
 import { validateFilter } from "../../core/src/schema.ts";
-import type { Category, ColorFilter, EcommerceFilter, Feature, Gender, PriceFilter, QueryIssue } from "../../core/src/types.ts";
+import type { Category, ColorFilter, EcommerceFilter, Feature, Material, Gender, PriceFilter, QueryIssue } from "../../core/src/types.ts";
 import type { Prediction } from "../../model-shared/src/index.ts";
 import type { QueryAnalysis, RulesOptions, TokenRole } from "../../parser-rules/src/index.ts";
-import { categoryAliases, colorGroupAliases, featureAliases, filler, genderAliases, sizeAliases } from "../../parser-rules/src/lexicon.ts";
+import { categoryAliases, colorGroupAliases, featureAliases, giftAliases, materialAliases, filler, genderAliases, sizeAliases } from "../../parser-rules/src/lexicon.ts";
 import { tokenize } from "../../tokenizer/src/index.ts";
 
 const key = (value: string) => tokenize(value).map(t => t.normalized).join(" ");
 const currencies: Record<string, string> = { "$": "USD", usd: "USD", dollars: "USD", dollar: "USD", "€": "EUR", eur: "EUR", euros: "EUR", euro: "EUR", "£": "GBP", gbp: "GBP", pounds: "GBP", pound: "GBP" };
-const noise = new Set([...filler, "hey", "can", "you", "thanks"]);
+const noise = new Set([...filler, "hey", "can", "you", "thanks", "products", "items", "options", "made", "from"]);
 const threshold = .8;
 
 /** Exact value interpretation within a model-predicted price span. */
@@ -84,6 +84,7 @@ export function decodePredictions(query: string, predictions: readonly Predictio
   function aliases(role: string, entries: readonly [string, string[]][]) {
     table.set(role, new Map(entries.flatMap(([value, words]) => words.map(word => [key(word), value] as const))));
   }
+  aliases("gift", [["gift", giftAliases]]); aliases("material", materialAliases);
   aliases("category", categoryAliases); aliases("gender", genderAliases); aliases("size", sizeAliases); aliases("feature", featureAliases);
   const colors = new Map<string, string | ColorFilter>(colorGroupAliases.flatMap(([value, words]) => words.map(word => [key(word), { kind: "group" as const, value }] as const)));
   for (const color of options.namedColors ?? []) if (!colors.has(key(color))) colors.set(key(color), { kind: "name", value: color });
@@ -101,7 +102,7 @@ export function decodePredictions(query: string, predictions: readonly Predictio
       const word = prediction.normalized;
       if (word === "size") {
         if (!predictions[i + 1]?.label.endsWith("size")) issue("ambiguous-size", i, Math.min(tokens.length, i + 2));
-      } else if (!noise.has(word) || knownFacetWords.has(word) && !["a", "for", "with", "in"].includes(word)) {
+      } else if (!noise.has(word) || knownFacetWords.has(word) && !["a", "for", "with", "in", "made"].includes(word)) {
         if (!/^[.,!?]$/.test(word)) issue("unknown-term", i, i + 1);
       }
       i++; continue;
@@ -122,7 +123,7 @@ export function decodePredictions(query: string, predictions: readonly Predictio
       else if (f.price) issue("conflicting-filters", i, end);
       else f.price = price;
     } else if (role === "availability") {
-      const value = ["available", "in stock"].includes(phraseKey) ? true : phraseKey === "include sold out too" ? false : undefined;
+      const value = ["available", "in stock"].includes(phraseKey) ? true : ["include sold out too", "include sold-out", "include sold out"].includes(phraseKey) || (["sold-out", "sold out"].includes(phraseKey) && predictions.some(p => ["too", "include", "including"].includes(p.normalized))) ? false : undefined;
       if (value === undefined) issue("unknown-term", i, end);
       else if (f.availableOnly !== undefined && f.availableOnly !== value) issue("conflicting-filters", i, end);
       else f.availableOnly = value;
@@ -132,6 +133,8 @@ export function decodePredictions(query: string, predictions: readonly Predictio
         if (predictions[i - 1]?.normalized !== "size" || Number(phraseKey) < 20 || Number(phraseKey) > 60) issue("ambiguous-size", i, end);
         else f.sizes = scalar(f.sizes, phraseKey, i, end);
       } else if (value === undefined) issue(role === "size" ? "ambiguous-size" : "unknown-term", i, end);
+      else if (role === "gift") f.gift = true;
+      else if (role === "material") f.materials = [...new Set([...(f.materials ?? []), value as Material])];
       else if (role === "category") f.categories = scalar(f.categories, value as Category, i, end);
       else if (role === "gender") f.genders = scalar(f.genders, value as Gender, i, end);
       else if (role === "color") f.colors = scalar(f.colors, value as ColorFilter, i, end);

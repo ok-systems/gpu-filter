@@ -1,16 +1,18 @@
 import { defineConfig } from "vite";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { enrichVuoriCatalogue } from "../../packages/catalog-vuori/src/enrichment.ts";
 import { adaptVuoriCatalogue } from "../../packages/catalog-vuori/src/index.ts";
 
 // Build-time projection keeps raw source snapshots out of the browser bundle.
-const catalog = JSON.stringify(adaptVuoriCatalogue(JSON.parse(readFileSync(
-  new URL("../../data/vuori-catalogue/products.json", import.meta.url), "utf8",
-))));
+const catalog = JSON.stringify(enrichVuoriCatalogue(adaptVuoriCatalogue(JSON.parse(readFileSync(
+  new URL("../../data/vuori-catalogue/expanded/products.json", import.meta.url), "utf8",
+))), JSON.parse(readFileSync(new URL("../../data/vuori-catalogue/expanded/derived/tags.json", import.meta.url), "utf8"))));
 const validationData = JSON.stringify({
-  parity: JSON.parse(readFileSync(new URL("../../models/tiny-filter-v1/parity.json", import.meta.url), "utf8")),
+  parity: JSON.parse(readFileSync(new URL("../../models/tiny-filter-v2/parity.json", import.meta.url), "utf8")),
   queries: JSON.parse(readFileSync(new URL("../../tests/fixtures/queries.json", import.meta.url), "utf8")),
-  colors: JSON.parse(readFileSync(new URL("../../data/vuori-catalogue/facets.json", import.meta.url), "utf8")).colors,
+  tagQueries: JSON.parse(readFileSync(new URL("../../tests/fixtures/gift-material-queries.json", import.meta.url), "utf8")),
+  colors: JSON.parse(readFileSync(new URL("../../data/vuori-catalogue/expanded/facets.json", import.meta.url), "utf8")).colors,
 });
 export default defineConfig({
   root: fileURLToPath(new URL(".", import.meta.url)),

@@ -23,6 +23,12 @@ const result = await parse("Charcoal Heather joggers under $120", {
 - `namedColors`: optional source-specific vocabulary, supplied by callers.
   Broad color groups work without it; exact named colors require injection.
 
+The active v0.2.0 model adds `gift: true` and `materials` filters. Gift eligibility
+means an explicitly classified accessory variant priced strictly below $100 USD;
+stock is checked separately. Materials are an AND list of evidenced presence on
+one colorway, including components. Percentages, mandatory blends and organic/
+recycled material qualifiers are not inferred. See [v2 semantics and training](gift-material-training.md).
+
 No product data is bundled into the library. Parsing never filters products or
 fetches catalog data; matching is a separate core operation.
 

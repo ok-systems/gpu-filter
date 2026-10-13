@@ -3,6 +3,7 @@ import type { CatalogProduct, CatalogVariant, EcommerceFilter, ProductMatch } fr
 
 const key = (s: string) => s.trim().toLowerCase();
 function variantMatches(v: CatalogVariant, f: EcommerceFilter): boolean {
+  if (f.gift && (!v.tags?.includes("gift") || v.currency !== "USD" || v.priceMinor >= 10000)) return false;
   if ((f.availableOnly ?? true) && !v.available) return false;
   if (f.sizes && (v.size === null || !f.sizes.some(s => key(s) === key(v.size!)))) return false;
   if (!f.price) return true;
@@ -18,6 +19,8 @@ export function matchCatalog(catalog: readonly CatalogProduct[], input: Ecommerc
   const matches: ProductMatch[] = [];
   for (const product of catalog) {
     const colorways = product.colorways.flatMap(c => {
+      if (f.gift && !c.accessory) return [];
+      if (f.materials && !f.materials.every(m => c.materials?.includes(m))) return [];
       if (f.categories && !f.categories.some(x => c.categories.includes(x))) return [];
       if (f.genders && !f.genders.some(x => c.genders.includes(x))) return [];
       if (f.features && !f.features.every(x => c.features.includes(x))) return [];

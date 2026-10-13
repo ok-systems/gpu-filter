@@ -1,0 +1,238 @@
+[
+  {
+    "id": "tag-01",
+    "query": "gifts",
+    "expectedFilters": {
+      "gift": true
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-02",
+    "query": "cotton gifts",
+    "expectedFilters": {
+      "materials": [
+        "cotton"
+      ],
+      "gift": true
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-03",
+    "query": "gifts under $100",
+    "expectedFilters": {
+      "gift": true,
+      "price": {
+        "currency": "USD",
+        "max": {
+          "amountMinor": 10000,
+          "inclusive": false
+        }
+      }
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-04",
+    "query": "stainless steel gifts",
+    "expectedFilters": {
+      "materials": [
+        "stainless-steel"
+      ],
+      "gift": true
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-05",
+    "query": "carbon fiber gifts",
+    "expectedFilters": {
+      "materials": [
+        "carbon-fiber"
+      ],
+      "gift": true
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-06",
+    "query": "cotton hats",
+    "expectedFilters": {
+      "materials": [
+        "cotton"
+      ],
+      "categories": [
+        "hat"
+      ]
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-07",
+    "query": "polyester and spandex leggings",
+    "expectedFilters": {
+      "materials": [
+        "polyester",
+        "elastane"
+      ],
+      "categories": [
+        "leggings"
+      ]
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-08",
+    "query": "linen pants",
+    "expectedFilters": {
+      "materials": [
+        "linen"
+      ],
+      "categories": [
+        "pants"
+      ]
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-09",
+    "query": "cashmere gifts",
+    "expectedFilters": {
+      "materials": [
+        "cashmere"
+      ],
+      "gift": true
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-10",
+    "query": "gifts made from cotton",
+    "expectedFilters": {
+      "gift": true,
+      "materials": [
+        "cotton"
+      ]
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-11",
+    "query": "gifts made of stainless steel",
+    "expectedFilters": {
+      "gift": true,
+      "materials": [
+        "stainless-steel"
+      ]
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-12",
+    "query": "gift ideas",
+    "expectedFilters": {
+      "gift": true
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-13",
+    "query": "cotton blend t-shirts",
+    "shouldAccept": false
+  },
+  {
+    "id": "tag-14",
+    "query": "lycra shorts",
+    "expectedFilters": {
+      "materials": [
+        "elastane"
+      ],
+      "categories": [
+        "shorts"
+      ]
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-15",
+    "query": "duck down jackets",
+    "expectedFilters": {
+      "materials": [
+        "down"
+      ],
+      "categories": [
+        "jacket"
+      ]
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-16",
+    "query": "tencel tops",
+    "expectedFilters": {
+      "materials": [
+        "tencel"
+      ],
+      "categories": [
+        "top"
+      ]
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-17",
+    "query": "gifts under \u20ac100",
+    "expectedFilters": {
+      "gift": true,
+      "price": {
+        "currency": "EUR",
+        "max": {
+          "amountMinor": 10000,
+          "inclusive": false
+        }
+      }
+    },
+    "shouldAccept": true
+  },
+  {
+    "id": "tag-18",
+    "query": "gifts without cotton",
+    "shouldAccept": false
+  },
+  {
+    "id": "tag-19",
+    "query": "cotton or wool gifts",
+    "shouldAccept": false
+  },
+  {
+    "id": "tag-20",
+    "query": "cheap gifts",
+    "shouldAccept": false
+  },
+  {
+    "id": "tag-21",
+    "query": "100% cotton gifts",
+    "shouldAccept": false
+  },
+  {
+    "id": "tag-22",
+    "query": "unicorn fabric gifts",
+    "shouldAccept": false
+  },
+  {
+    "id": "tag-23",
+    "query": "not leather gifts",
+    "shouldAccept": false
+  },
+  {
+    "id": "tag-24",
+    "query": "convert gift prices to euros",
+    "shouldAccept": false
+  },
+  {
+    "id": "tag-25",
+    "query": "cotton gifts under $99.999",
+    "shouldAccept": false
+  }
+]

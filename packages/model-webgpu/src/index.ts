@@ -83,8 +83,8 @@ export async function createWebGpuModel(manifest: ModelManifest, bytes: Uint8Arr
         const embedded = buffer("embeddings", ids.length * 24 * 4, GPUBufferUsage.STORAGE);
         const hidden1 = buffer("hidden 1", ids.length * 32 * 4, GPUBufferUsage.STORAGE);
         const hidden2 = buffer("hidden 2", ids.length * 32 * 4, GPUBufferUsage.STORAGE);
-        const logits = buffer("logits", ids.length * 17 * 4, GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC);
-        const readback = buffer("logit readback", ids.length * 17 * 4, GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ);
+        const logits = buffer("logits", ids.length * m.contract.labels.length * 4, GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC);
+        const readback = buffer("logit readback", ids.length * m.contract.labels.length * 4, GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ);
         const command = device.createCommandEncoder({ label: "filter inference" });
         function stage(pipeline: GPUComputePipeline, input: GPUBuffer, output: GPUBuffer, inWidth: number, outWidth: number, name: string) {
           const params = buffer(`${name} parameters`, 32, GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST);
@@ -98,7 +98,7 @@ export async function createWebGpuModel(manifest: ModelManifest, bytes: Uint8Arr
         stage(pipelines[0]!, dummy, embedded, 0, 24, "embedding");
         stage(pipelines[1]!, embedded, hidden1, 24, 32, "conv1");
         stage(pipelines[1]!, hidden1, hidden2, 32, 32, "conv2");
-        stage(pipelines[2]!, hidden2, logits, 32, 17, "classifier");
+        stage(pipelines[2]!, hidden2, logits, 32, m.contract.labels.length, "classifier");
         command.copyBufferToBuffer(logits, 0, readback, 0, readback.size);
         device.queue.submit([command.finish()]);
         await readback.mapAsync(GPUMapMode.READ);
