@@ -11,6 +11,7 @@ of the public API and demo, with native WGSL for every learned GPU operation.
 
 ```text
 data/vuori-catalogue/        Captured product data and its Python importer
+data/vuori-catalogue/expanded/ Expanded source capture and derived gift/material corpus
 data/training/              Synthetic dataset manifest and labeled samples
 training/                   Dataset generator and offline PyTorch trainer
 models/tiny-filter-v1/      Learned weights, tensor contract, parity, and report

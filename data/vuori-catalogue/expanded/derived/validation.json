@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "styles": 753,
+  "colorways": 2563,
+  "variants": 17488,
+  "materialEvidenceChecks": 6358,
+  "sourceAndCorpusHashesMatch": true,
+  "variantGiftPredicateChecked": true,
+  "sourceRawFilesExist": true,
+  "offlineProductsAndFacetsByteIdentical": true
+}

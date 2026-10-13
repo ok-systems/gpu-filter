@@ -1,5 +1,13 @@
 # Synthetic token-role dataset
 
+The larger product corpus and gift/material labels are stored separately in
+`data/vuori-catalogue/expanded/derived/training-products.jsonl`. It includes
+source evidence and per-variant gift eligibility. See that capture's README.
+This existing generator/model does not yet use those new concepts.
+Future query generation should split by style ID before expanding colorways or
+templates, so copies of one style's description do not leak across training and
+evaluation. The handwritten parser fixtures remain excluded from training.
+
 Run `npm run generate:training` to rebuild the ignored `generated/` directory.
 The tracked `manifest.json` records split sizes, seed, hashes, and template IDs;
 `samples.json` shows the labeled format. The generator does not read the
