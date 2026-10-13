@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "recordedDate": "2026-10-13",
+  "provenance": "Assistant-recorded browser regression validation of the model-shared refactor against existing predominantly assistant-authored fixtures; not an independent accuracy claim.",
+  "environment": "Chrome/154.0.0.0 on macOS",
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "isFallbackAdapter": false
+  },
+  "modelVersion": "0.6.1",
+  "weightsSha256": "3708ee13cfd5135c3f31c74571002ec6a0e331ff577fd19bcec7fc8d33cd19be",
+  "shaderSha256": "036ff1b71db0c09897d3dc8d6c49fc7773a917f55ea71d5c27217c9af0d1dbbf",
+  "passedChecks": 13,
+  "queryOutputComparisons": 286,
+  "gpuCpuOutputMatches": 286,
+  "maxGpuCpuAbsoluteLogitError": 4.57763671875e-05,
+  "maxGpuPytorchAbsoluteLogitError": 3.0517578125e-05,
+  "checksInclude": [
+    "PyTorch fixture logits and labels",
+    "CPU parity across sequence lengths",
+    "Concurrent requests and mutable queued inputs",
+    "Invalid input recovery",
+    "Complete parser output agreement",
+    "Disposal and device recreation"
+  ],
+  "limitations": [
+    "Single browser/adapter validation, not a portability or speed benchmark.",
+    "Disposal tested; actual driver failure not simulated."
+  ],
+  "sourceSha256": {
+    "packages/model-shared/src/encoder.ts": "22ec39f6620f3952fca581c6f70074f77029dae73fdc7a1056f0f90bcfe90800",
+    "packages/model-shared/src/index.ts": "ad5a9ac9676078b132d89d25fd24c898bf7d49caa93a8f6836b16ede71de38f1",
+    "packages/model-shared/src/manifest.ts": "03f689251429f5f84315f9bcc14d5d61d3ec06dfa72393d4d0a3104add963456",
+    "packages/model-shared/src/predictions.ts": "dddc7e77a210458abfd925f9f087e7865a139573c01c6da3ca36d58200b08213",
+    "packages/model-shared/src/types.ts": "7dd8ecf69ccc0f35e77625c347115341c0fd7a572dbfaca90b0b05a894d285d3",
+    "packages/model-shared/src/weights.ts": "8d2dae6fefaae260bfcfaee7afa51f4a189bcd304c2ba8814f10e10896f7acdf",
+    "packages/model-webgpu/src/errors.ts": "4d017ea20137188d71de888111c768bf48d533acea3ed927719b70385bad4968",
+    "packages/model-webgpu/src/index.ts": "2e7f0522f22f603e2a12c6a14e0a40d5044ee26570daf2461a8ee2cdb626cdd0",
+    "packages/model-webgpu/src/inference-run.ts": "16daa7e23e295b12612d8f063b970de9e00eeb8e9a95c626a9ae17a6fc4c9120",
+    "packages/model-webgpu/src/model-program.ts": "2ad65b90691f99145ee924c6ce7e36c2e766a4ed5a87800cbf89fbda830afc2f",
+    "packages/model-webgpu/src/model-runtime.ts": "a89cb6ee940566a7a60678b6a7bdfa9c2d503b58b50bb0f9dfd9e31cb2c20ac1",
+    "packages/model-webgpu/src/shader.ts": "c3f07252f188da7ba11ed3815f26e906485f1d260e63b3a7cb9e416be7d2433e",
+    "packages/model-webgpu/src/types.ts": "6a020716072235b57f1beb4c477479b8108e910af341ad8b61f9c817656d66bc",
+    "packages/model-webgpu/src/webgpu-context.ts": "0ac25c3ada9dac1855e651a058ad82f108d684d56663c8399880a76ab7ad9d95",
+    "apps/demo/src/gpu-validation.ts": "ea5b661af9b444d1cfa9457fa042d814d72710f428f8357c54ad2c0115288e74",
+    "apps/demo/vite.config.ts": "68927ba12f4c30805b59c7bb388a4195a65baac50b27dbef436bfab9f48b32c7"
+  }
+}

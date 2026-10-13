@@ -181,6 +181,8 @@ h1 {
 }
 .query-editor input::selection {
   background: var(--blue);
+  color: var(--black);
+  -webkit-text-fill-color: var(--black);
 }
 .query-editor input:disabled {
   opacity: 1;
@@ -192,6 +194,10 @@ mark {
   padding: 2px 1px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+.query-highlight mark {
+  /* The overlay must have exactly the same text width as the native input. */
+  padding-inline: 0;
 }
 .input-row button {
   flex-shrink: 0;

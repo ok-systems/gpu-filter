@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "recordedDate": "2026-10-13",
+  "provenance": "Assistant-recorded browser regression validation after code refactoring. Existing predominantly assistant-authored development/frozen targets; not an independent accuracy claim.",
+  "target": "http://127.0.0.1:5173/gpu-validation.html",
+  "environment": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36",
+  "adapter": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": false
+  },
+  "shaderSha256": "036ff1b71db0c09897d3dc8d6c49fc7773a917f55ea71d5c27217c9af0d1dbbf",
+  "model": {
+    "id": "tiny-filter",
+    "version": "0.6.1",
+    "weightsSha256": "3708ee13cfd5135c3f31c74571002ec6a0e331ff577fd19bcec7fc8d33cd19be"
+  },
+  "checks": [
+    {
+      "name": "PyTorch fixture logits and label IDs",
+      "passed": true
+    },
+    {
+      "name": "CPU parity for short, Unicode, numeric, unknown and 128-token inputs",
+      "passed": true
+    },
+    {
+      "name": "Concurrent requests and queued-input isolation",
+      "passed": true
+    },
+    {
+      "name": "Invalid token inputs are rejected and subsequent inference succeeds",
+      "passed": true
+    },
+    {
+      "name": "All 50 handwritten queries: complete GPU/CPU API parity",
+      "passed": true
+    },
+    {
+      "name": "Gift/material development queries: CPU/GPU agreement and exact accepted filters",
+      "passed": true
+    },
+    {
+      "name": "Conversational queries: color OR, connectors, typos and Boolean scope",
+      "passed": true
+    },
+    {
+      "name": "Variable facet lists: colors, categories, material ANY/ALL and Boolean scope",
+      "passed": true
+    },
+    {
+      "name": "Lists beyond training lengths: all colors, categories and materials",
+      "passed": true
+    },
+    {
+      "name": "Frozen phrasing queries: neutral words, punctuation, currency wording and rejection",
+      "passed": true
+    },
+    {
+      "name": "Price suites: two-sided bounds, paraphrases, packed ranges and guarded OR/negation",
+      "passed": true
+    },
+    {
+      "name": "Empty/oversized queries are rejected before GPU initialization/inference",
+      "passed": true
+    },
+    {
+      "name": "Disposed runtime rejects inference; public loader recreates the device",
+      "passed": true
+    }
+  ],
+  "queryOutputComparisons": 286,
+  "gpuCpuOutputMatches": 286,
+  "maxGpuCpuAbsoluteLogitError": 4.57763671875e-05,
+  "maxGpuPytorchAbsoluteLogitError": 3.0517578125e-05,
+  "limitations": [
+    "Single browser/adapter regression validation, not a portability or speed benchmark.",
+    "Device recreation tested through disposal, not a driver failure."
+  ],
+  "sourceSha256": {
+    "packages/model-webgpu/src/errors.ts": "4d017ea20137188d71de888111c768bf48d533acea3ed927719b70385bad4968",
+    "packages/model-webgpu/src/index.ts": "b3e05470ce53195fc99f5b969f89013828344248cd31a4f366f9a92c94dfc199",
+    "packages/model-webgpu/src/inference-run.ts": "16daa7e23e295b12612d8f063b970de9e00eeb8e9a95c626a9ae17a6fc4c9120",
+    "packages/model-webgpu/src/model-program.ts": "2ad65b90691f99145ee924c6ce7e36c2e766a4ed5a87800cbf89fbda830afc2f",
+    "packages/model-webgpu/src/model-runtime.ts": "a89cb6ee940566a7a60678b6a7bdfa9c2d503b58b50bb0f9dfd9e31cb2c20ac1",
+    "packages/model-webgpu/src/shader.ts": "c3f07252f188da7ba11ed3815f26e906485f1d260e63b3a7cb9e416be7d2433e",
+    "packages/model-webgpu/src/types.ts": "6a020716072235b57f1beb4c477479b8108e910af341ad8b61f9c817656d66bc",
+    "packages/model-webgpu/src/webgpu-context.ts": "0ac25c3ada9dac1855e651a058ad82f108d684d56663c8399880a76ab7ad9d95"
+  }
+}

@@ -32,10 +32,7 @@ export function App() {
         />
       </main>
       <footer>
-        gpu-filter
-        <span>
-          A small experiment in understanding what you're looking for.
-        </span>
+
       </footer>
     </>
   );

@@ -23,6 +23,15 @@ shared code as CPU. There is no inference server or runtime ML framework.
 The exported 18,085 float32 parameters are uploaded directly; quantization is a
 later milestone. Known model URLs are bundled exactly as for CPU.
 
+## Reading the runtime
+
+Start with `packages/model-webgpu/src/index.ts`: validate the export, create a
+`WebGpuContext`, prepare a `ModelProgram`, and return a `ModelRuntime`.
+`InferenceRun.execute()` shows the network and readback sequence in order.
+See [the package walkthrough](../packages/model-webgpu/README.md) for ownership
+and per-file responsibilities. The refactor's browser regression record is
+`models/tiny-filter/webgpu-refactor-validation.json`; prior reports are preserved.
+
 ## Runtime boundaries
 
 - `packages/model-shared`: model contract, tensor validation, numeric-token

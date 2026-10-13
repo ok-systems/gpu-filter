@@ -124,11 +124,6 @@ export function ProductResults({
           Show more matches ({Math.min(12, matches.length - search.visible)})
         </button>
       )}
-      <p className="snapshot-note">
-        Vuori catalog snapshot · 13 October 2026 · Prices in USD.
-        <br />
-        Stock and prices may have changed. Product images load from Vuori’s CDN.
-      </p>
     </section>
   );
 }
