@@ -1,60 +1,246 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="A local natural-language product filter playground. Inspect extracted filters, diagnostics, and source spans." />
-    <title>gpu-filter — query playground</title>
-  </head>
-  <body>
-    <header class="masthead">
-      <a class="wordmark" href="/" aria-label="gpu-filter home"><span class="mark">g/</span> gpu-filter</a>
-      <span class="masthead-note">A SMALL MODEL. A PRECISE SEARCH.</span>
-      <span class="stage"><span class="dot"></span> <span id="stage-label">WebGPU model</span></span>
-    </header>
-    <main>
-      <section class="intro">
-        <p class="eyebrow">THE QUERY PLAYGROUND <span> / 001</span></p>
-        <h1>Your words.<br /><span>Exact filters.</span></h1>
-        <p class="intro-copy">Describe what you're looking for. See how a query becomes filters, then explore the products that actually match.</p>
-        <div class="catalog-stats" id="catalog-stats">Loading the catalog snapshot…</div>
-      </section>
-      <section class="workspace" aria-label="Search playground">
-        <div class="search-area">
-          <form id="search-form" class="query-box">
-            <label for="query">WHAT ARE YOU LOOKING FOR?</label>
-            <div class="input-row"><input id="query" name="query" type="text" value="Please find grey pants over $50 but under $200, thanks." autocomplete="off" maxlength="500" disabled /><button id="search-button" type="submit" disabled>Search <span aria-hidden="true">↗</span></button></div>
-            <div class="query-options"><label for="backend">Backend <select id="backend"><option value="webgpu">WebGPU model</option><option value="cpu">CPU model</option><option value="rules">Rules baseline</option><option value="auto">Auto (rules)</option></select></label><span>Query processing stays in your browser.</span></div>
-          </form>
-          <div class="examples" aria-label="Example queries"><span>TRY</span><button type="button" data-query="cotton gifts under $100">Cotton gifts</button><button type="button" data-query="Red, white or grey pants under $200">Color alternatives</button><button type="button" data-query="Socks thar are white and under $50">White socks</button><button type="button" data-query="Cotton or woll tops">Material alternatives</button><button type="button" data-query="cheap joggers">An ambiguous query</button></div>
-          <section id="diagnostics" class="diagnostics" aria-live="polite" hidden></section>
-          <div class="result-heading"><div><p class="eyebrow">CATALOG MATCHES</p><h2 id="result-title">Preparing your search</h2></div><span id="timing" class="timing"></span></div>
-          <div id="filter-chips" class="filter-chips" aria-label="Extracted filters"></div>
-          <div id="results" class="product-grid" aria-live="polite" aria-busy="true"></div>
-          <button id="load-more" class="load-more" type="button" hidden>Show more matches</button>
-          <p class="snapshot-note">Vuori catalog snapshot · 13 October 2026 · Prices in USD. Stock and prices may have changed. Product images load from Vuori’s CDN.</p>
-        </div>
-        <aside class="inspector" aria-label="Parser inspection">
-          <div class="inspector-header"><p class="eyebrow">UNDER THE HOOD</p><span id="actual-backend" class="backend-label">RULES</span></div>
-          <p class="inspector-note" id="model-details">The trained model runs locally on WebGPU. CPU and rules are also available.</p>
-          <section><h3>01 <span>Source spans</span></h3><div id="spans" class="spans"></div><p class="inspector-hint">Each highlight preserves its position in your original query.</p></section>
-          <section><h3>02 <span>Structured filters</span></h3><pre id="filter-json" tabindex="0">{}</pre></section>
-          <section><h3>03 <span>The library API</span></h3><pre class="api-code" tabindex="0">import { parse } from "gpu-filter";
-
-const result = await parse(query, {
-  backend: "webgpu",
-  currency: "USD",
-});
-
-result.filters;
-result.diagnostics;
-result.spans;
-result.backend;</pre></section>
-          <details><summary>Full parse result</summary><pre id="output-json" tabindex="0">{}</pre></details>
-        </aside>
-      </section>
-    </main>
-    <footer><span>gpu-filter / an experiment in local inference</span><span>Rules → training → CPU → WebGPU</span></footer>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Turn everyday language into product filters with a small model running locally in your browser."
+        />
+        <title>gpu-filter — Plain English to Product Filters</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body>
+        <!--<header class="masthead"><a class="wordmark" href="./" aria-label="gpu-filter home">gpu-filter</a></header>-->
+        <main>
+            <section class="intro narrow">
+                <h1>Plain English to Algolia Product Filters</h1>
+                <p>A small neural model, running locally in your browser.</p>
+            </section>
+            <section class="playground narrow" aria-label="Search playground">
+                <form id="search-form" class="query-box">
+                    <div class="query-toolbar">
+                        <label for="query">TRY IT OUT</label
+                        ><label class="backend-control" for="backend"
+                            ><span id="stage-label">WebGPU model</span
+                            ><select
+                                id="backend"
+                                aria-label="Inference backend"
+                            >
+                                <option value="webgpu">WebGPU</option>
+                                <option value="cpu">CPU</option>
+                                <option value="rules">Rules</option>
+                                <option value="auto">Auto (rules)</option>
+                            </select></label
+                        >
+                    </div>
+                    <div class="input-row">
+                        <div class="query-editor">
+                            <div
+                                id="query-highlight"
+                                class="query-highlight"
+                                aria-hidden="true"
+                            ></div>
+                            <input
+                                id="query"
+                                name="query"
+                                aria-label="What are you looking for?"
+                                type="text"
+                                value="Please find grey pants over $50 but under $200, thanks."
+                                autocomplete="off"
+                                spellcheck="false"
+                                maxlength="500"
+                                disabled
+                            />
+                        </div>
+                        <button
+                            id="search-button"
+                            type="submit"
+                            aria-label="Search products"
+                            disabled
+                        >
+                            <span aria-hidden="true">↵</span>
+                        </button>
+                    </div>
+                    <div class="query-output">
+                        <div
+                            id="filter-chips"
+                            class="filter-chips"
+                            aria-label="Extracted filters"
+                        ></div>
+                        <section
+                            id="diagnostics"
+                            class="diagnostics"
+                            aria-live="polite"
+                            hidden
+                        ></section>
+                        <div class="query-meta">
+                            <span>Processed on your device</span
+                            ><span id="timing" class="timing"></span>
+                        </div>
+                    </div>
+                </form>
+                <ul class="token-legend" aria-label="Token highlight colors">
+                    <li><i class="role-category"></i>Product</li>
+                    <li><i class="role-color"></i>Color</li>
+                    <li><i class="role-price"></i>Price</li>
+                    <li><i class="role-feature"></i>Material &amp; feature</li>
+                    <li><i class="role-size"></i>Size &amp; audience</li>
+                </ul>
+                <details class="inspector">
+                    <summary>
+                        See what the parser found
+                        <span id="actual-backend" class="backend-label"
+                            >WEBGPU</span
+                        >
+                    </summary>
+                    <p id="model-details" class="inspector-note"></p>
+                    <h3>Source tokens</h3>
+                    <div id="spans" class="spans"></div>
+                    <h3>Structured filters</h3>
+                    <pre id="filter-json" tabindex="0">{}</pre>
+                    <details>
+                        <summary>Full parse result</summary>
+                        <pre id="output-json" tabindex="0">{}</pre>
+                    </details>
+                </details>
+            </section>
+            <section
+                class="examples-section narrow"
+                aria-labelledby="examples-title"
+            >
+                <!--<h2 id="examples-title">Tap One, Find Your Match</h2><p class="section-copy">Each of these runs in the box above.</p>-->
+                <div class="examples" aria-label="Example queries">
+                    <button
+                        type="button"
+                        data-query="grey pants over $50 but under $200"
+                    >
+                        <span class="example-label">A LITTLE SPECIFIC</span
+                        ><span
+                            ><mark class="role-color">grey</mark>
+                            <mark class="role-category">pants</mark>
+                            <mark class="role-price">over $50</mark> but
+                            <mark class="role-price">under $200</mark></span
+                        >
+                    </button>
+                    <button type="button" data-query="cotton gifts under $100">
+                        <span class="example-label">SOMETHING TO GIVE</span
+                        ><span
+                            ><mark class="role-material">cotton</mark>
+                            <mark class="role-gift">gifts</mark>
+                            <mark class="role-price">under $100</mark></span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        data-query="Red, white or grey pants under $200"
+                    >
+                        <span class="example-label">A FEW COLOR OPTIONS</span
+                        ><span
+                            ><mark class="role-color">Red, white or grey</mark>
+                            <mark class="role-category">pants</mark>
+                            <mark class="role-price">under $200</mark></span
+                        >
+                    </button>
+                    <button type="button" data-query="white socks under $50">
+                        <span class="example-label"
+                            >THE EVERYDAY ESSENTIALS</span
+                        ><span
+                            ><mark class="role-color">white</mark>
+                            <mark class="role-category">socks</mark>
+                            <mark class="role-price">under $50</mark></span
+                        >
+                    </button>
+                    <button type="button" data-query="cotton or wool tops">
+                        <span class="example-label">PICK YOUR MATERIAL</span
+                        ><span
+                            ><mark class="role-material">cotton or wool</mark>
+                            <mark class="role-category">tops</mark></span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        data-query="women's black leggings size M"
+                    >
+                        <span class="example-label">JUST YOUR SIZE</span
+                        ><span
+                            ><mark class="role-gender">women's</mark>
+                            <mark class="role-color">black</mark>
+                            <mark class="role-category">leggings</mark>
+                            <mark class="role-size">size M</mark></span
+                        >
+                    </button>
+                    <button
+                        type="button"
+                        data-query="quick drying shorts under $100"
+                    >
+                        <span class="example-label">READY TO MOVE</span
+                        ><span
+                            ><mark class="role-feature">quick drying</mark>
+                            <mark class="role-category">shorts</mark>
+                            <mark class="role-price">under $100</mark></span
+                        >
+                    </button>
+                    <button type="button" data-query="cheap joggers">
+                        <span class="example-label"
+                            >WHEN WORDS ARE AMBIGUOUS</span
+                        ><span
+                            ><mark class="role-issue">cheap</mark>
+                            <mark class="role-category">joggers</mark></span
+                        >
+                    </button>
+                </div>
+            </section>
+            <section class="products-section" aria-labelledby="result-title">
+                <div class="result-heading">
+                    <h2 id="result-title">Preparing your search</h2>
+                    <p id="catalog-stats" class="catalog-stats">
+                        Loading the catalog snapshot…
+                    </p>
+                </div>
+                <div
+                    id="results"
+                    class="product-grid"
+                    aria-live="polite"
+                    aria-busy="true"
+                ></div>
+                <button id="load-more" class="load-more" type="button" hidden>
+                    Show more matches
+                </button>
+                <p class="snapshot-note">
+                    Vuori catalog snapshot · 13 October 2026 · Prices in USD.<br />Stock
+                    and prices may have changed. Product images load from
+                    Vuori’s CDN.
+                </p>
+            </section>
+            <section class="code-section narrow" aria-labelledby="use-title">
+                <h2 id="use-title">Use It in Your Code</h2>
+                <p class="section-copy">
+                    Pass a phrase and choose a backend. Get structured
+                    filters,<br class="desktop-break" />
+                    source spans, and diagnostics back.
+                </p>
+                <div class="code-block">
+                    <div class="code-caption">
+                        JavaScript
+                        <button id="copy-code" type="button">Copy code</button>
+                    </div>
+                    <pre class="api-code" tabindex="0"></pre>
+                </div>
+            </section>
+        </main>
+        <footer>
+            gpu-filter
+            <span
+                >A small experiment in understanding what you're looking
+                for.</span
+            >
+        </footer>
+        <script type="module" src="/src/main.ts"></script>
+    </body>
 </html>
