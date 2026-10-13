@@ -81,7 +81,7 @@
   },
   {
     "id": "conversation-5",
-    "query": "I\u2019m looking for white or grey pants",
+    "query": "I’m looking for white or grey pants",
     "shouldAccept": true,
     "expectedFilters": {
       "categories": [
@@ -338,7 +338,22 @@
   {
     "id": "conversation-19",
     "query": "white and grey pants",
-    "shouldAccept": false
+    "shouldAccept": true,
+    "expectedFilters": {
+      "colors": [
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        }
+      ],
+      "categories": [
+        "pants"
+      ]
+    }
   },
   {
     "id": "conversation-20",

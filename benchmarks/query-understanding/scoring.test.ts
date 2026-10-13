@@ -48,3 +48,9 @@ test('price suites preserve separate first-candidate and corrected-model freeze 
   assert.equal(sha(text),manifest.sha256);assert.equal(validateSuite(JSON.parse(text)).cases.length,count);assert.equal(manifest.baselineModel.version,version);assert.equal(manifest.overlapAudit.exactOverlaps,0);
  }
 });
+test('mixed-facet targets are frozen with the unchanged v6.1 model',()=>{
+ const text=readFileSync(new URL('./suites/mixed-facets-v1.json',import.meta.url),'utf8');
+ const manifest=JSON.parse(readFileSync(new URL('./suites/mixed-facets-v1.manifest.json',import.meta.url),'utf8'));
+ assert.equal(sha(text),manifest.sha256);assert.equal(validateSuite(JSON.parse(text)).cases.length,14);
+ assert.equal(manifest.baselineModel.version,'0.6.1');assert.equal(manifest.overlapAudit.exactOverlaps,0);
+});

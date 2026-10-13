@@ -8,9 +8,18 @@ import {validateFilter} from "../packages/core/src/schema.ts";
 import {adaptVuoriCatalogue} from "../packages/catalog-vuori/src/adapter.ts";
 import {enrichVuoriCatalogue} from "../packages/catalog-vuori/src/enrichment.ts";
 const fixtures = JSON.parse(readFileSync(new URL("./fixtures/facet-list-queries.json",import.meta.url),"utf8")) as {query:string;shouldAccept:boolean;expectedFilters?:unknown}[];
-test("rules support variable facet lists and refuse mixed or ungrouped Boolean scope",()=>{
+test("rules support variable facet lists and refuse ungrouped material or cross-facet logic",()=>{
  const parser=createRulesParser();
  for(const f of fixtures){const r=parser.parse(f.query);if(f.shouldAccept){assert.deepEqual(r.issues,[],f.query);assert.deepEqual(r.filters,f.expectedFilters,f.query);}else assert.ok(r.issues.length,f.query);}
+});
+test("color/category AND and OR are alternatives while material conjunction stays ALL",async()=>{
+ const cases=[
+  {query:'blue and pink or grey shorts and pants',expected:{colors:['blue','pink','grey'].map(value=>({kind:'group',value})),categories:['shorts','pants']}},
+  {query:'cotton and wool tops and shirts',expected:{materials:['cotton','wool'],categories:['top','shirt']}},
+  {query:'cotton or wool tops and shirts',expected:{materialsAny:['cotton','wool'],categories:['top','shirt']}},
+ ];
+ for(const c of cases)for(const backend of ['rules','cpu'] as const){const r=await parse(c.query,{backend});assert.equal(r.status,'ok',c.query+JSON.stringify(r.diagnostics));assert.deepEqual(r.filters,c.expected);for(const s of r.spans)assert.equal(c.query.slice(s.start,s.end),s.text);}
+ for(const query of ['cotton and wool or linen pants','pink pants or blue shorts','red pants and grey or blue shorts','red and unknowncolor pants'])for(const backend of ['rules','cpu'] as const)assert.equal((await parse(query,{backend})).status,'needs-clarification',query);
 });
 test("learned facet lists preserve exact filters and diagnostic offsets",async()=>{
  for(const f of fixtures){const r=await parse(f.query,{backend:"cpu"});assert.equal(r.backend,"cpu");if(f.shouldAccept){assert.equal(r.status,"ok",f.query+JSON.stringify(r.diagnostics));assert.deepEqual(r.filters,f.expectedFilters,f.query);if(r.filters.materialsAny)assert.ok(r.spans.filter(s=>s.role==="material").every(s=>s.field==="materialsAny"));}else assert.equal(r.status,"needs-clarification",f.query);for(const s of r.spans)assert.equal(f.query.slice(s.start,s.end),s.text);}

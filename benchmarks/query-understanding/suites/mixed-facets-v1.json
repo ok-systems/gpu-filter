@@ -1,0 +1,337 @@
+{
+  "id": "mixed-facets-v1",
+  "version": 1,
+  "authorship": "User-supplied motivating query plus assistant-authored targets frozen before evaluation; not human-labelled real-user traffic. Color/category AND and OR mean alternatives; material mixed logic and cross-facet OR require grouping.",
+  "cases": [
+    {
+      "id": "mixed-1",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Please find grey, pink and blue pants or short over $50 but under $200, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            },
+            {
+              "kind": "group",
+              "value": "pink"
+            },
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ],
+          "categories": [
+            "pants",
+            "shorts"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 5000,
+              "inclusive": false
+            },
+            "max": {
+              "amountMinor": 20000,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "mixed-2",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Please show blue and pink or white shorts or pants under $180, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            },
+            {
+              "kind": "group",
+              "value": "pink"
+            },
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ],
+          "categories": [
+            "shorts",
+            "pants"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 18000,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "mixed-3",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Find grey or red and blue pants and shorts over $40 please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            },
+            {
+              "kind": "group",
+              "value": "red"
+            },
+            {
+              "kind": "group",
+              "value": "blue"
+            }
+          ],
+          "categories": [
+            "pants",
+            "shorts"
+          ],
+          "price": {
+            "currency": "USD",
+            "min": {
+              "amountMinor": 4000,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "mixed-4",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Please find shirts and shorts or pants in white and pink, thanks.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "shirt",
+            "shorts",
+            "pants"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "white"
+            },
+            {
+              "kind": "group",
+              "value": "pink"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mixed-5",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Grey and grey or pink shorts and short under $60 please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "colors": [
+            {
+              "kind": "group",
+              "value": "grey"
+            },
+            {
+              "kind": "group",
+              "value": "pink"
+            }
+          ],
+          "categories": [
+            "shorts"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 6000,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "mixed-6",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Cotton and wool tops or shirts in red, blue and grey please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "materials": [
+            "cotton",
+            "wool"
+          ],
+          "categories": [
+            "top",
+            "shirt"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "red"
+            },
+            {
+              "kind": "group",
+              "value": "blue"
+            },
+            {
+              "kind": "group",
+              "value": "grey"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mixed-7",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Please find cotton or wool pants and shorts in blue or pink and white.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "materialsAny": [
+            "cotton",
+            "wool"
+          ],
+          "categories": [
+            "pants",
+            "shorts"
+          ],
+          "colors": [
+            {
+              "kind": "group",
+              "value": "blue"
+            },
+            {
+              "kind": "group",
+              "value": "pink"
+            },
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mixed-8",
+      "cohort": "contract",
+      "theme": "shopping-facet-lists",
+      "query": "Please find red, pink, blue and white pants, shorts and shirts under $190.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "colors": [
+            {
+              "kind": "group",
+              "value": "red"
+            },
+            {
+              "kind": "group",
+              "value": "pink"
+            },
+            {
+              "kind": "group",
+              "value": "blue"
+            },
+            {
+              "kind": "group",
+              "value": "white"
+            }
+          ],
+          "categories": [
+            "pants",
+            "shorts",
+            "shirt"
+          ],
+          "price": {
+            "currency": "USD",
+            "max": {
+              "amountMinor": 19000,
+              "inclusive": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "mixed-9",
+      "cohort": "clarify",
+      "theme": "requires-grouping-or-unsupported",
+      "query": "Please find pink pants or blue shorts under $160.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "mixed-10",
+      "cohort": "clarify",
+      "theme": "requires-grouping-or-unsupported",
+      "query": "Please find cotton and wool or nylon shirts under $130.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "mixed-11",
+      "cohort": "clarify",
+      "theme": "requires-grouping-or-unsupported",
+      "query": "Grey or pink shorts under $50 or over $200 please.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "mixed-12",
+      "cohort": "clarify",
+      "theme": "requires-grouping-or-unsupported",
+      "query": "Please find grey, pink and magiccolor pants or shorts.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "mixed-13",
+      "cohort": "clarify",
+      "theme": "requires-grouping-or-unsupported",
+      "query": "Please find grey and pink pants or shorts not blue.",
+      "expectation": {
+        "action": "clarify"
+      }
+    },
+    {
+      "id": "mixed-14",
+      "cohort": "clarify",
+      "theme": "requires-grouping-or-unsupported",
+      "query": "Please find red pants and grey or white shorts.",
+      "expectation": {
+        "action": "clarify"
+      }
+    }
+  ]
+}

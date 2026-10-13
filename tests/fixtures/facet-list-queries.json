@@ -370,7 +370,26 @@
   {
     "id": "list-19",
     "query": "red or white and grey pants",
-    "shouldAccept": false
+    "shouldAccept": true,
+    "expectedFilters": {
+      "colors": [
+        {
+          "kind": "group",
+          "value": "red"
+        },
+        {
+          "kind": "group",
+          "value": "white"
+        },
+        {
+          "kind": "group",
+          "value": "grey"
+        }
+      ],
+      "categories": [
+        "pants"
+      ]
+    }
   },
   {
     "id": "list-20",

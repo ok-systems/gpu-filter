@@ -16,7 +16,9 @@ export function facetLists(words: readonly string[], spans: readonly FacetSpan[]
       for (let t = previous.end; t < next.start; t++) connectors.push(t);
       group.push(next); end++;
     }
-    if (group.length > 1) result.push({spans:group, mode:hasAnd && !hasOr ? "all" : "any", mixed:hasOr && hasAnd, connectors});
+    // Shopping color/category lists are alternatives even when phrased with AND.
+    // Materials retain compositional ALL/ANY semantics; mixed material logic needs grouping.
+    if (group.length > 1) result.push({spans:group, mode:first.role === "material" && hasAnd && !hasOr ? "all" : "any", mixed:first.role === "material" && hasOr && hasAnd, connectors});
     i = end;
   }
   return result;
