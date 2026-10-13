@@ -27,6 +27,8 @@ packages/parser-model/src/  Model span decoding and strict validation
 packages/search/src/        Parser-independent query-to-catalog composition
 packages/gpu-filter/src/    Public async parse API and truthful backend reporting
 apps/demo/                 Vite browser playground and build-time data projection
+benchmarks/query-understanding/ Frozen query targets, evaluation code, reports and analysis
+benchmarks/performance/     Future controlled timing and device benchmarks
 apps/demo/gpu-validation.html Browser-run GPU/CPU/PyTorch parity checks
 tests/fixtures/queries.json 50 handwritten parser targets with expected issues
 tests/                     Core behavior and real-snapshot integration checks
@@ -137,3 +139,8 @@ handwritten suite is an evaluation set, not training input.
 Conversational phrasing and color alternatives: [guide](docs/conversational-filters.md).
 
 Variable-length colors, categories and material alternatives: [guide](docs/facet-lists.md).
+
+Fresh query evaluation: `npm run benchmark:queries`. See
+[benchmark findings](benchmarks/query-understanding/analysis.md) and
+[directory boundaries](benchmarks/README.md). Training targets, app code and
+benchmark targets/results stay in separate areas.

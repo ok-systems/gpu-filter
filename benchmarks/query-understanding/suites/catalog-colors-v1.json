@@ -1,0 +1,207 @@
+{
+  "id": "catalog-colors-v1",
+  "version": 1,
+  "authorship": "Assistant-authored supplementary exact-color targets grounded in captured catalogue, before evaluating these queries; not a real-user sample",
+  "cases": [
+    {
+      "id": "catalog-color-01",
+      "cohort": "contract",
+      "theme": "exact-catalog-color",
+      "query": "I would like joggers in Ink Heather please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "joggers"
+          ],
+          "colors": [
+            {
+              "kind": "name",
+              "value": "Ink Heather"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "catalog-color-02",
+      "cohort": "contract",
+      "theme": "exact-catalog-color",
+      "query": "Find me some joggers in Biscotti Heather.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "joggers"
+          ],
+          "colors": [
+            {
+              "kind": "name",
+              "value": "Biscotti Heather"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "catalog-color-03",
+      "cohort": "contract",
+      "theme": "exact-catalog-color",
+      "query": "Can I get Hemlock Heather joggers?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "joggers"
+          ],
+          "colors": [
+            {
+              "kind": "name",
+              "value": "Hemlock Heather"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "catalog-color-04",
+      "cohort": "contract",
+      "theme": "exact-catalog-color",
+      "query": "Please find joggers that are Blue Sea Heather.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "joggers"
+          ],
+          "colors": [
+            {
+              "kind": "name",
+              "value": "Blue Sea Heather"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "catalog-color-05",
+      "cohort": "contract",
+      "theme": "exact-catalog-color",
+      "query": "Find Pale Grey Heather joggers please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "joggers"
+          ],
+          "colors": [
+            {
+              "kind": "name",
+              "value": "Pale Grey Heather"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "catalog-color-06",
+      "cohort": "contract",
+      "theme": "exact-catalog-color",
+      "query": "I need Blue Coast Heather joggers.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "joggers"
+          ],
+          "colors": [
+            {
+              "kind": "name",
+              "value": "Blue Coast Heather"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "catalog-color-07",
+      "cohort": "contract",
+      "theme": "exact-catalog-color",
+      "query": "Please find joggers in Velvet Violet.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "joggers"
+          ],
+          "colors": [
+            {
+              "kind": "name",
+              "value": "Velvet Violet"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "catalog-color-08",
+      "cohort": "contract",
+      "theme": "exact-catalog-color",
+      "query": "Show some tees in Smokey Taupe please.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "colors": [
+            {
+              "kind": "name",
+              "value": "Smokey Taupe"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "catalog-color-09",
+      "cohort": "contract",
+      "theme": "exact-catalog-color",
+      "query": "Can I get a Salty Air tee?",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "t-shirt"
+          ],
+          "colors": [
+            {
+              "kind": "name",
+              "value": "Salty Air"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "catalog-color-10",
+      "cohort": "contract",
+      "theme": "exact-catalog-color",
+      "query": "Please show trousers in Dark Salt.",
+      "expectation": {
+        "action": "parse",
+        "filters": {
+          "categories": [
+            "pants"
+          ],
+          "colors": [
+            {
+              "kind": "name",
+              "value": "Dark Salt"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
