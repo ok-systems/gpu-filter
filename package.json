@@ -30,7 +30,7 @@
     "evaluate:lists": "node scripts/evaluate-lists.ts",
     "benchmark:queries": "node benchmarks/query-understanding/run.ts",
     "test:benchmarks": "node --test benchmarks/query-understanding/*.test.ts",
-    "generate:training": "node --max-old-space-size=8192 training/generate.ts",
+    "generate:training": "node --max-old-space-size=8192 training/generate.ts --fresh",
     "train:model": ".venv/bin/python training/train.py --epochs 32"
   },
   "devDependencies": {

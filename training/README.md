@@ -7,8 +7,7 @@ version suffixes; metadata retains versions and hashes for provenance.
 ```sh
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r training/requirements-lock.txt
-npm run generate:training -- --verify
-npm run generate:training
+npm run generate:training -- --fresh
 npm run train:model
 npm run test:model
 ```
@@ -17,9 +16,17 @@ Generation composes catalogue-grounded compact, conversational and list examples
 then adds neutral phrasing/currency, explicit prices and neutral `for` contexts.
 The helpers are named by purpose. `lineage.json` preserves intermediate manifests
 and reserved hashes needed to reproduce the current corpus without intermediate
-dataset directories. Every stage is checked against its recorded split hashes;
-changes fail before replacing output. `--verify` also checks the saved contract
-without writing datasets. Future changes require an explicit new training lineage.
+dataset directories. The default command reproduces that historical corpus: every stage is checked
+against its recorded split hashes, so changed inputs fail before replacing output.
+
+After refreshing or retagging the catalogue, use `npm run generate:training -- --fresh`.
+This generates from current inputs, excludes all currently reserved evaluation hashes
+at every stage, and writes a new manifest with the actual source, split and generator
+hashes. The historical `lineage.json` is unchanged. Use `--fresh --dry-run` to validate
+without writing, or `--fresh --verify` to reproduce and compare a saved fresh dataset.
+`--verify` without `--fresh` remains strict historical reproduction.
+Use `--output-dir=/path/to/dataset` to generate or verify in a separate directory. Generation never
+trains the model or changes frozen benchmark targets.
 
 Source styles use deterministic SHA-256 train/validation/test buckets (80/10/10).
 Template families are separately held out. Queries are deduplicated across splits,

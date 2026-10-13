@@ -38,7 +38,7 @@ suites is regression testing. A separate prices-v2 suite is frozen before v6.1
 inference for a new prospective check. All targets are assistant-authored.
 
 ```sh
-npm run generate:training
+npm run generate:training -- --fresh
 npm run train:model
 npm run test:model
 npm run check
