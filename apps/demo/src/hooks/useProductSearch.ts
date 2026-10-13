@@ -6,11 +6,13 @@ import type { ProductMatch } from "../../../../packages/core/src/types.ts";
 import type { Catalogue } from "./useCatalogue.ts";
 
 const INITIAL_QUERY = "Please find grey pants over $50 but under $200, thanks.";
+
 interface SearchRequest {
   query: string;
   backend: Backend;
   delay: number;
 }
+
 interface SearchResult {
   request: SearchRequest;
   output: ParseOutput | null;
@@ -20,11 +22,13 @@ interface SearchResult {
 }
 
 export function useProductSearch(catalogue: Catalogue | null) {
+
   const [request, setRequest] = useState<SearchRequest>({
     query: INITIAL_QUERY,
     backend: "webgpu",
     delay: 0,
   });
+
   const [result, setResult] = useState<SearchResult | null>(null);
   const [visible, setVisible] = useState(12);
 
@@ -34,6 +38,7 @@ export function useProductSearch(catalogue: Catalogue | null) {
     // Inference cannot be aborted, but cleanup prevents an older request from
     // replacing the results of a newer query or backend selection.
     let cancelled = false;
+
     async function search() {
       try {
         const output = await parse(request.query, {
@@ -44,9 +49,7 @@ export function useProductSearch(catalogue: Catalogue | null) {
         if (cancelled) return;
         const started = performance.now();
         const matches =
-          output.status === "ok"
-            ? matchCatalog(products, output.filters)
-            : [];
+          output.status === "ok" ? matchCatalog(products, output.filters) : [];
         setResult({
           request,
           output,
@@ -75,6 +78,7 @@ export function useProductSearch(catalogue: Catalogue | null) {
 
   const busy = catalogue !== null && result?.request !== request;
   const output = result?.request === request ? result.output : null;
+
   return {
     query: request.query,
     backend: request.backend,
