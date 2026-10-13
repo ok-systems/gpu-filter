@@ -38,31 +38,38 @@ function runRulesBackend(request: ParseRequest): CompletedExecution {
 
 async function runModelBackend(request: ParseRequest, startedAt: number): Promise<BackendExecution> {
   const inputIssue = validateModelInput(request.query);
+
   if (inputIssue) return { status: "needs-clarification", diagnostic: inputIssue };
 
   let loaded: LoadedModelRuntime;
+
   try {
     loaded = request.backend === "cpu" ? await loadCpuModel() : await loadWebGpuModel();
   } catch (error) {
     return { status: "unavailable", diagnostic: backendFailureDiagnostic("initialization", error) };
   }
+
   // Preserve the API's existing timing boundary: preflight plus model loading.
   const modelLoadMs = performance.now() - startedAt;
   const inferenceStartedAt = performance.now();
 
   let predictions: Prediction[];
+
   try {
     predictions = await loaded.model.predict(request.query);
   } catch (error) {
     return { status: "unavailable", diagnostic: backendFailureDiagnostic("inference", error) };
   }
+
   const inferenceMs = performance.now() - inferenceStartedAt;
 
   const analysis = decodePredictions(request.query, predictions, {
     defaultCurrency: request.currency,
     namedColors: request.namedColors,
   });
+
   const manifest = loaded.model.manifest;
+
   return {
     status: "completed",
     analysis,
