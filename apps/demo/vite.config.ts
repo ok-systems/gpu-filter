@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { enrichVuoriCatalogue } from "../../packages/catalog-vuori/src/enrichment.ts";
@@ -25,7 +26,7 @@ export default defineConfig({
   resolve: { alias: { "gpu-filter": fileURLToPath(new URL("../../packages/gpu-filter/src/index.ts", import.meta.url)) } },
   server: { host: "127.0.0.1", port: 5173, strictPort: true },
   build: { rolldownOptions: { input: { playground: fileURLToPath(new URL("index.html", import.meta.url)), validation: fileURLToPath(new URL("gpu-validation.html", import.meta.url)) } } },
-  plugins: [{
+  plugins: [react(), {
     name: "catalogue-snapshot",
     configureServer(server) {
       server.middlewares.use("/catalogue.json", (_req, res) => {
