@@ -3,6 +3,7 @@ import type { Category, ColorFilter, EcommerceFilter, Feature, Material, Gender,
 import type { Prediction } from "../../model-shared/src/index.ts";
 import type { QueryAnalysis, RulesOptions, TokenRole } from "../../parser-rules/src/index.ts";
 import { categoryAliases, colorGroupAliases, featureAliases, giftAliases, materialAliases, filler, genderAliases, sizeAliases } from "../../parser-rules/src/lexicon.ts";
+import { facetLists } from "../../parser-rules/src/facet-lists.ts";
 import { tokenize } from "../../tokenizer/src/index.ts";
 
 const key = (value: string) => tokenize(value).map(t => t.normalized).join(" ");
@@ -71,11 +72,23 @@ export function decodePredictions(query: string, predictions: readonly Predictio
     return { filters: validateFilter(f), tokens, issues: problems.map(({ code, phrase }) => ({ code, phrase })), issueSpans: problems.map(({ start, end }) => ({ start, end })) };
   }
   if (!tokens.length) { issue("unknown-term", 0, 0); return finish(); }
+  const predictedSpans = predictions.flatMap((p, i) => {
+    if (!p.label.startsWith("B-")) return [];
+    const role = p.label.slice(2); let end = i + 1;
+    while (predictions[end]?.label === `I-${role}`) end++;
+    return [{start:i,end,role}];
+  });
+  const lists = facetLists(predictions.map(p => p.normalized), predictedSpans);
+  const listAt = (i: number) => lists.find(g => g.spans.some(s => s.start === i));
+  const allowedOr = new Set(lists.filter(g => !g.mixed).flatMap(g => g.connectors));
+  for (const group of lists) {
+    if (group.mixed || (group.mode === "any" && predictedSpans.filter(s => s.role === group.spans[0]!.role).length !== group.spans.length)) issue("conflicting-filters", group.spans[0]!.start, group.spans.at(-1)!.end);
+  }
   // Unsupported operators are explicit global guards, independent of model confidence/labels.
   let globalRejection = false;
   tokens.forEach((t, i) => {
     if (["not", "without", "aren't", "isn't", "no", "excluding", "except"].includes(t.normalized)) { issue("unsupported-negation", i, tokens.length); globalRejection = true; }
-    if (t.normalized === "or" && !(predictions[i - 1]?.label.endsWith("-color") && predictions[i + 1]?.label === "B-color")) { issue("unsupported-or", Math.max(0, i - 1), tokens.length); globalRejection = true; }
+    if (t.normalized === "or" && !allowedOr.has(i)) { issue("unsupported-or", Math.max(0, i - 1), tokens.length); globalRejection = true; }
     if (t.normalized === "convert") { issue("unsupported-currency-conversion", i, tokens.length); globalRejection = true; }
     if (["cheap", "affordable", "budget", "expensive", "medium-priced"].includes(t.normalized)) issue("subjective-price", i, i + 1);
   });
@@ -136,11 +149,18 @@ export function decodePredictions(query: string, predictions: readonly Predictio
         else f.sizes = scalar(f.sizes, phraseKey, i, end);
       } else if (value === undefined) issue(role === "size" ? "ambiguous-size" : "unknown-term", i, end);
       else if (role === "gift") f.gift = true;
-      else if (role === "material") f.materials = [...new Set([...(f.materials ?? []), value as Material])];
-      else if (role === "category") f.categories = scalar(f.categories, value as Category, i, end);
+      else if (role === "material") {
+        const field = listAt(i)?.mode === "any" ? "materialsAny" : "materials";
+        if (field === "materialsAny" && lists.filter(g => g.spans[0]!.role === "material" && g.mode === "any").length > 1) issue("conflicting-filters", i, end);
+        else f[field] = [...new Set([...(f[field] ?? []), value as Material])];
+      }
+      else if (role === "category") {
+        if (listAt(i)?.mode === "any") f.categories = [...new Set([...(f.categories ?? []), value as Category])];
+        else f.categories = scalar(f.categories, value as Category, i, end);
+      }
       else if (role === "gender") f.genders = scalar(f.genders, value as Gender, i, end);
       else if (role === "color") {
-        if (predictions[i - 1]?.normalized === "or" && predictions[i - 2]?.label.endsWith("-color")) {
+        if (listAt(i)?.mode === "any") {
           const color = value as ColorFilter;
           if (!f.colors?.some(c => c.kind === color.kind && c.value === color.value)) f.colors = [...(f.colors ?? []), color];
         } else f.colors = scalar(f.colors, value as ColorFilter, i, end);

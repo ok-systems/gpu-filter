@@ -43,10 +43,11 @@ roles are diagnostic annotations, not the final training-label specification.
   variants. Sold-out-only requests require clarification because that behavior
   is not represented by `availableOnly: false`.
 
-Unknown phrases, negation, OR outside adjacent color alternatives, subjective price words, currency conversion,
+Unknown phrases, negation, OR outside adjacent color/category/material lists, subjective price words, currency conversion,
 ambiguous sizes, invalid price ranges, and conflicting repeated constraints
 produce issues. Phrases are preserved in their original spelling. Repeated
-identical facets are deduplicated. Adjacent colors joined with OR become alternatives; other repeated facets
+identical facets are deduplicated. Adjacent colors/categories joined with OR or commas become alternatives; materials
+use `materialsAny` for alternatives and `materials` for required values. Other repeated facets
 require clarification. Multiple features and materials are supported as AND.
 
 Different price clauses such as “over $50 under $100” currently produce a

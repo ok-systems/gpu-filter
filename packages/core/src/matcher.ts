@@ -20,6 +20,7 @@ export function matchCatalog(catalog: readonly CatalogProduct[], input: Ecommerc
   for (const product of catalog) {
     const colorways = product.colorways.flatMap(c => {
       if (f.gift && !c.accessory) return [];
+      if (f.materialsAny && !f.materialsAny.some(m => c.materials?.includes(m))) return [];
       if (f.materials && !f.materials.every(m => c.materials?.includes(m))) return [];
       if (f.categories && !f.categories.some(x => c.categories.includes(x))) return [];
       if (f.genders && !f.genders.some(x => c.genders.includes(x))) return [];

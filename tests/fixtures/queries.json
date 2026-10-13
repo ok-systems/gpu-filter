@@ -850,13 +850,13 @@
     "id": "query-45",
     "query": "shorts or joggers",
     "expected": {
-      "filters": {},
-      "issues": [
-        {
-          "code": "unsupported-or",
-          "phrase": "shorts or joggers"
-        }
-      ]
+      "filters": {
+        "categories": [
+          "shorts",
+          "joggers"
+        ]
+      },
+      "issues": []
     },
     "mustInclude": []
   },

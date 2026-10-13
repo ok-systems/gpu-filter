@@ -324,7 +324,16 @@
   {
     "id": "conversation-18",
     "query": "cotton or wool socks",
-    "shouldAccept": false
+    "shouldAccept": true,
+    "expectedFilters": {
+      "materialsAny": [
+        "cotton",
+        "wool"
+      ],
+      "categories": [
+        "socks"
+      ]
+    }
   },
   {
     "id": "conversation-19",

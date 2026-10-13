@@ -23,6 +23,8 @@ export interface EcommerceFilter {
   gift?: true;
   /** All required materials must be evidenced on the matching colorway; blends qualify. */
   materials?: Material[];
+  /** At least one evidenced material must be present on the matching colorway. */
+  materialsAny?: Material[];
   categories?: Category[];
   genders?: Gender[];
   colors?: ColorFilter[];
@@ -58,6 +60,8 @@ export interface CatalogVariant {
 export interface CatalogColorway {
   accessory?: boolean;
   materials?: Material[];
+  /** At least one evidenced material must be present on the matching colorway. */
+  materialsAny?: Material[];
   id: string;
   name: string;
   color: string;

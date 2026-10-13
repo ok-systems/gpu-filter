@@ -13,8 +13,8 @@ Open `http://127.0.0.1:5173/`. `npm run build:demo` produces the static site in
 ## Boundaries
 
 The active demo uses the 753-style expanded source capture and joins the derived
-gift/material labels at build time. Default query: `White or grey pants`,
-running v0.3.0 on WebGPU. Material presence includes blends/components; qualifiers
+gift/material labels at build time. Default query: `Red, white or grey pants under $200`,
+running v0.4.0 on WebGPU. Material presence includes blends/components; qualifiers
 such as exact percentages or mandatory blends require clarification.
 
 - `src/main.ts`: DOM rendering, local submission, cards, examples, pagination,
@@ -50,4 +50,4 @@ matching sizes. Other matching colors/lengths stay in the result rather than
 blending sizes across colors. Twelve cards render initially; "Show more" reveals
 the next twelve.
 
-Conversational grammar and current evaluation: `docs/conversational-filters.md`.
+Conversational grammar and current evaluation: `docs/facet-lists.md`.

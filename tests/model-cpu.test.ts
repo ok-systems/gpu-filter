@@ -81,7 +81,7 @@ test("public CPU parser executes the model, supplies metadata/spans, and matches
   const result = await parse(query, { backend: "cpu", namedColors: colors });
   assert.equal(result.backend, "cpu");
   assert.equal(result.status, "ok", JSON.stringify(result.diagnostics));
-  assert.equal(result.model?.version, "0.3.0");
+  assert.equal(result.model?.version, "0.4.0");
   assert.ok(result.model!.parameters > 13225);
   assert.ok(result.model!.downloadBytes > 52900);
   assert.ok(result.timing.inferenceMs! >= 0);

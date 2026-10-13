@@ -1,5 +1,6 @@
 import { validateFilter } from "../../core/src/schema.ts";
 import type { Category, ColorFilter, EcommerceFilter, Feature, Material, Gender, ParseResult, PriceBound, QueryIssue } from "../../core/src/types.ts";
+import { facetLists } from "./facet-lists.ts";
 import { tokenize } from "../../tokenizer/src/index.ts";
 import type { Token } from "../../tokenizer/src/index.ts";
 import { categoryAliases, colorGroupAliases, featureAliases, giftAliases, materialAliases, filler, genderAliases, sizeAliases } from "./lexicon.ts";
@@ -72,12 +73,25 @@ export function createRulesParser(options: RulesOptions = {}) {
       if (fraction.length > 2 || !Number.isSafeInteger(amountMinor)) return;
       return { end: i, amountMinor, currency };
     }
+    const identified = [];
+    for (let i = 0; i < tokens.length;) {
+      const e = entryAt(i);
+      if (e) { identified.push({start:i,end:i + e.words.length,role:e.role}); i += e.words.length; }
+      else i++;
+    }
+    const lists = facetLists(tokens.map(t => t.normalized), identified);
+    const listAt = (i: number) => lists.find(g => g.spans.some(s => s.start === i));
+    const allowedOr = new Set(lists.filter(g => !g.mixed).flatMap(g => g.connectors));
+    for (const group of lists) {
+      const role = group.spans[0]!.role;
+      if (group.mixed || (group.mode === "any" && identified.filter(s => s.role === role).length !== group.spans.length)) issue("conflicting-filters", group.spans[0]!.start, group.spans.at(-1)!.end);
+    }
     // Unsupported clauses are masked before extracting positive facets.
     for (let i = 0; i < tokens.length; i++) {
       if (word(i) !== "or") continue;
       const left = lexicon.find(e => e.words.every((w, j) => open(i - e.words.length + j) && word(i - e.words.length + j) === w));
       const right = entryAt(i + 1);
-      if (left?.role === "color" && right?.role === "color") { mark(i, i + 1, "ignored"); continue; }
+      if (allowedOr.has(i)) { mark(i, i + 1, "ignored"); continue; }
       issue("unsupported-or", left ? i - left.words.length : Math.max(0, i - 1), right ? i + 1 + right.words.length : Math.min(tokens.length, i + 2));
     }
     for (let i = 0; i < tokens.length; i++) {
@@ -152,12 +166,15 @@ export function createRulesParser(options: RulesOptions = {}) {
       }
       const e = entryAt(i);
       if (e) {
-        const previous = e.role === "category" ? f.categories : e.role === "gender" ? f.genders : e.role === "size" ? f.sizes : undefined;
-        if (previous?.some(v => v !== e.value) || (e.role === "color" && f.colors?.some(c => JSON.stringify(c) !== JSON.stringify(e.value)) && !(word(i - 1) === "or" && tokens[i - 2]?.role === "color"))) {
+        const previous = e.role === "category" && listAt(i)?.mode !== "any" ? f.categories : e.role === "gender" ? f.genders : e.role === "size" ? f.sizes : undefined;
+        if (previous?.some(v => v !== e.value) || (e.role === "color" && f.colors?.some(c => JSON.stringify(c) !== JSON.stringify(e.value)) && listAt(i)?.mode !== "any")) {
           issue("conflicting-filters", i, i + e.words.length); continue;
         }
         if (e.role === "gift") f.gift = true;
-        if (e.role === "material") f.materials = unique([...(f.materials ?? []), e.value as Material]);
+        if (e.role === "material") {
+          const field = listAt(i)?.mode === "any" ? "materialsAny" : "materials";
+          f[field] = unique([...(f[field] ?? []), e.value as Material]);
+        }
         if (e.role === "category") f.categories = unique([...(f.categories ?? []), e.value as Category]);
         if (e.role === "gender") f.genders = unique([...(f.genders ?? []), e.value as Gender]);
         if (e.role === "feature") f.features = unique([...(f.features ?? []), e.value as Feature]);

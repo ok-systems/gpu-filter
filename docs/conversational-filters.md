@@ -1,5 +1,7 @@
 # Conversational filters (model v0.3.0)
 
+Historical v3 milestone. Current list/material semantics are in [facet lists](facet-lists.md).
+
 ```ts
 import { parse } from "gpu-filter";
 await parse("White or grey pants", { backend: "webgpu" });

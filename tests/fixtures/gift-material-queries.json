@@ -203,7 +203,14 @@
   {
     "id": "tag-19",
     "query": "cotton or wool gifts",
-    "shouldAccept": false
+    "shouldAccept": true,
+    "expectedFilters": {
+      "materialsAny": [
+        "cotton",
+        "wool"
+      ],
+      "gift": true
+    }
   },
   {
     "id": "tag-20",

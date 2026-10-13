@@ -92,5 +92,8 @@ The demo imports `parse` by package name. On `status === "ok"`, filters go to
 catalog projection in its Vite config, and parsing in library packages. Matching
 stays independent of the selected parser and its inference runtime.
 
-The active v0.3.0 model adds conversational phrasing, socks and adjacent color
+The v0.3.0 model added conversational phrasing, socks and adjacent color
 alternatives. See [conversational filters](conversational-filters.md).
+
+The active v0.4.0 model adds lists of colors/categories/materials and the
+`materialsAny` field for alternatives. See [facet lists](facet-lists.md).

@@ -2,12 +2,14 @@ import { parse } from "gpu-filter";
 import { loadCpuModel, loadWebGpuModel } from "../../../packages/gpu-filter/src/model-loader.ts";
 import { createEncoder } from "../../../packages/model-shared/src/index.ts";
 import { shader } from "../../../packages/model-webgpu/src/shader.ts";
+import { colorGroupAliases, categoryAliases, materialAliases } from "../../../packages/parser-rules/src/lexicon.ts";
 import type { ParseResult } from "../../../packages/core/src/types.ts";
 
 interface Data {
   parity: { query: string; tokenIds: number[]; logits: number[][]; labelIds: number[] }[];
   queries: { id: string; query: string; expected: ParseResult }[];
   colors: string[];
+  listQueries: { id: string; query: string; shouldAccept: boolean; expectedFilters?: unknown }[];
   conversationQueries: { id: string; query: string; shouldAccept: boolean; expectedFilters?: unknown }[];
   tagQueries: { id: string; query: string; shouldAccept: boolean; expectedFilters?: unknown }[];
 }
@@ -102,6 +104,28 @@ button.addEventListener("click", async () => {
         else { require(actual.status === "needs-clarification", `Unsupported Boolean scope accepted: ${fixture.query}`); conversationBlocked++; }
       }
     });
+    let listExact = 0, listBlocked = 0;
+    await check("Variable facet lists: colors, categories, material ANY/ALL and Boolean scope", async () => {
+      for (const fixture of data.listQueries) {
+        const [actual, reference] = await Promise.all([parse(fixture.query, {backend:"webgpu"}), parse(fixture.query, {backend:"cpu"})]);
+        require(actual.backend === "webgpu", "List query did not run on GPU");
+        require(same({status:actual.status, filters:actual.filters, diagnostics:actual.diagnostics, spans:actual.spans}, {status:reference.status, filters:reference.filters, diagnostics:reference.diagnostics, spans:reference.spans}), `List parity: ${fixture.query}`);
+        if (fixture.shouldAccept) { require(actual.status === "ok" && same(actual.filters, fixture.expectedFilters), `List coverage: ${fixture.query}`); listExact++; }
+        else { require(actual.status === "needs-clarification", `Unsupported list scope accepted: ${fixture.query}`); listBlocked++; }
+      }
+    });
+    await check("Lists beyond training lengths: all colors, categories and materials", async () => {
+      const cases = [
+        {query:`${colorGroupAliases.map(([,a])=>a[0]).join(" or ")} pants`,expected:{colors:colorGroupAliases.map(([value])=>({kind:"group",value})),categories:["pants"]}},
+        {query:categoryAliases.map(([,a])=>a[0]).join(" or "),expected:{categories:categoryAliases.map(([v])=>v)}},
+        {query:`${materialAliases.map(([,a])=>a[0]).join(" or ")} tops`,expected:{materialsAny:materialAliases.map(([v])=>v),categories:["top"]}},
+      ];
+      for (const fixture of cases) {
+        const [actual, reference] = await Promise.all([parse(fixture.query,{backend:"webgpu"}),parse(fixture.query,{backend:"cpu"})]);
+        require(actual.backend === "webgpu" && actual.status === "ok" && same(actual.filters,fixture.expected), "Long list failed exact filters");
+        require(same({status:actual.status,filters:actual.filters,diagnostics:actual.diagnostics,spans:actual.spans},{status:reference.status,filters:reference.filters,diagnostics:reference.diagnostics,spans:reference.spans}), "Long list CPU/GPU disagreement");
+      }
+    });
     await check("Empty/oversized queries are rejected before GPU initialization/inference", async () => {
       for (const query of ["", Array(129).fill("black").join(" ")]) {
         const result = await parse(query, { backend: "webgpu" });
@@ -124,10 +148,12 @@ button.addEventListener("click", async () => {
       handwritten: { total: data.queries.length, gpuCpuOutputMatches: data.queries.length, supportedAcceptedWithExactFilters: supportedExact, supportedBlocked, unsupportedBlocked, incorrectAccepted: 0 },
       giftMaterialQueries: { total: data.tagQueries.length, gpuCpuOutputMatches: data.tagQueries.length, acceptedWithExactFilters: tagExact, blocked: tagBlocked, incorrectAccepted: 0 },
       conversationalQueries: {total:data.conversationQueries.length, gpuCpuOutputMatches:data.conversationQueries.length, exactAccepted:conversationExact, unsupportedBlocked:conversationBlocked, incorrectAccepted:0},
+      facetListQueries: {total:data.listQueries.length, gpuCpuOutputMatches:data.listQueries.length, exactAccepted:listExact, unsupportedBlocked:listBlocked, incorrectAccepted:0},
+      extendedLists: {total:3, gpuCpuOutputMatches:3, allExact:true},
       limitations: ["Single browser/adapter validation; not a portability or performance benchmark.", "Synthetic training coverage gaps remain; GPU does not improve model accuracy.", "Device recreation tested with explicit disposal, not a real driver failure."],
     };
     reportElement.textContent = JSON.stringify(report, null, 2);
-    status.textContent = `Passed ${checks.length} checks. GPU/CPU outputs agree on all ${data.queries.length + data.tagQueries.length + data.conversationQueries.length} development queries.`;
+    status.textContent = `Passed ${checks.length} checks. GPU/CPU outputs agree on all ${data.queries.length + data.tagQueries.length + data.conversationQueries.length + data.listQueries.length} development queries.`;
   } catch (error) {
     status.textContent = "Validation did not pass.";
     reportElement.textContent = JSON.stringify({ passed: false, error: error instanceof Error ? error.message : String(error) }, null, 2);

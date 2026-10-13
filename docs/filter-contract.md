@@ -33,6 +33,9 @@ variant. A black size S and a blue size M cannot satisfy a black size M query.
   same colorway. Blends/components may qualify; percentages and mandatory
   blend/organic/recycled qualifiers require clarification.
 
+- `materialsAny`: at least one listed source-evidenced material must be present
+  on the matching colorway. Can be combined with required `materials` in structured filters.
+
 - Categories: jacket, hoodie, vest, sweatshirt, joggers, pants, shorts,
   boardshorts, leggings, shirt, t-shirt, polo, tank, bra, dress, skirt, shoes,
   hat, bag, underwear, accessory, top, socks.
@@ -52,7 +55,7 @@ variant. A black size S and a blue size M cannot satisfy a black size M query.
 
 Values within categories, genders, colors, or sizes are OR; separate facets are
 AND. The structured API supports multi-value facets. Natural-language OR currently
-supports adjacent color alternatives; other OR scopes require clarification.
+supports adjacent color/category/material lists; cross-clause OR requires clarification.
 
 The Vuori adapter maps category nouns in colorway names/subtitles and uses the
 source type as fallback. Some source colorways have an empty type; for those,
@@ -105,6 +108,8 @@ as an unknown feature until an authoritative source-to-feature mapping is added.
 Do not train on this suite; use separate synthetic data and held-out template
 families when training the model.
 
-Adjacent color OR expressions now populate the existing `colors` alternatives.
-Different facets still require the same matching colorway/variant. OR across
-clauses/materials/prices is unsupported. Socks are a distinct category.
+Adjacent color/category lists populate existing alternatives. Material OR uses
+`materialsAny`; material AND keeps `materials`. Different facets require the
+same matching colorway/variant. Cross-clause and price OR remain unsupported.
+
+Current list grammar and ALL/ANY semantics: [facet lists](facet-lists.md).

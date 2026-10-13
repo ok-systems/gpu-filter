@@ -49,11 +49,11 @@ const fields: Partial<Record<TokenRole, keyof EcommerceFilter>> = {
   gift: "gift", material: "materials", category: "categories", gender: "genders", color: "colors", feature: "features", size: "sizes", price: "price", availability: "availableOnly",
 };
 const messages: Record<string, string> = {
-  "unsupported-negation": "Negation is not supported yet.", "unsupported-or": "Only adjacent color alternatives are supported; this OR expression needs grouping.",
+  "unsupported-negation": "Negation is not supported yet.", "unsupported-or": "Only lists within colors, categories or materials support OR; this expression needs grouping.",
   "subjective-price": "Use an explicit price limit or range.", "unsupported-currency-conversion": "Currency conversion is not supported.",
   "ambiguous-size": "Specify a supported clothing size; numeric shoe sizing needs clarification.",
   "unknown-term": "This phrase is not in the supported vocabulary.", "invalid-price": "Use a valid price range with at most two decimal places and one currency.",
-  "conflicting-filters": "Use color alternatives with OR, one value for other facets, and a single price clause.",
+  "conflicting-filters": "Use one coherent list per facet, avoid mixing AND/OR in a list, and use a single price clause.",
   "uncertain-model": "The model could not confidently recognize this phrase. Try a supported term or the rules backend.",
 };
 
@@ -92,10 +92,11 @@ export async function parse(query: string, options: ParseOptions = {}): Promise<
   } else analysis = createRulesParser({ defaultCurrency: options.currency ?? "USD", namedColors: options.namedColors }).analyze(query);
   const spans: SourceSpan[] = [];
   for (const t of analysis.tokens) {
+    const field = t.role === "material" && analysis.filters.materialsAny ? "materialsAny" : fields[t.role];
     const previous = spans.at(-1);
     if (previous?.role === t.role && /^\s*$/.test(query.slice(previous.end, t.start))) {
       previous.end = t.end; previous.text = query.slice(previous.start, t.end);
-    } else spans.push({ start: t.start, end: t.end, text: t.text, role: t.role, ...(fields[t.role] ? { field: fields[t.role] } : {}) });
+    } else spans.push({ start: t.start, end: t.end, text: t.text, role: t.role, ...(field ? { field } : {}) });
   }
   const diagnostics: Diagnostic[] = analysis.issues.map((i, index) => ({ code: i.code, severity: "error",
     message: `${messages[i.code]}${i.phrase ? ` (${i.phrase})` : " Enter a query."}`, ...analysis.issueSpans[index] }));

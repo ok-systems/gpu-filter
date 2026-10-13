@@ -32,7 +32,10 @@
     "build": "npm run build:api && npm run build:demo",
     "generate:training:v3": "node scripts/generate-training-v3.ts",
     "train:model:v3": ".venv/bin/python training/train.py --dataset-dir data/training/v3 --output-dir models/tiny-filter-v3 --version 0.3.0 --epochs 32",
-    "evaluate:conversation": "node scripts/evaluate-conversation.ts"
+    "evaluate:conversation": "node scripts/evaluate-conversation.ts",
+    "generate:training:v4": "node scripts/generate-training-v4.ts",
+    "train:model:v4": ".venv/bin/python training/train.py --dataset-dir data/training/v4 --output-dir models/tiny-filter-v4 --version 0.4.0 --epochs 32",
+    "evaluate:lists": "node scripts/evaluate-lists.ts"
   },
   "devDependencies": {
     "@types/node": "^26.0.0",

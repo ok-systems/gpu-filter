@@ -18,7 +18,7 @@ for (const fixture of fixtures) {
     expected: fixture.expected, actual: { filters: actual.filters, diagnosticCodes: codes } });
 }
 const loaded = await loadCpuModel();
-const parity = JSON.parse(await readFile(new URL("../models/tiny-filter-v3/parity.json", import.meta.url), "utf8")) as { tokenIds: number[]; logits: number[][] }[];
+const parity = JSON.parse(await readFile(new URL("../models/tiny-filter-v4/parity.json", import.meta.url), "utf8")) as { tokenIds: number[]; logits: number[][] }[];
 let maxAbsoluteLogitError = 0;
 for (const fixture of parity) {
   const actual = loaded.model.forward(fixture.tokenIds);
@@ -46,6 +46,6 @@ const report = {
     "Rejection spans/codes can differ from the rules baseline, particularly unknown terms and unsupported clause scope."],
   failures: rows.filter(row => !row.filterMatch || !row.issueCodesMatch),
 };
-if (process.argv.includes("--write")) await writeFile(new URL("../models/tiny-filter-v3/cpu-evaluation.json", import.meta.url), JSON.stringify(report, null, 2) + "\n");
+if (process.argv.includes("--write")) await writeFile(new URL("../models/tiny-filter-v4/cpu-evaluation.json", import.meta.url), JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report, null, 2));
 if (wrongAccepted.length || unsafeAccepted.length) process.exitCode = 1;

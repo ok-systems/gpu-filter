@@ -15,10 +15,11 @@ export function styleSplit(id: string): Split {
   return bucket < 8 ? "train" : bucket === 8 ? "validation" : "test";
 }
 
-export function generateV2(rows: ProductRow[], perTemplate = 1200, conversational = false): Record<Split, GroundedExample[]> {
+export function generateV2(rows: ProductRow[], perTemplate = 1200, conversational = false, listMode = false): Record<Split, GroundedExample[]> {
   let state = 20261013;
   const random = () => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return state / 4294967296; };
   const pick = <T>(a: readonly T[]) => a[Math.floor(random() * a.length)]!;
+  const shuffle = <T>(values: readonly T[]) => { const a = [...values]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [a[i], a[j]] = [a[j]!, a[i]!]; } return a; };
   const pools = { train: rows.filter(r => styleSplit(r.styleId) === "train"), validation: rows.filter(r => styleSplit(r.styleId) === "validation"), test: rows.filter(r => styleSplit(r.styleId) === "test") };
   const data: Record<Split, GroundedExample[]> = { train: [], validation: [], test: [] };
   const seen = new Set<string>();
@@ -40,6 +41,13 @@ export function generateV2(rows: ProductRow[], perTemplate = 1200, conversationa
       if (categories.length && random() < .85) {
         const value = conversational && random() < .3 ? pick(categoryAliases)[0] : pick(categories); set("category", pick(categoryAliases.find(([c]) => c === value)![1]), "category"); f.categories = [value];
       }
+      if (listMode && f.categories && random() < .7) {
+        const count = 2 + Math.floor(random() * 5);
+        const choices = [f.categories[0]!, ...shuffle(categoryAliases.map(([v]) => v).filter(v => v !== f.categories![0])).slice(0, count - 1)];
+        const comma = random() < .65;
+        parts.category = choices.flatMap((value,i) => [...(i ? [{text:comma && i < choices.length - 1 ? "," : comma && random() < .5 ? ", or" : "or"}] : []), {text:pick(categoryAliases.find(([v])=>v===value)![1]),role:"category" as const}]);
+        f.categories = choices;
+      }
       if (random() < .5) { const [value, aliases] = pick(genderAliases); set("gender", pick(aliases), "gender"); f.genders = [value]; }
       if (random() < (conversational ? .8 : .4)) {
         const color = conversational && random() < .8 ? pick(colorGroupAliases) : undefined;
@@ -54,6 +62,12 @@ export function generateV2(rows: ProductRow[], perTemplate = 1200, conversationa
           parts.color!.push({text: "or"}, {text: pick(other[1]), role: "color"});
           f.colors.push({kind: "group", value: other[0]});
         }
+      }
+      if (listMode && random() < .85) {
+        const choices = shuffle(colorGroupAliases).slice(0, 2 + Math.floor(random() * 7));
+        const comma = random() < .65;
+        parts.color = choices.flatMap(([value,aliases],i) => [...(i ? [{text:comma && i < choices.length-1 ? "," : comma && random() < .5 ? ", or" : "or"}] : []), {text:pick(aliases),role:"color" as const}]);
+        f.colors = choices.map(([value])=>({kind:"group" as const,value}));
       }
       if (random() < .45) {
         const [value, aliases] = pick(sizeAliases);
@@ -71,6 +85,13 @@ export function generateV2(rows: ProductRow[], perTemplate = 1200, conversationa
         if (evidenced.length > 1 && random() < .25) { const other = pick(evidenced.filter(m => m !== values[0])); values.push(other); }
         parts.material = values.flatMap((m, i) => [...(i ? [{ text: "and" }] : []), { text: pick(materialAliases.find(([v]) => v === m)![1]), role: "material" as const }]); f.materials = values;
         if (random() < .35) parts.material.unshift({ text: pick(["made from", "made of", "with"]) });
+      }
+      if (listMode && random() < .7) {
+        const choices = shuffle(materialAliases).slice(0, 2 + Math.floor(random()*5));
+        const any = random() < .7, comma = random() < .65;
+        parts.material = choices.flatMap(([value,aliases],i)=>[...(i ? [{text:comma && i < choices.length-1 ? "," : any ? "or" : "and"}] : []),{text:pick(aliases),role:"material" as const}]);
+        delete f.materials;
+        if(any) f.materialsAny=choices.map(([value])=>value); else f.materials=choices.map(([value])=>value);
       }
       if (random() < .3) { set("gift", pick(giftAliases), "gift"); f.gift = true; }
       if (random() < .2) { const [value, aliases] = pick(featureAliases); set("feature", pick(aliases), "feature"); f.features = [value]; }
