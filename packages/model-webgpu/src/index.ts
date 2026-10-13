@@ -5,6 +5,7 @@ import {
   validateManifest,
   validateTokenIds,
 } from "../../model-shared/src/index.ts";
+
 import type { ModelManifest, Prediction } from "../../model-shared/src/index.ts";
 import { shader } from "./shader.ts";
 
@@ -18,6 +19,7 @@ export class WebGpuError extends Error {
     this.name = "WebGpuError";
   }
 }
+
 export interface WebGpuModel {
   manifest: ModelManifest;
   readonly usable: boolean;
@@ -56,38 +58,47 @@ export async function createWebGpuModel(
       "WebGPU is not exposed in this environment. Use a supporting browser on HTTPS or localhost.",
     );
   }
+
   const m = validateManifest(manifest);
   const values = readWeights(m, bytes);
   const adapter = await gpu.requestAdapter({ powerPreference: "low-power" });
+
   if (!adapter) {
     throw new WebGpuError("backend-unavailable", "No WebGPU adapter is available.");
   }
+
   if (adapter.info?.isFallbackAdapter) {
     throw new WebGpuError(
       "backend-unavailable",
       "Only a software fallback adapter is available; hardware GPU inference was not started.",
     );
   }
+
   const device = await adapter.requestDevice({ label: "gpu-filter model" });
   let usable = true;
   let lossMessage = "WebGPU device is no longer usable.";
+
   void device.lost.then((info) => {
     usable = false;
     lossMessage = `WebGPU device lost: ${info.message || info.reason}`;
   });
+
   device.addEventListener("uncapturederror", () => {
     usable = false;
     lossMessage = "An uncaptured WebGPU error invalidated the model runtime.";
   });
+
   let weights: GPUBuffer | undefined;
   const offsets = new Map(m.tensors.map((t) => [t.name, t.byteOffset / 4]));
   const encode = createEncoder(m);
   const info = adapter.info;
+
   try {
     device.pushErrorScope("out-of-memory");
     device.pushErrorScope("validation");
     let pipelines: GPUComputePipeline[];
     let layout: GPUBindGroupLayout;
+
     try {
       weights = device.createBuffer({
         label: "trained weights",
@@ -130,14 +141,17 @@ export async function createWebGpuModel(
         throw new WebGpuError("gpu-initialization-failed", (validation ?? memory)!.message);
       }
     }
+
     if (!usable) {
       throw new WebGpuError("gpu-device-lost", lossMessage);
     }
+
     const trainedWeights = weights!;
     let tail = Promise.resolve();
 
     /** Run one inference request and clean up its temporary GPU buffers. */
     async function execute(ids: readonly number[]): Promise<Float32Array> {
+
       if (!usable) {
         throw new WebGpuError("gpu-device-lost", lossMessage);
       }
@@ -153,10 +167,13 @@ export async function createWebGpuModel(
         temporary.push(b);
         return b;
       };
+
       device.pushErrorScope("out-of-memory");
       device.pushErrorScope("validation");
+
       let result: Float32Array | undefined;
       let failure: unknown;
+
       try {
         const tokenIds = buffer(
           "tokens",
@@ -164,20 +181,24 @@ export async function createWebGpuModel(
           GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
         );
         device.queue.writeBuffer(tokenIds, 0, new Uint32Array(ids));
+
         const dummy = buffer("unused embedding input", 4, GPUBufferUsage.STORAGE);
         const embedded = buffer("embeddings", ids.length * 24 * 4, GPUBufferUsage.STORAGE);
         const hidden1 = buffer("hidden 1", ids.length * 32 * 4, GPUBufferUsage.STORAGE);
         const hidden2 = buffer("hidden 2", ids.length * 32 * 4, GPUBufferUsage.STORAGE);
+
         const logits = buffer(
           "logits",
           ids.length * m.contract.labels.length * 4,
           GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC,
         );
+
         const readback = buffer(
           "logit readback",
           ids.length * m.contract.labels.length * 4,
           GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ,
         );
+
         const command = device.createCommandEncoder({ label: "filter inference" });
 
         /** Encode the bindings and compute dispatch for one model layer. */
@@ -218,18 +239,24 @@ export async function createWebGpuModel(
           pass.dispatchWorkgroups(Math.ceil((ids.length * outWidth) / 64));
           pass.end();
         }
+
         stage(pipelines[0]!, dummy, embedded, 0, 24, "embedding");
         stage(pipelines[1]!, embedded, hidden1, 24, 32, "conv1");
         stage(pipelines[1]!, hidden1, hidden2, 32, 32, "conv2");
         stage(pipelines[2]!, hidden2, logits, 32, m.contract.labels.length, "classifier");
+
         command.copyBufferToBuffer(logits, 0, readback, 0, readback.size);
         device.queue.submit([command.finish()]);
+
         await readback.mapAsync(GPUMapMode.READ);
+
         result = new Float32Array(readback.getMappedRange().slice(0));
         readback.unmap();
+
         if (!usable) {
           throw new WebGpuError("gpu-device-lost", lossMessage);
         }
+
         if (result.some((v) => !Number.isFinite(v))) {
           throw new WebGpuError("gpu-inference-failed", "GPU returned non-finite logits.");
         }
@@ -240,8 +267,10 @@ export async function createWebGpuModel(
           b.destroy();
         }
       }
+
       const validation = await device.popErrorScope();
       const memory = await device.popErrorScope();
+
       if (failure || validation || memory) {
         if (!usable) {
           throw new WebGpuError("gpu-device-lost", lossMessage);
@@ -267,6 +296,7 @@ export async function createWebGpuModel(
       );
       return run;
     }
+
     return {
       manifest: m /** Report whether this GPU runtime can still accept requests. */,
       get usable() {

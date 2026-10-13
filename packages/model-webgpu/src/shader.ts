@@ -6,10 +6,8 @@ struct Params {
   out_width: u32,
   weight_offset: u32,
   bias_offset: u32,
-  unused0: u32,
-  unused1: u32,
-  unused2: u32,
 };
+
 @group(0) @binding(0) var<storage, read> weights: array<f32>;
 @group(0) @binding(1) var<storage, read> ids: array<u32>;
 @group(0) @binding(2) var<storage, read> inputs: array<f32>;
@@ -65,10 +63,12 @@ fn classifier(@builtin(global_invocation_id) gid: vec3<u32>) {
   let position = index / params.out_width;
   let label = index % params.out_width;
   var sum = weights[params.bias_offset + label];
+
   for (var channel = 0u; channel < params.in_width; channel++) {
     sum += inputs[position * params.in_width + channel] *
       weights[params.weight_offset + label * params.in_width + channel];
   }
+
   outputs[index] = sum;
 }
 `;
