@@ -21,9 +21,9 @@ let assets: Promise<{ manifest: ModelManifest; bytes: Uint8Array; downloadBytes:
 export function loadModelAssets() {
   if (!assets) assets = (async () => {
     // Vite rewrites these known assets for the demo and embeds them in the standalone ESM build.
-    const manifestBytes = await readAsset(new URL("../../../models/tiny-filter-v2/manifest.json", import.meta.url));
+    const manifestBytes = await readAsset(new URL("../../../models/tiny-filter-v3/manifest.json", import.meta.url));
     const manifest = validateManifest(JSON.parse(new TextDecoder().decode(manifestBytes)));
-    const bytes = await readAsset(new URL("../../../models/tiny-filter-v2/weights.bin", import.meta.url));
+    const bytes = await readAsset(new URL("../../../models/tiny-filter-v3/weights.bin", import.meta.url));
     const hash = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes as Uint8Array<ArrayBuffer>))].map(v => v.toString(16).padStart(2, "0")).join("");
     if (hash !== manifest.weightsSha256) throw new Error("Model weight integrity check failed");
     return { manifest, bytes, downloadBytes: manifestBytes.length + bytes.length };

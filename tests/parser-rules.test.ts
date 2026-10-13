@@ -55,9 +55,9 @@ test("repeated bounds and unsupported operators cannot silently overwrite constr
   assert.ok(parser.parse("jackets under $100 over $50").issues.some(i => i.code === "conflicting-filters"));
   assert.ok(parser.parse("jackets less than $100").issues.length > 0);
 });
-test("negation and OR mask affected facets; no named-color substring matching", () => {
+test("negation masks affected facets; named color alternatives stay exact", () => {
   assert.equal(parser.parse("not waterproof jackets").filters.features, undefined);
-  assert.equal(parser.parse("Charcoal Heather or Navy Heather joggers").filters.colors, undefined);
+  assert.deepEqual(parser.parse("Charcoal Heather or Navy Heather joggers").filters.colors, [{kind:"name",value:"Charcoal Heather"},{kind:"name",value:"Navy Heather"}]);
   assert.ok(parser.parse("blueish jackets").issues.some(i => i.phrase === "blueish"));
 });
 test("numeric shoe sizes are not mistaken for clothing waist sizes", () => {

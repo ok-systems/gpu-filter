@@ -1,7 +1,7 @@
 [
   {
     "id": "query-01",
-    "query": "men’s black joggers under $120",
+    "query": "men\u2019s black joggers under $120",
     "expected": {
       "filters": {
         "categories": [
@@ -32,7 +32,7 @@
   },
   {
     "id": "query-02",
-    "query": "women’s leggings size M",
+    "query": "women\u2019s leggings size M",
     "expected": {
       "filters": {
         "categories": [
@@ -586,7 +586,7 @@
   },
   {
     "id": "query-31",
-    "query": "jackets under €100",
+    "query": "jackets under \u20ac100",
     "expected": {
       "filters": {
         "categories": [
@@ -606,7 +606,7 @@
   },
   {
     "id": "query-32",
-    "query": "shorts under £60",
+    "query": "shorts under \u00a360",
     "expected": {
       "filters": {
         "categories": [
@@ -867,14 +867,19 @@
       "filters": {
         "categories": [
           "jacket"
+        ],
+        "colors": [
+          {
+            "kind": "group",
+            "value": "black"
+          },
+          {
+            "kind": "group",
+            "value": "blue"
+          }
         ]
       },
-      "issues": [
-        {
-          "code": "unsupported-or",
-          "phrase": "black or blue"
-        }
-      ]
+      "issues": []
     },
     "mustInclude": []
   },

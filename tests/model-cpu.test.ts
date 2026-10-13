@@ -55,7 +55,7 @@ test("decoder refuses unconfident spans, unknown words, dropped facets and unsup
   assert.ok(decodePredictions(query, predictions.map(t => ({ ...t, confidence: NaN }))).issues.some(i => i.code === "uncertain-model"));
   const dropped = predictions.map(t => t.normalized === "black" ? { ...t, label: "O", confidence: 1 } : t);
   assert.ok(decodePredictions(query, dropped).issues.some(i => i.code === "unknown-term"));
-  for (const [text, code] of [["jackets not black", "unsupported-negation"], ["black or blue jackets", "unsupported-or"], ["convert prices to euros", "unsupported-currency-conversion"], ["cheap joggers", "subjective-price"]]) {
+  for (const [text, code] of [["jackets not black", "unsupported-negation"], ["white pants or grey socks", "unsupported-or"], ["convert prices to euros", "unsupported-currency-conversion"], ["cheap joggers", "subjective-price"]]) {
     assert.ok(decodePredictions(text!, model.predict(text!), { namedColors: colors }).issues.some(i => i.code === code));
   }
   assert.ok(decodePredictions("xyznew jackets", model.predict("xyznew jackets")).issues.some(i => i.code === "uncertain-model"));
@@ -81,7 +81,7 @@ test("public CPU parser executes the model, supplies metadata/spans, and matches
   const result = await parse(query, { backend: "cpu", namedColors: colors });
   assert.equal(result.backend, "cpu");
   assert.equal(result.status, "ok", JSON.stringify(result.diagnostics));
-  assert.equal(result.model?.version, "0.2.0");
+  assert.equal(result.model?.version, "0.3.0");
   assert.ok(result.model!.parameters > 13225);
   assert.ok(result.model!.downloadBytes > 52900);
   assert.ok(result.timing.inferenceMs! >= 0);

@@ -1,6 +1,7 @@
 import type { Category, Feature, Gender } from "../../core/src/types.ts";
 
 export const categoryAliases: [Category, string[]][] = [
+  ["socks", ["sock", "socks"]],
   ["jacket", ["jacket", "jackets", "coat", "coats"]], ["hoodie", ["hoodie", "hoodies"]],
   ["vest", ["vest", "vests"]], ["sweatshirt", ["sweatshirt", "sweatshirts"]],
   ["joggers", ["jogger", "joggers", "sweatpants"]], ["pants", ["pant", "pants", "trousers", "chinos"]],
@@ -36,7 +37,7 @@ export const sizeAliases: [string, string[]][] = [
   ["S", ["s", "small"]], ["M", ["m", "medium"]], ["L", ["l", "large"]],
   ["XL", ["xl", "extra large"]], ["XXL", ["xxl", "extra extra large"]], ["3XL", ["3xl"]],
 ];
-export const filler = new Set(["show", "me", "find", "i", "want", "would", "like", "please", "some", "a", "an", "the", "that", "for", "with", "in", "and", "too", "of", "vuori", "include", "including"]);
+export const filler = new Set(["show", "me", "find", "i", "want", "would", "like", "please", "some", "a", "an", "the", "that", "for", "with", "in", "and", "too", "of", "vuori", "include", "including", "are", "is", "which", "thar", "these", "those", "looking", "look", "get", "need", "could", "can", "you", "hey", "thanks", "products", "items", "options", "made", "from", "i'm", "am", "i'd", "do", "have", "price"]);
 
 export const giftAliases = ["gift", "gifts", "present", "presents", "gift ideas"];
 export const materialAliases: [import("../../core/src/types.ts").Material, string[]][] = [["acrylic", ["acrylic", "acrylic"]], ["aluminum", ["aluminum", "aluminum"]], ["bamboo", ["bamboo", "bamboo"]], ["carbon-fiber", ["carbon-fiber", "carbon fiber"]], ["cashmere", ["cashmere", "cashmere"]], ["cork", ["cork", "cork"]], ["cotton", ["cotton", "cotton"]], ["cupro", ["cupro", "cupro"]], ["down", ["down", "down"]], ["elastane", ["elastane", "elastane"]], ["elastomultiester", ["elastomultiester", "elastomultiester"]], ["eva", ["eva", "eva"]], ["faux-leather", ["faux-leather", "faux leather"]], ["foam", ["foam", "foam"]], ["hemp", ["hemp", "hemp"]], ["leather", ["leather", "leather"]], ["lenzing-ecovero", ["lenzing-ecovero", "lenzing ecovero"]], ["linen", ["linen", "linen"]], ["lyocell", ["lyocell", "lyocell"]], ["microsuede", ["microsuede", "microsuede"]], ["modal", ["modal", "modal"]], ["neoprene", ["neoprene", "neoprene"]], ["nylon", ["nylon", "nylon"]], ["paper", ["paper", "paper"]], ["polyamide", ["polyamide", "polyamide"]], ["polyester", ["polyester", "polyester"]], ["polypropylene", ["polypropylene", "polypropylene"]], ["polyurethane", ["polyurethane", "polyurethane"]], ["rayon", ["rayon", "rayon"]], ["rubber", ["rubber", "rubber"]], ["silk", ["silk", "silk"]], ["stainless-steel", ["stainless-steel", "stainless steel"]], ["suede", ["suede", "suede"]], ["tencel", ["tencel", "tencel"]], ["tyvek", ["tyvek", "tyvek"]], ["viscose", ["viscose", "viscose"]], ["wood", ["wood", "wood"]], ["wool", ["wool", "wool"]]];

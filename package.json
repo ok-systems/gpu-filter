@@ -29,7 +29,10 @@
     "dev": "vite --config apps/demo/vite.config.ts",
     "build:demo": "vite build --config apps/demo/vite.config.ts",
     "build:api": "vite build --config packages/gpu-filter/vite.config.ts && tsc -p packages/gpu-filter/tsconfig.build.json",
-    "build": "npm run build:api && npm run build:demo"
+    "build": "npm run build:api && npm run build:demo",
+    "generate:training:v3": "node scripts/generate-training-v3.ts",
+    "train:model:v3": ".venv/bin/python training/train.py --dataset-dir data/training/v3 --output-dir models/tiny-filter-v3 --version 0.3.0 --epochs 32",
+    "evaluate:conversation": "node scripts/evaluate-conversation.ts"
   },
   "devDependencies": {
     "@types/node": "^26.0.0",

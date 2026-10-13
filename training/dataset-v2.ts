@@ -15,7 +15,7 @@ export function styleSplit(id: string): Split {
   return bucket < 8 ? "train" : bucket === 8 ? "validation" : "test";
 }
 
-export function generateV2(rows: ProductRow[], perTemplate = 1200): Record<Split, GroundedExample[]> {
+export function generateV2(rows: ProductRow[], perTemplate = 1200, conversational = false): Record<Split, GroundedExample[]> {
   let state = 20261013;
   const random = () => { state = (Math.imul(state, 1664525) + 1013904223) >>> 0; return state / 4294967296; };
   const pick = <T>(a: readonly T[]) => a[Math.floor(random() * a.length)]!;
@@ -38,15 +38,22 @@ export function generateV2(rows: ProductRow[], perTemplate = 1200): Record<Split
       const categories = mapCategories(row.name, "", row.category);
       if (row.taxonomy?.tier3 === "Tops") categories.push("top");
       if (categories.length && random() < .85) {
-        const value = pick(categories); set("category", pick(categoryAliases.find(([c]) => c === value)![1]), "category"); f.categories = [value];
+        const value = conversational && random() < .3 ? pick(categoryAliases)[0] : pick(categories); set("category", pick(categoryAliases.find(([c]) => c === value)![1]), "category"); f.categories = [value];
       }
       if (random() < .5) { const [value, aliases] = pick(genderAliases); set("gender", pick(aliases), "gender"); f.genders = [value]; }
-      if (random() < .4) {
-        const group = colorGroupAliases.find(([, aliases]) => aliases.includes(row.color.toLowerCase()));
-        const value: ColorFilter = group ? { kind: "group", value: group[0] } : { kind: "name", value: row.color };
-        set("color", row.color, "color");
+      if (random() < (conversational ? .8 : .4)) {
+        const color = conversational && random() < .8 ? pick(colorGroupAliases) : undefined;
+        const text = color ? pick(color[1]) : row.color;
+        const group = colorGroupAliases.find(([, aliases]) => aliases.includes(text.toLowerCase()));
+        const value: ColorFilter = group ? { kind: "group", value: group[0] } : { kind: "name", value: text };
+        set("color", text, "color");
         if (materialAliases.some(([, aliases]) => aliases.includes(row.color.toLowerCase()))) parts.color!.unshift({ text: "in" });
         f.colors = [value];
+        if (conversational && random() < .5) {
+          const other = pick(colorGroupAliases.filter(([v]) => v !== value.value));
+          parts.color!.push({text: "or"}, {text: pick(other[1]), role: "color"});
+          f.colors.push({kind: "group", value: other[0]});
+        }
       }
       if (random() < .45) {
         const [value, aliases] = pick(sizeAliases);
@@ -86,7 +93,16 @@ export function generateV2(rows: ProductRow[], perTemplate = 1200): Record<Split
         "would-like": ["material", "gift", "category", "size", "color", "gender", "price", "feature", "stock"],
         "price-middle": ["gender", "category", "price", "gift", "material", "color", "size", "feature", "stock"],
       };
-      const segments = ordering[template]!.flatMap(name => parts[name] ?? []);
+      let order = [...ordering[template]!];
+      if (conversational && random() < .5) order = ["category", "color", "price", "material", "gift", "size", "gender", "feature", "stock"];
+      const segments: Segment[] = [];
+      for (const name of order) {
+        if (!parts[name]) continue;
+        if (conversational && segments.length && random() < .65) segments.push({text: pick(["and", "that are", "which are", "thar are", "with", "in", "that is"])});
+        if (conversational && name === "price" && random() < .3) segments.push({text:"with a price"});
+        segments.push(...parts[name]!);
+      }
+      if (conversational && random() < .5) segments.unshift({text: pick(["I'm looking for", "I am looking for", "could you show me", "can I get", "I need", "I'd like", "please find me", "do you have"])});
       if (random() < .4) segments.unshift({ text: pick(["show me", "find", "i want", "please", "i would like", "hey can you find"]) });
       if (random() < .15) segments.push({ text: "please" });
       const unsupported = random() < .15;

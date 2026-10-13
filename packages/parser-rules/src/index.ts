@@ -77,6 +77,7 @@ export function createRulesParser(options: RulesOptions = {}) {
       if (word(i) !== "or") continue;
       const left = lexicon.find(e => e.words.every((w, j) => open(i - e.words.length + j) && word(i - e.words.length + j) === w));
       const right = entryAt(i + 1);
+      if (left?.role === "color" && right?.role === "color") { mark(i, i + 1, "ignored"); continue; }
       issue("unsupported-or", left ? i - left.words.length : Math.max(0, i - 1), right ? i + 1 + right.words.length : Math.min(tokens.length, i + 2));
     }
     for (let i = 0; i < tokens.length; i++) {
@@ -152,7 +153,7 @@ export function createRulesParser(options: RulesOptions = {}) {
       const e = entryAt(i);
       if (e) {
         const previous = e.role === "category" ? f.categories : e.role === "gender" ? f.genders : e.role === "size" ? f.sizes : undefined;
-        if (previous?.some(v => v !== e.value) || (e.role === "color" && f.colors?.some(c => JSON.stringify(c) !== JSON.stringify(e.value)))) {
+        if (previous?.some(v => v !== e.value) || (e.role === "color" && f.colors?.some(c => JSON.stringify(c) !== JSON.stringify(e.value)) && !(word(i - 1) === "or" && tokens[i - 2]?.role === "color"))) {
           issue("conflicting-filters", i, i + e.words.length); continue;
         }
         if (e.role === "gift") f.gift = true;

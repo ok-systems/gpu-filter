@@ -15,7 +15,7 @@ data/vuori-catalogue/expanded/ Expanded source capture and derived gift/material
 data/training/              Synthetic dataset manifest and labeled samples
 training/                   Dataset generator and offline PyTorch trainer
 models/tiny-filter-v1/      Learned weights, tensor contract, parity, and report
-models/tiny-filter-v2/      Active gift/material model; v1 retained for comparison
+models/tiny-filter-v3/      Active conversational model; v1/v2 retained for comparison
 packages/core/src/          Shared filter types, validation, and pure matcher
 packages/catalog-vuori/src/ Source-specific catalog adapter and field mappings
 packages/tokenizer/src/     Text tokens, normalization, and original offsets
@@ -133,3 +133,5 @@ Gift/material v2 training and matching use the 753-style expanded capture; see
 
 Keep synthetic training data separate from `tests/fixtures/queries.json`; the
 handwritten suite is an evaluation set, not training input.
+
+Conversational phrasing and color alternatives: [guide](docs/conversational-filters.md).

@@ -75,7 +75,7 @@ export function decodePredictions(query: string, predictions: readonly Predictio
   let globalRejection = false;
   tokens.forEach((t, i) => {
     if (["not", "without", "aren't", "isn't", "no", "excluding", "except"].includes(t.normalized)) { issue("unsupported-negation", i, tokens.length); globalRejection = true; }
-    if (t.normalized === "or") { issue("unsupported-or", Math.max(0, i - 1), tokens.length); globalRejection = true; }
+    if (t.normalized === "or" && !(predictions[i - 1]?.label.endsWith("-color") && predictions[i + 1]?.label === "B-color")) { issue("unsupported-or", Math.max(0, i - 1), tokens.length); globalRejection = true; }
     if (t.normalized === "convert") { issue("unsupported-currency-conversion", i, tokens.length); globalRejection = true; }
     if (["cheap", "affordable", "budget", "expensive", "medium-priced"].includes(t.normalized)) issue("subjective-price", i, i + 1);
   });
@@ -97,7 +97,9 @@ export function decodePredictions(query: string, predictions: readonly Predictio
   for (let i = 0; i < predictions.length;) {
     const prediction = predictions[i]!;
     if (problems.some(p => p.start <= prediction.start && p.end >= prediction.end)) { i++; continue; }
+    if (/^[.,!?]$/.test(prediction.normalized)) { tokens[i]!.role = "ignored"; i++; continue; }
     if (prediction.tokenId === 1 || !Number.isFinite(prediction.confidence) || prediction.confidence < threshold) { issue("uncertain-model", i, i + 1); i++; continue; }
+    if (prediction.normalized === "or") { tokens[i]!.role = "ignored"; i++; continue; }
     if (prediction.label === "O") {
       const word = prediction.normalized;
       if (word === "size") {
@@ -137,7 +139,12 @@ export function decodePredictions(query: string, predictions: readonly Predictio
       else if (role === "material") f.materials = [...new Set([...(f.materials ?? []), value as Material])];
       else if (role === "category") f.categories = scalar(f.categories, value as Category, i, end);
       else if (role === "gender") f.genders = scalar(f.genders, value as Gender, i, end);
-      else if (role === "color") f.colors = scalar(f.colors, value as ColorFilter, i, end);
+      else if (role === "color") {
+        if (predictions[i - 1]?.normalized === "or" && predictions[i - 2]?.label.endsWith("-color")) {
+          const color = value as ColorFilter;
+          if (!f.colors?.some(c => c.kind === color.kind && c.value === color.value)) f.colors = [...(f.colors ?? []), color];
+        } else f.colors = scalar(f.colors, value as ColorFilter, i, end);
+      }
       else if (role === "size") f.sizes = scalar(f.sizes, value as string, i, end);
       else if (role === "feature") f.features = [...new Set([...(f.features ?? []), value as Feature])];
       else issue("unknown-term", i, end);

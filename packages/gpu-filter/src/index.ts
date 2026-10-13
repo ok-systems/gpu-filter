@@ -49,11 +49,11 @@ const fields: Partial<Record<TokenRole, keyof EcommerceFilter>> = {
   gift: "gift", material: "materials", category: "categories", gender: "genders", color: "colors", feature: "features", size: "sizes", price: "price", availability: "availableOnly",
 };
 const messages: Record<string, string> = {
-  "unsupported-negation": "Negation is not supported yet.", "unsupported-or": "Choose one value instead of an OR expression.",
+  "unsupported-negation": "Negation is not supported yet.", "unsupported-or": "Only adjacent color alternatives are supported; this OR expression needs grouping.",
   "subjective-price": "Use an explicit price limit or range.", "unsupported-currency-conversion": "Currency conversion is not supported.",
   "ambiguous-size": "Specify a supported clothing size; numeric shoe sizing needs clarification.",
   "unknown-term": "This phrase is not in the supported vocabulary.", "invalid-price": "Use a valid price range with at most two decimal places and one currency.",
-  "conflicting-filters": "Use one value per facet and a single price clause.",
+  "conflicting-filters": "Use color alternatives with OR, one value for other facets, and a single price clause.",
   "uncertain-model": "The model could not confidently recognize this phrase. Try a supported term or the rules backend.",
 };
 

@@ -13,8 +13,8 @@ Open `http://127.0.0.1:5173/`. `npm run build:demo` produces the static site in
 ## Boundaries
 
 The active demo uses the 753-style expanded source capture and joins the derived
-gift/material labels at build time. Default query: `cotton gifts under $100`,
-running v0.2.0 on WebGPU. Material presence includes blends/components; qualifiers
+gift/material labels at build time. Default query: `White or grey pants`,
+running v0.3.0 on WebGPU. Material presence includes blends/components; qualifiers
 such as exact percentages or mandatory blends require clarification.
 
 - `src/main.ts`: DOM rendering, local submission, cards, examples, pagination,
@@ -40,7 +40,7 @@ time includes submission/readback; it is not pure device execution time. Current
 coverage and rejection behavior are documented in `docs/cpu-parser.md`.
 
 Open `/gpu-validation.html` and run the explicit validation button to verify
-GPU/CPU/PyTorch parity, all 50 handwritten API outputs, concurrency, bad input,
+GPU/CPU/PyTorch parity, the original, gift/material and conversational queries, concurrency, bad input,
 and runtime disposal/recreation. The page and its separate validation data are
 included in the static build; playground searches do not load validation data.
 See `docs/webgpu-parser.md`.
@@ -49,3 +49,5 @@ Cards use the representative matching colorway's image, variant price, and
 matching sizes. Other matching colors/lengths stay in the result rather than
 blending sizes across colors. Twelve cards render initially; "Show more" reveals
 the next twelve.
+
+Conversational grammar and current evaluation: `docs/conversational-filters.md`.

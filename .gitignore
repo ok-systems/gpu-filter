@@ -6,3 +6,5 @@ __pycache__/
 data/training/generated/
 training/checkpoints/
 data/training/v2/generated/
+
+data/training/v3/generated/

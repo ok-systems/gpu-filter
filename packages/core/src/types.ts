@@ -2,7 +2,7 @@
 export const categories = [
   "jacket", "hoodie", "vest", "sweatshirt", "joggers", "pants", "shorts",
   "boardshorts", "leggings", "shirt", "t-shirt", "polo", "tank", "bra",
-  "dress", "skirt", "shoes", "hat", "bag", "underwear", "accessory", "top",
+  "dress", "skirt", "shoes", "hat", "bag", "underwear", "accessory", "top", "socks",
 ] as const;
 export type Category = (typeof categories)[number];
 export const features = [

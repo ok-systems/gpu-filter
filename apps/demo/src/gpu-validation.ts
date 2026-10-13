@@ -8,6 +8,7 @@ interface Data {
   parity: { query: string; tokenIds: number[]; logits: number[][]; labelIds: number[] }[];
   queries: { id: string; query: string; expected: ParseResult }[];
   colors: string[];
+  conversationQueries: { id: string; query: string; shouldAccept: boolean; expectedFilters?: unknown }[];
   tagQueries: { id: string; query: string; shouldAccept: boolean; expectedFilters?: unknown }[];
 }
 const button = document.querySelector<HTMLButtonElement>("#run")!;
@@ -91,6 +92,16 @@ button.addEventListener("click", async () => {
         else tagBlocked++;
       }
     });
+    let conversationExact = 0, conversationBlocked = 0;
+    await check("Conversational queries: color OR, connectors, typos and Boolean scope", async () => {
+      for (const fixture of data.conversationQueries) {
+        const [actual, reference] = await Promise.all([parse(fixture.query, {backend:"webgpu"}), parse(fixture.query, {backend:"cpu"})]);
+        require(actual.backend === "webgpu", "Conversational query did not run on GPU");
+        require(same({status:actual.status, filters:actual.filters, diagnostics:actual.diagnostics, spans:actual.spans}, {status:reference.status, filters:reference.filters, diagnostics:reference.diagnostics, spans:reference.spans}), `Conversational parity: ${fixture.query}`);
+        if (fixture.shouldAccept) { require(actual.status === "ok" && same(actual.filters, fixture.expectedFilters), `Conversational coverage: ${fixture.query}`); conversationExact++; }
+        else { require(actual.status === "needs-clarification", `Unsupported Boolean scope accepted: ${fixture.query}`); conversationBlocked++; }
+      }
+    });
     await check("Empty/oversized queries are rejected before GPU initialization/inference", async () => {
       for (const query of ["", Array(129).fill("black").join(" ")]) {
         const result = await parse(query, { backend: "webgpu" });
@@ -112,10 +123,11 @@ button.addEventListener("click", async () => {
       checks, maxGpuCpuAbsoluteLogitError: maxGpuCpuError, maxGpuPytorchAbsoluteLogitError: maxGpuPytorchError,
       handwritten: { total: data.queries.length, gpuCpuOutputMatches: data.queries.length, supportedAcceptedWithExactFilters: supportedExact, supportedBlocked, unsupportedBlocked, incorrectAccepted: 0 },
       giftMaterialQueries: { total: data.tagQueries.length, gpuCpuOutputMatches: data.tagQueries.length, acceptedWithExactFilters: tagExact, blocked: tagBlocked, incorrectAccepted: 0 },
+      conversationalQueries: {total:data.conversationQueries.length, gpuCpuOutputMatches:data.conversationQueries.length, exactAccepted:conversationExact, unsupportedBlocked:conversationBlocked, incorrectAccepted:0},
       limitations: ["Single browser/adapter validation; not a portability or performance benchmark.", "Synthetic training coverage gaps remain; GPU does not improve model accuracy.", "Device recreation tested with explicit disposal, not a real driver failure."],
     };
     reportElement.textContent = JSON.stringify(report, null, 2);
-    status.textContent = `Passed ${checks.length} checks. GPU/CPU outputs agree on all ${data.queries.length} handwritten queries.`;
+    status.textContent = `Passed ${checks.length} checks. GPU/CPU outputs agree on all ${data.queries.length + data.tagQueries.length + data.conversationQueries.length} development queries.`;
   } catch (error) {
     status.textContent = "Validation did not pass.";
     reportElement.textContent = JSON.stringify({ passed: false, error: error instanceof Error ? error.message : String(error) }, null, 2);

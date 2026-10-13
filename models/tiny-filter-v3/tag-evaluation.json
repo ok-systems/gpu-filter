@@ -1,0 +1,9 @@
+{
+  "suite": "Handwritten gift/material development suite, excluded from training; not a blind generalization study",
+  "total": 25,
+  "supported": 16,
+  "supportedExactAccepted": 16,
+  "unsupportedBlocked": 9,
+  "incorrectAccepted": 0,
+  "failures": []
+}

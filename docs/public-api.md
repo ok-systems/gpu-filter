@@ -23,7 +23,7 @@ const result = await parse("Charcoal Heather joggers under $120", {
 - `namedColors`: optional source-specific vocabulary, supplied by callers.
   Broad color groups work without it; exact named colors require injection.
 
-The active v0.2.0 model adds `gift: true` and `materials` filters. Gift eligibility
+The v0.2.0 model added `gift: true` and `materials` filters. Gift eligibility
 means an explicitly classified accessory variant priced strictly below $100 USD;
 stock is checked separately. Materials are an AND list of evidenced presence on
 one colorway, including components. Percentages, mandatory blends and organic/
@@ -91,3 +91,6 @@ The demo imports `parse` by package name. On `status === "ok"`, filters go to
 `matchCatalog`; otherwise results are withheld. UI code lives in `apps/demo`,
 catalog projection in its Vite config, and parsing in library packages. Matching
 stays independent of the selected parser and its inference runtime.
+
+The active v0.3.0 model adds conversational phrasing, socks and adjacent color
+alternatives. See [conversational filters](conversational-filters.md).

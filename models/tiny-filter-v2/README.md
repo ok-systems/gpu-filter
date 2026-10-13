@@ -1,6 +1,6 @@
 # Tiny filter model v0.2.0
 
-Active learned CPU/WebGPU model for the expanded gift/material contract.
+Archived learned CPU/WebGPU model for the expanded gift/material contract.
 `weights.bin` and `manifest.json` are runtime inputs; `parity.json` supplies
 PyTorch reference logits. `training-report.json` records source/style/template
 separation and token metrics. `cpu-evaluation.json` preserves original-query
