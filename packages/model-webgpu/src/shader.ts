@@ -1,4 +1,12 @@
 /** Shared binding layout; tensor offsets are supplied from the verified manifest. */
+
+
+// Passes:
+// -----------
+// Token IDs → Embeddings → Convolution + ReLU
+//                        → Convolution + ReLU → Label scores
+//
+
 export const shader = /* wgsl */ `
 struct Params {
   length: u32,
@@ -15,6 +23,7 @@ struct Params {
 @group(0) @binding(4) var<uniform> params: Params;
 
 // Look up the learned embedding for each token ID.
+// Ref. https://github.com/microsoft/onnxruntime/blob/main/js/web/lib/wasm/jsep/webgpu/ops/gather.ts
 @compute @workgroup_size(64)
 fn embedding(@builtin(global_invocation_id) gid: vec3<u32>) {
   let index = gid.x;
@@ -29,6 +38,7 @@ fn embedding(@builtin(global_invocation_id) gid: vec3<u32>) {
 }
 
 // Apply a width-three convolution and ReLU, using zero outside the sequence.
+// Ref. https://github.com/microsoft/onnxruntime/blob/main/js/web/lib/wasm/jsep/webgpu/ops/conv.ts
 @compute @workgroup_size(64)
 fn convolution(@builtin(global_invocation_id) gid: vec3<u32>) {
   let index = gid.x;
@@ -54,6 +64,7 @@ fn convolution(@builtin(global_invocation_id) gid: vec3<u32>) {
 }
 
 // Compute a score for each token and output label.
+// Ref. https://github.com/microsoft/onnxruntime/blob/main/js/web/lib/wasm/jsep/webgpu/ops/matmul.ts
 @compute @workgroup_size(64)
 fn classifier(@builtin(global_invocation_id) gid: vec3<u32>) {
   let index = gid.x;
