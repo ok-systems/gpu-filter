@@ -24,11 +24,13 @@ SPLITS = ("train", "validation", "test")
 NUMBER_PATTERN = re.compile(r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?")
 
 
+# Step 2: Treat numeric tokens as <number>; the runtime reads the actual amount later.
 def numeric_key(value):
     # Generator serializes the keys as well via the shared TypeScript tokenizer contract.
     return "<number>" if NUMBER_PATTERN.fullmatch(value) else value
 
 
+# Step 2: Convert normalized tokens and their target labels into vocabulary IDs.
 def encode(rows, contract):
     """Map each row to (token ids, label ids) using the contract's vocabularies."""
     vocabulary = {value: index for index, value in enumerate(contract["vocabulary"])}
@@ -41,6 +43,7 @@ def encode(rows, contract):
     return encoded
 
 
+# Step 3: Pad queries to the batch's longest length and ignore padding in the loss.
 def collate(rows):
     """Pad a batch to its longest sequence; padded label positions are ignored."""
     length = max(len(token_ids) for token_ids, _ in rows)
@@ -52,6 +55,7 @@ def collate(rows):
     return ids, targets
 
 
+# Step 6: Measure token accuracy, whole-query label accuracy and macro F1 without updates.
 @torch.no_grad()
 def evaluate(model, rows, label_count):
     model.eval()
@@ -158,6 +162,7 @@ def export_model(model, contract, output, parity_rows, version="0.1.0"):
     return manifest
 
 
+# Step 1: Load train/validation/test JSONL and verify their recorded SHA-256 hashes.
 def load_splits(data_path, dataset_manifest):
     """Load each split after verifying its bytes against the manifest hash."""
     raw = {}
@@ -169,6 +174,7 @@ def load_splits(data_path, dataset_manifest):
     return raw
 
 
+# Step 1: Reject shared query or product-style values across dataset splits.
 def ensure_disjoint(raw, key, what):
     """Fail if any value produced by `key` appears in more than one split."""
     sets = [{key(row) for row in raw[split]} for split in SPLITS]
@@ -176,6 +182,7 @@ def ensure_disjoint(raw, key, what):
         raise RuntimeError(f"{what} overlap across splits")
 
 
+# Step 1: Check query separation and, for v2 datasets, product-style separation.
 def check_split_integrity(raw, dataset_manifest):
     ensure_disjoint(raw, lambda row: row["query"].lower().replace("’", "'"), "Queries")
     if dataset_manifest.get("version") == 2:
@@ -184,7 +191,9 @@ def check_split_integrity(raw, dataset_manifest):
 
 def train(model, datasets, label_count, epochs):
     """Train for all epochs; return the state, epoch and history of the best validation macroF1."""
+    # Step 5: Adam updates the learned weights with a learning rate of 0.003.
     optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+    # Step 3: Shuffle training examples into batches of 128, padded by collate().
     loader = DataLoader(datasets["train"], batch_size=BATCH_SIZE, shuffle=True, collate_fn=collate,
                         generator=torch.Generator().manual_seed(SEED))
     best_score = -1
@@ -197,18 +206,22 @@ def train(model, datasets, label_count, epochs):
         losses = []
         for ids, targets in loader:
             optimizer.zero_grad()
+            # Step 4: Predict a score for each label at each token position.
             logits = model(ids)
+            # Step 5: Measure label errors, backpropagate them and update the weights.
             loss = torch.nn.functional.cross_entropy(logits.reshape(-1, label_count), targets.reshape(-1))
             loss.backward()
             optimizer.step()
             losses.append(float(loss.detach()))
 
+        # Step 6: Evaluate each epoch on validation data; test data does not select weights.
         metrics = evaluate(model, datasets["validation"], label_count)
         mean_loss = sum(losses) / len(losses)
         history.append({"epoch": epoch, "loss": mean_loss, "validation": metrics})
         print(f"Epoch {epoch:02d}: loss={mean_loss:.4f}, "
               f"validation token={metrics['tokenAccuracy']:.4f}, sequence={metrics['sequenceAccuracy']:.4f}",
               flush=True)
+        # Step 6: Keep a copy of the weights with the best validation macro F1.
         if metrics["macroF1"] > best_score:
             best_score, best_epoch, best_state = metrics["macroF1"], epoch, copy.deepcopy(model.state_dict())
 
@@ -216,6 +229,7 @@ def train(model, datasets, label_count, epochs):
     return best_state, best_epoch, history
 
 
+# Step 6: Record the selected model's validation/test results and synthetic-data provenance.
 def build_report(args, best_epoch, history, exported, dataset_manifest, model, datasets, label_count):
     return {
         # Run configuration and selection.
@@ -270,17 +284,25 @@ def main():
     args = parse_args()
     seed_everything()
 
+    # Step 1: Load the generated dataset, its contract and integrity metadata.
     data_path = args.dataset_dir / "generated"
     contract = json.loads((data_path / "contract.json").read_text())
     dataset_manifest = json.loads((args.dataset_dir / "manifest.json").read_text())
     raw = load_splits(data_path, dataset_manifest)
     check_split_integrity(raw, dataset_manifest)
 
+    # Step 2: Encode all splits using the same token vocabulary and label contract.
     label_count = len(contract["labels"])
     datasets = {split: encode(rows, contract) for split, rows in raw.items()}
+
+    # Step 4: Initialize a CPU model: 24-wide embeddings, two 32-channel convolutions,
+    # then a per-token classifier (21 labels in the current contract); see model.py.
     model = TokenClassifier(len(contract["vocabulary"]), label_count)
+
+    # Steps 3–6: Train in batches for 32 epochs by default and select by validation macro F1.
     best_state, best_epoch, history = train(model, datasets, label_count, args.epochs)
 
+    # Step 6: Restore the best epoch's weights before saving, exporting and testing.
     model.load_state_dict(best_state)
     model.eval()
 
