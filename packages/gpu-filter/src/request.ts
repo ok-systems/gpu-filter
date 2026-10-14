@@ -12,13 +12,16 @@ export interface ParseRequest {
 /** Check caller arguments, then make defaults and the actual backend explicit. */
 export function validateRequest(query: string, options: ParseOptions): ParseRequest {
   if (typeof query !== "string") throw new TypeError("query must be a string");
+
   const requestedBackend = options.backend ?? "auto";
   if (!["auto", "rules", "cpu", "webgpu"].includes(requestedBackend)) {
     throw new TypeError("Unknown backend");
   }
+
   if (options.currency && !["USD", "EUR", "GBP"].includes(options.currency)) {
     throw new TypeError("Unsupported default currency");
   }
+
   return {
     query,
     requestedBackend,

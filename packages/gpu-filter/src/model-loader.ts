@@ -33,19 +33,23 @@ export function loadCpuModel(): Promise<LoadedModel<CpuModel>> {
 
 /** Reuse a healthy GPU instance or release and replace a lost/disposed one. */
 export function loadWebGpuModel(): Promise<LoadedModel<WebGpuModel>> {
+
   if (!availableGpu()) {
     return Promise.reject(new WebGpuError(
       "backend-unavailable",
       "WebGPU is not exposed in this environment. Use a supporting browser on HTTPS or localhost.",
     ));
   }
+
   if (activeGpuRuntime && !activeGpuRuntime.usable) {
     activeGpuRuntime.dispose();
     activeGpuRuntime = undefined;
     gpuRuntimePromise = undefined;
   }
+
   if (!gpuRuntimePromise) {
     gpuRuntimePromise = loadModelAssets().then(async ({ manifest, bytes, downloadBytes }) => {
+      // Time to put it all together
       const model = await createWebGpuModel(manifest, bytes);
       activeGpuRuntime = model;
       return { model, downloadBytes };

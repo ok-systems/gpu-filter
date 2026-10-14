@@ -17,6 +17,7 @@ export async function createWebGpuModel(
   bytes: Uint8Array,
   gpu: GPU | undefined = availableGpu(),
 ): Promise<WebGpuModel> {
+
   if (!gpu) {
     throw new WebGpuError(
       "backend-unavailable",
@@ -38,6 +39,7 @@ export async function createWebGpuModel(
       shader,
     });
     return new ModelRuntime(context, program, model);
+
   } catch (error) {
     program?.dispose();
     context.dispose();

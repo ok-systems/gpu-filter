@@ -19,6 +19,7 @@ export class ModelProgram {
   static async create(options: ProgramOptions): Promise<ModelProgram> {
     const { context, manifest, weights, shader } = options;
     let uploadedWeights: GPUBuffer | undefined;
+
     try {
       return await context.withErrorScopes("gpu-initialization-failed", async () => {
         const device = context.device;

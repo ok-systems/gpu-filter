@@ -24,8 +24,9 @@ export interface StoppedExecution {
 export type BackendExecution = CompletedExecution | StoppedExecution;
 
 export async function executeBackend(request: ParseRequest, startedAt: number): Promise<BackendExecution> {
-  if (request.backend === "rules") return runRulesBackend(request);
-  return runModelBackend(request, startedAt);
+  return (request.backend === "rules")
+    ? runRulesBackend(request)
+    : runModelBackend(request, startedAt);
 }
 
 function runRulesBackend(request: ParseRequest): CompletedExecution {
@@ -37,14 +38,16 @@ function runRulesBackend(request: ParseRequest): CompletedExecution {
 }
 
 async function runModelBackend(request: ParseRequest, startedAt: number): Promise<BackendExecution> {
-  const inputIssue = validateModelInput(request.query);
 
+  const inputIssue = validateModelInput(request.query);
   if (inputIssue) return { status: "needs-clarification", diagnostic: inputIssue };
 
   let loaded: LoadedModelRuntime;
 
   try {
-    loaded = request.backend === "cpu" ? await loadCpuModel() : await loadWebGpuModel();
+    loaded = request.backend === "cpu"
+      ? await loadCpuModel()
+      : await loadWebGpuModel();
   } catch (error) {
     return { status: "unavailable", diagnostic: backendFailureDiagnostic("initialization", error) };
   }
@@ -57,6 +60,7 @@ async function runModelBackend(request: ParseRequest, startedAt: number): Promis
 
   try {
     predictions = await loaded.model.predict(request.query);
+    // console.log('-- Predictions:', predictions);
   } catch (error) {
     return { status: "unavailable", diagnostic: backendFailureDiagnostic("inference", error) };
   }
