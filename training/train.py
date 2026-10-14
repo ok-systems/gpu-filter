@@ -5,36 +5,50 @@ import hashlib
 import json
 import platform
 import random
+import re
 from pathlib import Path
 
 import numpy as np
 import torch
-from torch.utils.data import DataLoader
 from model import TokenClassifier
+from torch.utils.data import DataLoader
 
 ROOT = Path(__file__).resolve().parents[1]
+SEED = 20261012
+BATCH_SIZE = 128
+LEARNING_RATE = 0.003
+PAD_LABEL = -100  # cross_entropy's ignore_index; masks padding in loss and metrics.
+UNKNOWN_TOKEN_ID = 1
+SPLITS = ("train", "validation", "test")
+
+NUMBER_PATTERN = re.compile(r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?")
 
 
 def numeric_key(value):
     # Generator serializes the keys as well via the shared TypeScript tokenizer contract.
-    import re
-    return "<number>" if re.fullmatch(r"[0-9]+(?:,[0-9]{3})*(?:\.[0-9]+)?", value) else value
+    return "<number>" if NUMBER_PATTERN.fullmatch(value) else value
 
 
 def encode(rows, contract):
+    """Map each row to (token ids, label ids) using the contract's vocabularies."""
     vocabulary = {value: index for index, value in enumerate(contract["vocabulary"])}
     labels = {value: index for index, value in enumerate(contract["labels"])}
-    return [([vocabulary.get(numeric_key(t["normalized"]), 1) for t in row["tokens"]],
-             [labels[t["label"]] for t in row["tokens"]]) for row in rows]
+    encoded = []
+    for row in rows:
+        token_ids = [vocabulary.get(numeric_key(token["normalized"]), UNKNOWN_TOKEN_ID) for token in row["tokens"]]
+        label_ids = [labels[token["label"]] for token in row["tokens"]]
+        encoded.append((token_ids, label_ids))
+    return encoded
 
 
 def collate(rows):
-    length = max(len(ids) for ids, _ in rows)
+    """Pad a batch to its longest sequence; padded label positions are ignored."""
+    length = max(len(token_ids) for token_ids, _ in rows)
     ids = torch.zeros((len(rows), length), dtype=torch.long)
-    targets = torch.full_like(ids, -100)
-    for i, (tokens, labels) in enumerate(rows):
-        ids[i, :len(tokens)] = torch.tensor(tokens)
-        targets[i, :len(labels)] = torch.tensor(labels)
+    targets = torch.full_like(ids, PAD_LABEL)
+    for i, (token_ids, label_ids) in enumerate(rows):
+        ids[i, :len(token_ids)] = torch.tensor(token_ids)
+        targets[i, :len(label_ids)] = torch.tensor(label_ids)
     return ids, targets
 
 
@@ -43,24 +57,31 @@ def evaluate(model, rows, label_count):
     model.eval()
     confusion = torch.zeros((label_count, label_count), dtype=torch.long)
     exact = total = 0
-    for ids, targets in DataLoader(rows, batch_size=128, collate_fn=collate):
+    for ids, targets in DataLoader(rows, batch_size=BATCH_SIZE, collate_fn=collate):
         predicted = model(ids).argmax(-1)
-        mask = targets != -100
-        confusion += torch.bincount(targets[mask] * label_count + predicted[mask], minlength=label_count ** 2).reshape(label_count, label_count)
+        mask = targets != PAD_LABEL
+        pairs = targets[mask] * label_count + predicted[mask]
+        confusion += torch.bincount(pairs, minlength=label_count ** 2).reshape(label_count, label_count)
         exact += int(((predicted == targets) | ~mask).all(1).sum())
         total += len(ids)
+
     correct = confusion.diag().double()
     precision = correct / confusion.sum(0).clamp(min=1)
     recall = correct / confusion.sum(1).clamp(min=1)
     f1 = 2 * precision * recall / (precision + recall).clamp(min=1e-12)
     supported = confusion.sum(1) > 0
-    return {"tokenAccuracy": float(correct.sum() / confusion.sum()),
-            "sequenceAccuracy": exact / total, "macroF1": float(f1[supported].mean()),
-            "perLabelF1": f1.tolist(), "labelSupport": confusion.sum(1).tolist(), "examples": total}
+    return {
+        "tokenAccuracy": float(correct.sum() / confusion.sum()),
+        "sequenceAccuracy": exact / total,
+        "macroF1": float(f1[supported].mean()),
+        "perLabelF1": f1.tolist(),
+        "labelSupport": confusion.sum(1).tolist(),
+        "examples": total,
+    }
 
 
-def export_model(model, contract, output, parity_rows, version="0.1.0"):
-    output.mkdir(parents=True, exist_ok=True)
+def serialize_weights(model):
+    """Flatten the state dict to a little-endian float32 blob plus tensor index."""
     blob = bytearray()
     tensors = []
     restored = {}
@@ -68,37 +89,164 @@ def export_model(model, contract, output, parity_rows, version="0.1.0"):
         array = tensor.detach().cpu().numpy().astype("<f4")
         offset = len(blob)
         blob.extend(array.tobytes(order="C"))
-        tensors.append({"name": name, "shape": list(array.shape), "byteOffset": offset, "byteLength": array.nbytes})
+        tensors.append({
+            "name": name,
+            "shape": list(array.shape),
+            "byteOffset": offset,
+            "byteLength": array.nbytes,
+        })
         restored[name] = torch.from_numpy(np.frombuffer(blob[offset:], dtype="<f4").copy().reshape(array.shape))
-    replica = TokenClassifier(len(contract["vocabulary"]), len(contract["labels"]))
-    replica.load_state_dict(restored)
-    replica.eval()
+    return bytes(blob), tensors, restored
+
+
+def build_parity_fixtures(model, replica, parity_rows, contract):
+    """Run sample queries through both models; any logit drift fails the export."""
     fixtures = []
     max_error = 0.0
     with torch.no_grad():
-        for row, (ids, _) in zip(parity_rows, encode(parity_rows, contract)):
-            inputs = torch.tensor([ids])
+        for row, (token_ids, _) in zip(parity_rows, encode(parity_rows, contract)):
+            inputs = torch.tensor([token_ids])
             logits = model(inputs)
             actual = replica(inputs)
             max_error = max(max_error, float((logits - actual).abs().max()))
-            fixtures.append({"query": row["query"], "tokenIds": ids, "logits": logits[0].tolist(), "labelIds": logits[0].argmax(-1).tolist()})
+            fixtures.append({
+                "query": row["query"],
+                "tokenIds": token_ids,
+                "logits": logits[0].tolist(),
+                "labelIds": logits[0].argmax(-1).tolist(),
+            })
+    return fixtures, max_error
+
+
+def export_model(model, contract, output, parity_rows, version="0.1.0"):
+    output.mkdir(parents=True, exist_ok=True)
+    blob, tensors, restored = serialize_weights(model)
+
+    replica = TokenClassifier(len(contract["vocabulary"]), len(contract["labels"]))
+    replica.load_state_dict(restored)
+    replica.eval()
+    fixtures, max_error = build_parity_fixtures(model, replica, parity_rows, contract)
     if max_error != 0:
         raise RuntimeError(f"Export changed logits: {max_error}")
+
+    manifest = {
+        "formatVersion": 1,
+        "id": "tiny-filter",
+        "version": version,
+        "architecture": {
+            "type": "embedding-conv1d-relu-conv1d-relu-linear",
+            "embeddingWidth": 24,
+            "hiddenWidth": 32,
+            "kernelSize": 3,
+            "padding": 1,
+            "paddingMaskAfterEachConv": True,
+            "convConvention": "cross-correlation",
+            "tensorLayout": "row-major; conv weights [out,in,kernel]",
+        },
+        "dtype": "float32",
+        "byteOrder": "little-endian",
+        "parameters": sum(p.numel() for p in model.parameters()),
+        "weightsBytes": len(blob),
+        "weightsSha256": hashlib.sha256(blob).hexdigest(),
+        "contract": contract,
+        "tensors": tensors,
+        "exportParityMaxAbsoluteError": max_error,
+    }
     (output / "weights.bin").write_bytes(blob)
-    manifest = {"formatVersion": 1, "id": "tiny-filter", "version": version,
-                "architecture": {"type": "embedding-conv1d-relu-conv1d-relu-linear", "embeddingWidth": 24,
-                                 "hiddenWidth": 32, "kernelSize": 3, "padding": 1,
-                                 "paddingMaskAfterEachConv": True, "convConvention": "cross-correlation",
-                                 "tensorLayout": "row-major; conv weights [out,in,kernel]"},
-                "dtype": "float32", "byteOrder": "little-endian", "parameters": sum(p.numel() for p in model.parameters()),
-                "weightsBytes": len(blob), "weightsSha256": hashlib.sha256(blob).hexdigest(),
-                "contract": contract, "tensors": tensors, "exportParityMaxAbsoluteError": max_error}
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     (output / "parity.json").write_text(json.dumps(fixtures, indent=2) + "\n")
     return manifest
 
 
-def main():
+def load_splits(data_path, dataset_manifest):
+    """Load each split after verifying its bytes against the manifest hash."""
+    raw = {}
+    for split in SPLITS:
+        content = (data_path / f"{split}.jsonl").read_bytes()
+        if hashlib.sha256(content).hexdigest() != dataset_manifest["splits"][split]["sha256"]:
+            raise RuntimeError(f"Dataset hash mismatch: {split}")
+        raw[split] = [json.loads(line) for line in content.splitlines()]
+    return raw
+
+
+def ensure_disjoint(raw, key, what):
+    """Fail if any value produced by `key` appears in more than one split."""
+    sets = [{key(row) for row in raw[split]} for split in SPLITS]
+    if any(sets[a] & sets[b] for a in range(len(sets)) for b in range(a + 1, len(sets))):
+        raise RuntimeError(f"{what} overlap across splits")
+
+
+def check_split_integrity(raw, dataset_manifest):
+    ensure_disjoint(raw, lambda row: row["query"].lower().replace("’", "'"), "Queries")
+    if dataset_manifest.get("version") == 2:
+        ensure_disjoint(raw, lambda row: row["styleId"], "Styles")
+
+
+def train(model, datasets, label_count, epochs):
+    """Train for all epochs; return the state, epoch and history of the best validation macroF1."""
+    optimizer = torch.optim.Adam(model.parameters(), lr=LEARNING_RATE)
+    loader = DataLoader(datasets["train"], batch_size=BATCH_SIZE, shuffle=True, collate_fn=collate,
+                        generator=torch.Generator().manual_seed(SEED))
+    best_score = -1
+    best_epoch = 0
+    best_state = None
+    history = []
+
+    for epoch in range(1, epochs + 1):
+        model.train()
+        losses = []
+        for ids, targets in loader:
+            optimizer.zero_grad()
+            logits = model(ids)
+            loss = torch.nn.functional.cross_entropy(logits.reshape(-1, label_count), targets.reshape(-1))
+            loss.backward()
+            optimizer.step()
+            losses.append(float(loss.detach()))
+
+        metrics = evaluate(model, datasets["validation"], label_count)
+        mean_loss = sum(losses) / len(losses)
+        history.append({"epoch": epoch, "loss": mean_loss, "validation": metrics})
+        print(f"Epoch {epoch:02d}: loss={mean_loss:.4f}, "
+              f"validation token={metrics['tokenAccuracy']:.4f}, sequence={metrics['sequenceAccuracy']:.4f}",
+              flush=True)
+        if metrics["macroF1"] > best_score:
+            best_score, best_epoch, best_state = metrics["macroF1"], epoch, copy.deepcopy(model.state_dict())
+
+    assert best_state is not None  # epochs >= 1, so at least one epoch was recorded
+    return best_state, best_epoch, history
+
+
+def build_report(args, best_epoch, history, exported, dataset_manifest, model, datasets, label_count):
+    return {
+        # Run configuration and selection.
+        "seed": SEED,
+        "epochs": args.epochs,
+        "selectedEpoch": best_epoch,
+        "selectionMetric": "validation macroF1",
+        # Environment provenance.
+        "device": "cpu",
+        "python": platform.python_version(),
+        "torch": torch.__version__,
+        "numpy": np.__version__,
+        "platform": platform.platform(),
+        # Exported artifact.
+        "parameters": exported["parameters"],
+        "weightsBytes": exported["weightsBytes"],
+        # Data and results.
+        "dataset": dataset_manifest,
+        "history": history,
+        "validation": evaluate(model, datasets["validation"], label_count),
+        "test": evaluate(model, datasets["test"], label_count),
+        "limitations": [
+            "Synthetic token-role evaluation only; not end-to-end filter accuracy.",
+            "Synthetic queries with held-out templates; v2 also separates source styles. Not a blind real-user study.",
+            "Unsupported examples cover a small explicit list; arbitrary unseen requests are not validated.",
+            "Runtime validation and end-to-end evaluation are separate from these token-role metrics.",
+        ],
+    }
+
+
+def parse_args():
     parser = argparse.ArgumentParser()
     parser.add_argument("--epochs", type=int, default=32)
     parser.add_argument("--dataset-dir", type=Path, default=ROOT / "data/training")
@@ -107,81 +255,44 @@ def main():
     args = parser.parse_args()
     if args.epochs < 1:
         parser.error("epochs must be positive")
+    return args
 
-    seed = 20261012
-    random.seed(seed)
-    np.random.seed(seed)
-    torch.manual_seed(seed)
+
+def seed_everything():
+    random.seed(SEED)
+    np.random.seed(SEED)
+    torch.manual_seed(SEED)
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
+
+
+def main():
+    args = parse_args()
+    seed_everything()
+
     data_path = args.dataset_dir / "generated"
     contract = json.loads((data_path / "contract.json").read_text())
     dataset_manifest = json.loads((args.dataset_dir / "manifest.json").read_text())
-    raw = {}
+    raw = load_splits(data_path, dataset_manifest)
+    check_split_integrity(raw, dataset_manifest)
 
-    for split in ("train", "validation", "test"):
-        content = (data_path / f"{split}.jsonl").read_bytes()
-        if hashlib.sha256(content).hexdigest() != dataset_manifest["splits"][split]["sha256"]:
-            raise RuntimeError(f"Dataset hash mismatch: {split}")
-        raw[split] = [json.loads(line) for line in content.splitlines()]
-    keys = [set(row["query"].lower().replace("’", "'") for row in raw[split]) for split in raw]
-
-    if any(keys[a] & keys[b] for a in range(3) for b in range(a + 1, 3)):
-        raise RuntimeError("Queries overlap across splits")
-
-    if dataset_manifest.get("version") == 2:
-        styles = [set(row["styleId"] for row in raw[split]) for split in raw]
-        if any(styles[a] & styles[b] for a in range(3) for b in range(a + 1, 3)):
-            raise RuntimeError("Styles overlap across splits")
-
+    label_count = len(contract["labels"])
     datasets = {split: encode(rows, contract) for split, rows in raw.items()}
-    model = TokenClassifier(len(contract["vocabulary"]), len(contract["labels"]))
-    optimizer = torch.optim.Adam(model.parameters(), lr=.003)
-    loader = DataLoader(datasets["train"], batch_size=128, shuffle=True, collate_fn=collate,
-                        generator=torch.Generator().manual_seed(seed))
-    best_score = -1
-    best_epoch = 0
-    best_state = None
-    history = []
-
-    for epoch in range(1, args.epochs + 1):
-        model.train()
-        losses = []
-        for ids, targets in loader:
-            optimizer.zero_grad()
-            logits = model(ids)
-            loss = torch.nn.functional.cross_entropy(logits.reshape(-1, len(contract["labels"])), targets.reshape(-1))
-            loss.backward()
-            optimizer.step()
-            losses.append(float(loss.detach()))
-        metrics = evaluate(model, datasets["validation"], len(contract["labels"]))
-        history.append({"epoch": epoch, "loss": sum(losses) / len(losses), "validation": metrics})
-        print(f"Epoch {epoch:02d}: loss={history[-1]['loss']:.4f}, validation token={metrics['tokenAccuracy']:.4f}, sequence={metrics['sequenceAccuracy']:.4f}", flush=True)
-        if metrics["macroF1"] > best_score:
-            best_score, best_epoch, best_state = metrics["macroF1"], epoch, copy.deepcopy(model.state_dict())
+    model = TokenClassifier(len(contract["vocabulary"]), label_count)
+    best_state, best_epoch, history = train(model, datasets, label_count, args.epochs)
 
     model.load_state_dict(best_state)
     model.eval()
+
     checkpoints = ROOT / "training/checkpoints"
     checkpoints.mkdir(exist_ok=True)
     torch.save(model.state_dict(), checkpoints / "tiny-filter.pt")
-    output = args.output_dir
-    exported = export_model(model, contract, output, raw["validation"][:3], args.version)
 
-    report = {"seed": seed, "epochs": args.epochs, "selectedEpoch": best_epoch,
-              "selectionMetric": "validation macroF1", "device": "cpu", "python": platform.python_version(),
-              "torch": torch.__version__, "numpy": np.__version__, "platform": platform.platform(),
-              "parameters": exported["parameters"], "weightsBytes": exported["weightsBytes"],
-              "dataset": dataset_manifest, "history": history,
-              "validation": evaluate(model, datasets["validation"], len(contract["labels"])),
-              "test": evaluate(model, datasets["test"], len(contract["labels"])),
-              "limitations": ["Synthetic token-role evaluation only; not end-to-end filter accuracy.",
-                              "Synthetic queries with held-out templates; v2 also separates source styles. Not a blind real-user study.",
-                              "Unsupported examples cover a small explicit list; arbitrary unseen requests are not validated.",
-                              "Runtime validation and end-to-end evaluation are separate from these token-role metrics."]}
-    (output / "training-report.json").write_text(json.dumps(report, indent=2) + "\n")
+    exported = export_model(model, contract, args.output_dir, raw["validation"][:3], args.version)
+
+    report = build_report(args, best_epoch, history, exported, dataset_manifest, model, datasets, label_count)
+    (args.output_dir / "training-report.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({key: report[key] for key in ("selectedEpoch", "parameters", "weightsBytes", "test")}, indent=2))
-
 
 if __name__ == "__main__":
     main()

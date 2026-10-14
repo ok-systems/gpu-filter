@@ -214,6 +214,8 @@ mark {
   background: var(--line);
 }
 .query-output {
+  /* Reserve space for one row of filter chips and the query metadata. */
+  min-height: 96px;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 16px;
