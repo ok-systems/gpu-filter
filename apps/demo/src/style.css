@@ -75,11 +75,9 @@ summary:focus-visible {
   text-align: center;
   padding: 52px 20px 0;
 }
-.wordmark {
-  color: var(--black);
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -1px;
+.brand-logo {
+  display: block;
+  margin-inline: auto;
 }
 .narrow {
   width: min(100% - 40px, 620px);

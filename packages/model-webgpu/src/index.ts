@@ -38,6 +38,7 @@ export async function createWebGpuModel(
       weights,
       shader,
     });
+
     return new ModelRuntime(context, program, model);
 
   } catch (error) {
